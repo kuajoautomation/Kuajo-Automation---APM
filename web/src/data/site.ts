@@ -41,17 +41,17 @@ export const sections = [
   { id: 'propuesta', n: '06', code: 'KA-PFD', label: 'Proceso propuesto', short: 'Propuesta' },
   { id: 'recetas', n: '07', code: 'KA-REC', label: 'Recetas e ISA-88', short: 'ISA-88' },
   { id: 'arquitectura', n: '08', code: 'KA-ARQ', label: 'Arquitectura ISA-95', short: 'ISA-95' },
-  { id: 'demostrador', n: '08A', code: 'KA-DEM', label: 'Demostrador y sustentación final', short: 'Demostrador' },
   { id: 'instrumentacion', n: '09', code: 'KA-INS', label: 'Instrumentación y P&ID', short: 'P&ID' },
   { id: 'simulacion', n: '10', code: 'KA-SIM', label: 'Simulación', short: 'Simulación' },
-  { id: 'resultados', n: '11', code: 'KA-RES', label: 'Resultados por módulo', short: 'Módulos' },
-  { id: 'planeacion', n: '12', code: 'KA-PM4R', label: 'Planeación PM4R', short: 'PM4R' },
-  { id: 'evaluacion', n: '13', code: 'KA-EVA', label: 'Evaluación financiera', short: 'Finanzas' },
-  { id: 'oferta', n: '14', code: 'KA-OFE', label: 'Oferta comercial', short: 'Oferta' },
-  { id: 'lineas', n: '15', code: 'KA-LIN', label: 'Líneas 2 y 3', short: 'Líneas 2-3' },
-  { id: 'conclusiones', n: '16', code: 'KA-CON', label: 'Conclusiones', short: 'Conclusiones' },
-  { id: 'aprendizaje', n: '17', code: 'KA-APR', label: 'Trabajo en equipo', short: 'Equipo' },
-  { id: 'descargas', n: '18', code: 'KA-DES', label: 'Descargas y fuentes', short: 'Descargas' },
+  { id: 'demostrador', n: '11', code: 'KA-DEM', label: 'Demostrador del banco', short: 'Demostrador' },
+  { id: 'resultados', n: '12', code: 'KA-RES', label: 'Resultados por módulo', short: 'Módulos' },
+  { id: 'planeacion', n: '13', code: 'KA-PM4R', label: 'Planeación PM4R', short: 'PM4R' },
+  { id: 'evaluacion', n: '14', code: 'KA-EVA', label: 'Evaluación financiera', short: 'Finanzas' },
+  { id: 'oferta', n: '15', code: 'KA-OFE', label: 'Oferta comercial', short: 'Oferta' },
+  { id: 'lineas', n: '16', code: 'KA-LIN', label: 'Líneas 2 y 3', short: 'Líneas 2-3' },
+  { id: 'conclusiones', n: '17', code: 'KA-CON', label: 'Conclusiones', short: 'Conclusiones' },
+  { id: 'aprendizaje', n: '18', code: 'KA-APR', label: 'Aprendizaje y uso de IA', short: 'Aprendizaje' },
+  { id: 'descargas', n: '19', code: 'KA-DES', label: 'Descargas y fuentes', short: 'Descargas' },
 ] as const;
 export type SectionId = (typeof sections)[number]['id'];
 /** Secciones visibles en la barra de navegación de escritorio. */
@@ -395,15 +395,17 @@ export const fermenters = [
 /* ------------------------------------------------------------------ */
 /** Módulos de la presentación: cada uno con dos responsables que se revisan entre sí. */
 export type ModuleStatus = 'Entregado' | 'En curso' | 'Entrega final';
-export const modules: { n: string; t: string; owner: string; tools: string[]; d: string; status: ModuleStatus }[] = [
-  { n: 'M01', t: 'Transformación Digital Industrial', owner: 'Paula · Jose Luis', tools: ['ISA-95', 'Red OT/IT', 'ISA-88', 'P&ID'], d: 'Arquitectura ISA-95 y red OT/IT, modelos físico y procedimental ISA-88 y P&ID preliminar con 86 tags.', status: 'Entregado' },
-  { n: 'M02', t: 'Gestión de la producción', owner: 'Juan · David', tools: ['VSM', 'KPIs', 'Python'], d: 'VSM actual y futuro, línea base de KPIs y simulación de eventos discretos en Python con 3 escenarios.', status: 'Entregado' },
-  { n: 'M03', t: 'Planeación de proyectos', owner: 'Duvan · Ian', tools: ['EDT', 'Cronograma', 'Presupuesto', 'Oferta'], d: 'EDT, cronograma nivelado, presupuesto, flujos de Pomar y Kuajo y oferta comercial.', status: 'Entregado' },
-  { n: 'M04', t: 'Simulación en Tecnomatix', owner: 'Paula · Juan', tools: ['Plant Simulation'], d: '65 corridas, análisis por capacidad de pulmón y demanda, e informe técnico con contraste frente al modelo Python.', status: 'Entrega final' },
-  { n: 'M05', t: 'Controladores industriales', owner: 'Jose Luis · David', tools: ['Grafcet', 'Ladder', 'Logix Emulate'], d: 'Grafcet y Ladder en Logix Emulate, con las recetas de la línea 1.', status: 'Entrega final' },
-  { n: 'M06', t: 'SCADA', owner: 'Juan · Ian', tools: ['Node-RED', 'ISA-101', 'MQTT'], d: 'SCADA Node-RED en el banco, con supervisión de lotes y alarmas. Ignition es la plataforma de referencia en la propuesta industrial.', status: 'Entrega final' },
-  { n: 'M07', t: 'Digital Factory', owner: 'Ian · Juan', tools: ['Gemelo digital', 'Logix Emulate'], d: 'Gemelo digital de la línea 1 conectado a Logix Emulate.', status: 'Entrega final' },
-  { n: 'M08', t: 'Celda robotizada', owner: 'David · Jose Luis', tools: ['RobotStudio', 'RAPID', 'Riesgos'], d: 'Diseño de celda, selección documentada de los robots, simulación en RobotStudio y análisis de riesgos.', status: 'Entrega final' },
+export type Entrega = 'Entrega intermedia' | 'Entrega final';
+export const modules: { n: string; t: string; owner: string; tools: string[]; d: string; status: ModuleStatus; entrega: Entrega }[] = [
+  { n: 'M01', t: 'Transformación Digital Industrial', owner: 'Paula · Jose Luis', tools: ['ISA-95', 'Red OT/IT', 'ISA-88', 'P&ID'], d: 'Arquitectura ISA-95 y red OT/IT, modelos físico y procedimental ISA-88 y P&ID preliminar con 86 tags.', status: 'Entregado', entrega: 'Entrega intermedia' },
+  { n: 'M02', t: 'Gestión de la producción', owner: 'Juan · David', tools: ['VSM', 'KPIs', 'Python'], d: 'VSM actual y futuro, línea base de KPIs y simulación de eventos discretos en Python con 3 escenarios.', status: 'Entregado', entrega: 'Entrega intermedia' },
+  { n: 'M03', t: 'Planeación de proyectos', owner: 'Duvan · Ian', tools: ['EDT', 'Cronograma', 'Presupuesto', 'Oferta'], d: 'EDT, cronograma nivelado, presupuesto, flujos de Pomar y Kuajo y oferta comercial.', status: 'Entregado', entrega: 'Entrega intermedia' },
+  { n: 'M04', t: 'Simulación en Tecnomatix', owner: 'Paula · Juan', tools: ['Plant Simulation'], d: '65 corridas, análisis por capacidad de pulmón y demanda, e informe técnico con contraste frente al modelo Python.', status: 'Entregado', entrega: 'Entrega final' },
+  { n: 'M05', t: 'Controladores industriales', owner: 'Jose Luis · David', tools: ['Grafcet', 'Ladder', 'Logix Emulate'], d: 'Grafcet y Ladder en Logix Emulate, con las recetas de la línea 1.', status: 'Entregado', entrega: 'Entrega final' },
+  { n: 'M06', t: 'SCADA', owner: 'Juan · Ian', tools: ['Node-RED', 'ISA-101', 'MQTT'], d: 'SCADA Node-RED en el banco, con supervisión de lotes y alarmas. Ignition es la plataforma de referencia en la propuesta industrial.', status: 'Entregado', entrega: 'Entrega final' },
+  { n: 'M07', t: 'Digital Factory', owner: 'Ian · Juan', tools: ['Gemelo digital', 'Logix Emulate'], d: 'Gemelo digital de la línea 1 en NX MCD con 34 señales OPC DA, conectado a Logix Emulate y con las tres recetas.', status: 'Entregado', entrega: 'Entrega final' },
+  { n: 'M08', t: 'Celda robotizada', owner: 'David · Jose Luis', tools: ['RobotStudio', 'RAPID', 'Riesgos'], d: 'Diseño de celda, selección documentada de los robots, simulación en RobotStudio y análisis de riesgos.', status: 'Entregado', entrega: 'Entrega final' },
+  { n: 'M09', t: 'Valor agregado · MES y ERP', owner: 'Duvan · Paula', tools: ['MES', 'ERP', 'Nube'], d: 'MES y ERP Kuajo funcionales en la nube, integrados con el SCADA y el banco: órdenes, ejecución, calidad, genealogía e inventario.', status: 'Entregado', entrega: 'Entrega final' },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -564,11 +566,11 @@ export const team = [
   { r: 'R6', slug: 'ian', name: 'Ian Saonni Rodriguez Pulido', role: 'Ingeniero de supervisión y comunicaciones', scope: 'NX MCD, GRAFCET y Ladder, comunicaciones, GitHub, sitio web y video', email: 'irodriguezpu@unal.edu.co', linkedin: '' },
 ];
 export const teamRules = [
-  { k: 'Reuniones', v: 'Una reunión semanal por Google Meet. No llevamos actas: en cada reunión quedan tareas para la semana, con fecha de entrega.' },
-  { k: 'Documento compartido', v: 'Durante la preparación trabajamos en un Google Docs compartido, al que todos teníamos acceso y que editábamos al mismo tiempo.' },
-  { k: 'Repositorio', v: 'Al terminar esta etapa creamos el repositorio en GitHub para reunir los documentos finales.' },
-  { k: 'Siguiente etapa', v: 'Usaremos GitHub para organizar y compartir los desarrollos de simulación, control, SCADA y gemelo digital.' },
-  { k: 'Responsables', v: 'Cada módulo tiene dos responsables que revisan el trabajo del otro (sección 11).' },
+  { k: 'Reuniones', v: 'Una reunión semanal por Google Meet, con tareas y fechas para la semana siguiente. En la etapa final se sumaron reuniones de integración, muchas muy temprano o en la noche.' },
+  { k: 'Documento compartido', v: 'Durante la preparación trabajamos en un Google Docs compartido que editábamos al mismo tiempo.' },
+  { k: 'Repositorio', v: 'GitHub reúne los documentos y los desarrollos de simulación, control, robótica, SCADA, MES, ERP y esta página.' },
+  { k: 'Integración', v: 'Un contrato de señales y tópicos común para los tres portátiles y la nube, con pruebas cruzadas entre módulos.' },
+  { k: 'Responsables', v: 'Cada módulo tiene dos responsables que revisan el trabajo del otro (sección 12).' },
 ];
 export const logbook = [
   { f: '28/09/2026', r: 'Arranque del proyecto', d: 'Empresa, roles, las 9 referencias, línea a detalle (yogures) y cliente (Lácteos Pomar).' },

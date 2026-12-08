@@ -11,7 +11,6 @@ const clips = [
   { file: 'nx_vasos.mp4', title: 'Línea de vasos · Y1 y Y2', description: 'Alimentación de vasos, llenado, sellado y verificación por peso.' },
   { file: 'nx_botellas.mp4', title: 'Línea de botellas · Y3', description: 'Movimiento de botellas por llenado, tapado, inspección y encajonado.' },
   { file: 'ensayo_plc_nx.mp4', title: 'Ensayo PLC–NX', description: 'Grabación de las secuencias de vasos, botellas y paletizado en el gemelo.' },
-  { file: 'robot_celda.mp4', title: 'Celda robotizada', description: 'Vista de la distribución y del flujo de producto por la celda.' },
   { file: 'robotstudio.mp4', title: 'Simulación en RobotStudio', description: 'Movimiento del robot en la estación de manipulación de cajas.' },
 ];
 const capturas = [
@@ -125,7 +124,11 @@ const conexiones = [
         <figure class="fig evidence"><img src={media+'diapo-mes.png'} alt="Resumen de planta del MES con indicadores del turno y cola de producción" loading="lazy" /><figcaption class="fig__cap"><b>MES · resumen de planta</b><span>Captura de la sustentación con el OEE medido del ensayo.</span></figcaption></figure>
         <figure class="fig evidence"><img src={media+'diapo-erp.png'} alt="Planeación del ERP con órdenes maestras y confirmaciones del MES" loading="lazy" /><figcaption class="fig__cap"><b>ERP · órdenes maestras e intercambio con el MES</b></figcaption></figure>
       </div>
-      <p><a class="link" href="https://kuajo-apm.alwaysdata.net/erp/">Abrir ERP</a> · <a class="link" href="https://kuajo-apm.alwaysdata.net/mes/">Abrir MES</a> · <a class="link" href={base+'descargas/Guia_Implementacion_Kuajo_V3.pdf'}>Guía de puesta en marcha</a></p>
+      <div class="cta-row" role="group" aria-label="Aplicaciones en la nube">
+        <a class="cta" href="https://kuajo-apm.alwaysdata.net/mes/" target="_blank" rel="noopener"><span class="cta__k">MES Kuajo</span><span class="cta__d">Ejecución, calidad, paradas y genealogía</span><span class="cta__go" aria-hidden="true">↗</span></a>
+        <a class="cta" href="https://kuajo-apm.alwaysdata.net/erp/" target="_blank" rel="noopener"><span class="cta__k">ERP Kuajo</span><span class="cta__d">Planeación, órdenes, inventario y costos</span><span class="cta__go" aria-hidden="true">↗</span></a>
+      </div>
+      <p><a class="link" href={base+'descargas/Guia_Implementacion_Kuajo_V3.pdf'}>Guía de puesta en marcha</a></p>
     </section>
   </div>
 </section>
@@ -137,8 +140,15 @@ const conexiones = [
   .evidence video, .evidence .yt { aspect-ratio:16/9; background:#142724; }
   .evidence .yt { display:block; width:100%; height:auto; border:0; }
   .chapters { display:grid; grid-template-columns:repeat(auto-fill, minmax(16rem,1fr)); gap:var(--s-2) var(--s-5); list-style:none; padding:0; margin:0; }
+  .cta-row { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:var(--s-4); margin-block:var(--s-5); }
+  .cta { position:relative; display:grid; gap:4px; padding:var(--s-5) var(--s-6); padding-right:3.5rem; border-radius:10px; background:var(--accent); color:var(--accent-ink); text-decoration:none; box-shadow:0 1px 0 rgba(0,0,0,.08); transition:transform var(--d-1) var(--ease), filter var(--d-1) var(--ease); }
+  .cta:hover { transform:translateY(-2px); filter:brightness(1.08); }
+  .cta:focus-visible { outline:2px solid var(--ink); outline-offset:3px; }
+  .cta__k { font:650 var(--t-3)/1.1 var(--f-display); letter-spacing:-0.02em; }
+  .cta__d { font-size:var(--t-small); opacity:.9; }
+  .cta__go { position:absolute; right:var(--s-5); top:50%; transform:translateY(-50%); font-size:1.6rem; }
   .demo-steps { padding-inline-start:1.35rem; margin-block:var(--s-4); list-style:decimal; }
   .demo-steps li { margin-block:var(--s-2); }
   .block > p { margin-block:var(--s-3); }
-  @media (max-width:42rem) { .evidence-grid { grid-template-columns:1fr; } }
+  @media (max-width:42rem) { .evidence-grid, .cta-row { grid-template-columns:1fr; } }
 </style>

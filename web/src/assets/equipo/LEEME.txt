@@ -9,4 +9,4 @@ Formato: JPG vertical 4:5 (960 x 1200 px), fondo claro, de pecho hacia arriba.
 Astro las convierte solas a AVIF y WebP en 3 tamanos, con carga diferida.
 Si falta una foto, la pagina muestra las iniciales y "Foto pendiente".
 
-Origen: gestion/equipo/fotos/ del repositorio (recortadas a 4:5 y reducidas).
+Origen: 16_gestion/equipo/fotos/ del repositorio (recortadas a 4:5 y reducidas).

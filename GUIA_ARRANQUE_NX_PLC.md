@@ -31,7 +31,7 @@ Abre el `.prt` desde la carpeta completa `06_gemelo_nx/`, porque el ensamble nec
 1. Abre el `.prt` de la misma versión y entra a **Mechatronics Concept Designer**. Comprueba que se carguen las referencias del ensamble. Selecciona **OPC DA** y **RSLinx OPC Server** en la configuración de señales externas.
 2. Comprueba que los ítems apunten al tópico de la versión elegida. Busca `M232` y `YS232` con el navegador OPC. En NX se registraron rutas como `KUAJO.Online.M232` y, en el cliente RSLinx, el ítem puede mostrarse como `[KUAJO]M232`.
 3. Pon a correr la simulación MCD y observa el intercambio en línea. `M232` es una orden **PLC → NX** y `YS232` es una confirmación **NX → PLC**. Si algún dato no cambia, verifica el tópico, la ranura, la calidad OPC y la dirección del mapeo.
-4. El ensamble publicado incluye el mapeo OPC DA de **34 señales** para KUAJO3. Verifica la calidad de las lecturas en el diagnóstico de PC1 y consulta las tablas de la [guía V3](guias/Guia_Implementacion_Kuajo_V3.pdf), páginas 4–5, si necesitas revisar el sentido de cada enlace.
+4. El ensamble publicado incluye el mapeo OPC DA de **34 señales** para KUAJO3. Verifica la calidad de las lecturas en el diagnóstico de PC1 y consulta las tablas de la [guía V3](15_guias/Guia_Implementacion_Kuajo_V3.pdf), páginas 4–5, si necesitas revisar el sentido de cada enlace.
 
 ## 5. Correr un lote Y1
 
@@ -40,7 +40,7 @@ Abre el `.prt` desde la carpeta completa `06_gemelo_nx/`, porque el ensamble nec
 3. Activa `HMI_Start` desde Logix. Para Y1, el PLC requiere nivel por encima del mínimo y temperatura por debajo del máximo de la receta. Observa en NX el avance de los vasos y en Logix la secuencia de `G1`.
 4. Cuando `LoteCerrado=1`, registra `N_Buenos=12` y la salida de **dos cajas**. Para terminar, activa `HMI_Stop`. Usa `HMI_LoteAck` después de registrar el resultado para liberar el lote cerrado.
 
-**Si se detiene en una etapa:** anota la versión, la ranura del emulador, el bit activo de `G1`, el tag esperado y su valor real, y comparte una captura de NX y Logix en la misma toma. Para integrar RobotStudio y Node-RED en los tres portátiles, sigue la [guía V3](guias/Guia_Implementacion_Kuajo_V3.pdf).
+**Si se detiene en una etapa:** anota la versión, la ranura del emulador, el bit activo de `G1`, el tag esperado y su valor real, y comparte una captura de NX y Logix en la misma toma. Para integrar RobotStudio y Node-RED en los tres portátiles, sigue la [guía V3](15_guias/Guia_Implementacion_Kuajo_V3.pdf).
 
 ## 6. Arrancar Node-RED en PC1
 

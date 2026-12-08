@@ -1,6 +1,6 @@
 # Publica la página (carpeta web/) en GitHub Pages con cada push a main.
 # Cualquier cambio del repositorio redespliega: la página, el informe, el Excel o las figuras,
-# porque la compilación copia esos archivos desde las carpetas de módulos (informes/, 01_proceso/ … 05_pm4r/).
+# porque la compilación copia esos archivos desde las carpetas de módulos (13_informes/, 01_proceso/ … 05_pm4r/).
 name: Publicar la página en GitHub Pages
 
 on:

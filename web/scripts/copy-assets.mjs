@@ -1,5 +1,5 @@
 // Copia a la página los archivos del proyecto que viven en las carpetas de módulos del
-// repositorio (informes/, 01_proceso/ … 05_pm4r/). Esas carpetas son la única fuente:
+// repositorio (13_informes/, 01_proceso/ … 05_pm4r/). Esas carpetas son la única fuente:
 // si se actualiza un archivo allí, la siguiente compilación (local o en GitHub) lo publica.
 // Busca cada archivo por su nombre en todo el repositorio, así que no importa en qué
 // carpeta de módulo esté. Se ejecuta solo antes de `npm run dev` y `npm run build`.
@@ -76,12 +76,12 @@ descargas.forEach((f) => copiar(f, destinos.descargas));
 const media = path.join(destinos.descargas, 'media');
 mkdirSync(media, { recursive: true });
 const evidencia = [
-  ['Presentacion/media', ['tecnomatix.jpg', 'tecnomatix.mp4', 'nx_planta.mp4', 'nx_vasos.mp4', 'nx_botellas.mp4',
-    'ensayo_plc_nx.mp4', 'robot_celda.jpg', 'robot_celda.mp4', 'robotstudio.mp4', 'scada.jpg',
+  ['14_presentacion/media', ['tecnomatix.jpg', 'tecnomatix.mp4', 'nx_planta.mp4', 'nx_vasos.mp4', 'nx_botellas.mp4',
+    'ensayo_plc_nx.mp4', 'robot_celda.jpg', 'robotstudio.mp4', 'scada.jpg',
     'scada_alarmas.jpg', 'nodered.jpg', 'demo_en_vivo.mp4', 'diapo-nx-mapeo.jpg',
     'diapo-grafcet-transiciones.jpg', 'diapo-ladder-transiciones.jpg', 'diapo-grafcet-acciones.jpg',
     'diapo-ladder-acciones.jpg', 'diapo-mes.png', 'diapo-erp.png']],
-  ['Tecnomatix', ['Tecnomatix2.png', 'variablesTecnomatix.png']],
+  ['12_tecnomatix', ['Tecnomatix2.png', 'variablesTecnomatix.png']],
 ];
 for (const [carpeta, nombres] of evidencia) {
   for (const nombre of nombres) {

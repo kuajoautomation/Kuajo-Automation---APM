@@ -16,6 +16,6 @@ Controlador `KUAJO_L1` (Logix Emulate v32, ranura 2). Versión de la sustentaci�
 - **G2:** control de nivel del pulmón.
 - **Recetas:** Y1, Y2 y Y3 en el mismo programa.
 
-La conversión de GRAFCET a Ladder se explica en la presentación (diapositivas de GRAFCET en tres niveles y traducción) y en la [página web](https://kuajoautomation.github.io/Kuajo-Automation---APM/#gemelo-nx). Validación PLC–NX: cuatro lotes de prueba (dos de Y1 y dos de Y3), video en `Presentacion/media/ensayo_plc_nx.mp4`.
+La conversión de GRAFCET a Ladder se explica en la presentación (diapositivas de GRAFCET en tres niveles y traducción) y en la [página web](https://kuajoautomation.github.io/Kuajo-Automation---APM/#gemelo-nx). Validación PLC–NX: cuatro lotes de prueba (dos de Y1 y dos de Y3), video en `14_presentacion/media/ensayo_plc_nx.mp4`.
 
 Responsables: R5 Jose Luis · R6 Ian. Las versiones anteriores (V2 y FINAL de la primera integración) se retiraron y están en el historial de Git.

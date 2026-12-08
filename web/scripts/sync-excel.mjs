@@ -12,7 +12,7 @@ const xlsxPath = process.argv[2] ?? path.resolve(here, '../../05_pm4r/Planeacion
 const out = path.resolve(here, '../src/data/excel.json');
 
 const wb = XLSX.readFile(xlsxPath);
-const libroTecnomatix = XLSX.readFile(path.resolve(here, '../../Tecnomatix/Kuajo_Analisis_Tecnomatix_Detallado.xlsx'));
+const libroTecnomatix = XLSX.readFile(path.resolve(here, '../../12_tecnomatix/Kuajo_Analisis_Tecnomatix_Detallado.xlsx'));
 const lectura = (nombre) => XLSX.utils.sheet_to_json(libroTecnomatix.Sheets[nombre], { header: 1 });
 const filasBase = lectura('Comparacion_base');
 const filasKpi = lectura('KPI');

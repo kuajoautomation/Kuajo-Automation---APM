@@ -16,7 +16,9 @@ const stLabel: Record<string, string> = { run: 'En marcha', stop: 'Detenido', wa
 
     <ResultadosTecnomatix />
 
-    <h3 class="block__t block">Antecedente · simulación preliminar en Python</h3>
+    <details class="fold block sim-prev">
+      <summary>Antecedente de la entrega intermedia · simulación preliminar en Python (10 réplicas)</summary>
+      <div class="fold__body">
     <ul class="counters" style="--n:3" aria-label="Producción vendible por escenario en el modelo preliminar">
       {simScenarios.map((s) => (
         <li class="counter">
@@ -79,6 +81,8 @@ const stLabel: Record<string, string> = { run: 'En marcha', stop: 'Detenido', wa
         </table>
       </div>
     </div>
+      </div>
+    </details>
   </div>
 </section>
 

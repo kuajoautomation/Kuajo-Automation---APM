@@ -61,7 +61,7 @@ docs/BRAND.md, docs/marca/     Manual de marca, íconos y plantillas
 
 ## Datos: de dónde sale cada cifra
 
-La página no guarda copias propias del informe, el Excel ni las figuras: los toma de las carpetas de módulos del repositorio (`informes/`, `01_proceso/` … `05_pm4r/`). Antes de `npm run dev` y `npm run build` se ejecutan solos:
+La página no guarda copias propias del informe, el Excel ni las figuras: los toma de las carpetas de módulos del repositorio (`13_informes/`, `01_proceso/` … `05_pm4r/`). Antes de `npm run dev` y `npm run build` se ejecutan solos:
 
 1. `scripts/copy-assets.mjs`: copia informe, anexos, los dos Excel (libro completo y resumen de estimaciones), `sim.py` y figuras a `public/descargas/` y `src/assets/figuras/` (carpetas ignoradas por git).
 2. `scripts/sync-excel.mjs`: regenera `src/data/excel.json` desde `05_pm4r/Planeacion_PM4R_Kuajo_Pomar.xlsx`.

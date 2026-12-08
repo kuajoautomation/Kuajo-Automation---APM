@@ -2,12 +2,12 @@
 import SectionHead from './SectionHead.astro';
 import { modules } from '../data/site';
 const stClass = { 'Entregado': 'is-done', 'En curso': 'is-run', 'Entrega final': 'is-next' } as const;
-const count = (s: keyof typeof stClass) => modules.filter((m) => m.status === s).length;
+const count = (e: string) => modules.filter((m) => m.entrega === e).length;
 ---
 <section class="sec" id="resultados" aria-labelledby="resultados-t">
   <div class="wrap">
-    <SectionHead id="resultados" title="Todo el equipo trabajó en esta entrega." note="Entrega intermedia · 12 oct. 2026">
-      <p class="sec__intro lead">Ocho módulos, cada uno con dos responsables que se revisan entre sí: {count('Entregado')} entregados, {count('En curso')} en curso y {count('Entrega final')} para la entrega final.</p>
+    <SectionHead id="resultados" title="Todos los módulos entregados." note="Entregas intermedia y final">
+      <p class="sec__intro lead">{modules.length} módulos, cada uno con dos responsables que se revisan entre sí: {count('Entrega intermedia')} entregados el 12 de octubre y {count('Entrega final')} en la entrega final del 8 de diciembre.</p>
     </SectionHead>
 
     <ol class="mods">
@@ -19,7 +19,7 @@ const count = (s: keyof typeof stClass) => modules.filter((m) => m.status === s)
               <span class="mod__t">{m.t}</span>
               <span class="mod__tools">{m.tools.map((t) => <span class="tag">{t}</span>)}</span>
               <span class="mod__own">{m.owner}</span>
-              <span class:list={['micro mod__st', stClass[m.status]]}><i aria-hidden="true"></i>{m.status}</span>
+              <span class:list={['micro mod__st', stClass[m.status]]}><i aria-hidden="true"></i>{m.status}<small>{m.entrega}</small></span>
               <span class="mod__plus" aria-hidden="true"></span>
             </summary>
             <div class="mod__body">
@@ -44,7 +44,7 @@ const count = (s: keyof typeof stClass) => modules.filter((m) => m.status === s)
     &:hover { padding-left: var(--s-3); }
     &:hover .mod__t { color: var(--accent); }
     @media (min-width: 1080px) {
-      grid-template-columns: 4rem minmax(0, 5fr) minmax(0, 3fr) minmax(0, 2fr) 8.5rem 1.5rem;
+      grid-template-columns: 4rem minmax(0, 5fr) minmax(0, 3fr) minmax(0, 2fr) 9.5rem 1.5rem;
       padding-block: var(--s-6);
     }
   }
@@ -54,6 +54,8 @@ const count = (s: keyof typeof stClass) => modules.filter((m) => m.status === s)
   .mod__tools { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-3); }
   .mod__own { font-size: var(--t-small); font-weight: 500; color: var(--ink-2); }
   .mod__st { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .mod__st { flex-wrap: wrap; }
+  .mod__st small { flex-basis: 100%; font-size: 0.72rem; color: var(--ink-3); padding-left: 14px; }
   .mod__st i { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid currentColor; flex: none; }
   .mod__st.is-done { color: var(--st-ok); }
   .mod__st.is-done i { background: currentColor; }
