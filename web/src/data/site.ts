@@ -19,7 +19,7 @@ export const site = {
   disclaimer:
     'Caso académico. Lácteos Pomar es una empresa real usada como referencia de escala y portafolio; los problemas, indicadores y datos operativos son supuestos del curso.',
   coords: '04°55′N 74°02′W',
-  rev: 'REV.D',
+  rev: 'REV.E',
   informe: 'Informe final · 8 dic. 2026',
   preliminar:
     'Las metas de proceso y las cifras financieras son estimaciones basadas en cálculos preliminares, con datos supuestos del caso académico. Se confirmarán con la medición de la línea base y con cotizaciones. El cálculo completo está en el informe y en el libro de planeación (anexo A).',
@@ -554,12 +554,12 @@ export const nextSteps = 'Medir la línea base de planta, validar escenarios de 
  * LinkedIn es opcional: deja '' si el integrante no quiere publicarlo.
  */
 export const team = [
-  { r: 'R1', slug: 'duvan', name: 'Duvan Felipe Pacheco Rodriguez', role: 'Gerente de proyecto', scope: 'PM4R, EDT, cronograma, curva S, riesgos y bitácora', email: 'dupachecor@unal.edu.co', linkedin: '' },
-  { r: 'R2', slug: 'paula', name: 'Paula Valentina Alvarez Chaparro', role: 'Arquitecta TDI (OT/IT)', scope: 'ISA-95, ISA-88, MES y ERP', email: 'palvarezch@unal.edu.co', linkedin: '' },
-  { r: 'R3', slug: 'david', name: 'David Felipe Garcia Lopez', role: 'Ingeniero de procesos', scope: 'Caracterización, 9 recetas, balance de masa y diagramas', email: 'dagarcialo@unal.edu.co', linkedin: '' },
-  { r: 'R4', slug: 'juan', name: 'Juan Angel Vargas Rodriguez', role: 'Ingeniero de producción', scope: 'VSM, KPIs base, simulación y Tecnomatix', email: 'juvargasro@unal.edu.co', linkedin: '' },
-  { r: 'R5', slug: 'jose-luis', name: 'Jose Luis Pulido Fonseca', role: 'Ingeniero de control y robótica', scope: 'P&ID, instrumentación, PLC y RobotStudio', email: 'jpulidof@unal.edu.co', linkedin: '' },
-  { r: 'R6', slug: 'ian', name: 'Ian Saonni Rodriguez Pulido', role: 'Ingeniero de supervisión y comunicaciones', scope: 'SCADA Ignition, gemelo digital, GitHub, web y video', email: 'irodriguezpu@unal.edu.co', linkedin: '' },
+  { r: 'R1', slug: 'duvan', name: 'Duvan Felipe Pacheco Rodriguez', role: 'Gerente de proyecto', scope: 'PM4R, EDT, cronograma, curva S, riesgos, finanzas y desarrollo de MES y ERP', email: 'dupachecor@unal.edu.co', linkedin: '' },
+  { r: 'R2', slug: 'paula', name: 'Paula Valentina Alvarez Chaparro', role: 'Arquitecta TDI (OT/IT)', scope: 'ISA-95, ISA-88, arquitectura MES/ERP, contrato de señales y Tecnomatix', email: 'palvarezch@unal.edu.co', linkedin: '' },
+  { r: 'R3', slug: 'david', name: 'David Felipe Garcia Lopez', role: 'Ingeniero de procesos', scope: 'Caracterización, recetas, balance de masa, diagramas y celda de RobotStudio', email: 'dagarcialo@unal.edu.co', linkedin: '' },
+  { r: 'R4', slug: 'juan', name: 'Juan Angel Vargas Rodriguez', role: 'Ingeniero de producción', scope: 'VSM, KPIs, simulación, SCADA y Node-RED', email: 'juvargasro@unal.edu.co', linkedin: '' },
+  { r: 'R5', slug: 'jose-luis', name: 'Jose Luis Pulido Fonseca', role: 'Ingeniero de control y robótica', scope: 'P&ID, instrumentación, control PLC y Ladder en Studio 5000', email: 'jpulidof@unal.edu.co', linkedin: '' },
+  { r: 'R6', slug: 'ian', name: 'Ian Saonni Rodriguez Pulido', role: 'Ingeniero de supervisión y comunicaciones', scope: 'NX MCD, GRAFCET y Ladder, comunicaciones, GitHub, sitio web y video', email: 'irodriguezpu@unal.edu.co', linkedin: '' },
 ];
 export const teamRules = [
   { k: 'Reuniones', v: 'Una reunión semanal por Google Meet. No llevamos actas: en cada reunión quedan tareas para la semana, con fecha de entrega.' },
