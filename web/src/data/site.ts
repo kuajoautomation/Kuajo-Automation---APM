@@ -657,6 +657,20 @@ export const sources = [
 ];
 
 /* ------------------------------------------------------------------ */
+/* Uso de IA generativa (indicaciones de documentación, sección 3.1)    */
+/* ------------------------------------------------------------------ */
+/** Síntesis grupal por aspecto, tomada del documento de análisis y reflexión del equipo. */
+export const iaAspectos: { k: string; v: string; ej?: string }[] = [
+  { k: 'Herramientas utilizadas', v: 'Claude (principalmente Claude Opus 5.5, con razonamiento medio y alto) y ChatGPT (incluido GPT Sol, con razonamiento medio).', ej: 'Cada integrante eligió la herramienta según la tarea; Juan Ángel trabajó el SCADA con ChatGPT y Duván el MES/ERP sobre todo con Claude.' },
+  { k: 'Ámbitos de aplicación', v: 'Gemelo digital en NX MCD, SCADA en Node-RED, integración con MES/ERP, simulación en Tecnomatix y RobotStudio, control PLC, gestión del proyecto y documentación técnica (informes, diagramas y gráficos).', ej: 'También se usó para el aprendizaje autónomo de herramientas que el equipo no dominaba.' },
+  { k: 'Propósitos y formas de utilización', v: 'Aprender software, explorar alternativas, generar y depurar código, revisar configuraciones y compatibilidad, formular pruebas y entender errores de integración. La forma más útil fue pedir ayuda sobre un problema acotado y pedir explicaciones a medida que se avanzaba.', ej: 'En Tecnomatix se pidió orientación concreta sobre la operación que había que realizar en el software.' },
+  { k: 'Alcance de sus aportes', v: 'La IA orientó qué revisar, propuso código, pantallas y composiciones visuales, y agilizó la búsqueda. Las decisiones de diseño, el contrato de señales y tags, las pruebas en los simuladores y la aceptación de cada cambio fueron del equipo.', ej: 'En NX, la IA orientó la revisión de la caja que debía desaparecer de la banda al confirmar el pick; Ian reprodujo el problema, probó el cambio en el simulador y comprobó el efecto.' },
+  { k: 'Verificación y validación', v: 'Cada sugerencia se contrastó con una prueba o con los datos del proyecto antes de incorporarla: ensayos en los simuladores (NX y RobotStudio), comparación con los tags acordados y con lo observado en los otros portátiles, y revisión de cifras, escalas y relaciones en figuras y gráficos.', ej: 'En el MES, la lógica de los indicadores se contrastó con conteos, tiempos de ciclo y el tablero para distinguir el rendimiento medido del ajuste académico del demostrador.' },
+  { k: 'Fortalezas y limitaciones', v: 'Fortalezas: rapidez para formular preguntas, probar alternativas, aprender lenguajes nuevos y conectar aplicaciones por API. Limitaciones: propuestas incompatibles con el proceso, inconsistencias con los datos del caso y respuestas con errores que necesitaban ajustes.', ej: 'En el SCADA, algunas pantallas funcionaban técnicamente pero comunicaban estados que las señales disponibles no permitían confirmar; se reorganizaron y se retiraron indicadores sin evidencia.' },
+  { k: 'Impacto en el aprendizaje', v: 'Pasar de la duda a una prueba concreta y entender por qué funcionaba una solución. El criterio de ingeniería fue necesario para decidir qué aceptar, modificar o descartar, y para justificar cada cambio ante el equipo.', ej: 'La IA permitió avanzar más rápido y hacer mejores preguntas; el aprendizaje principal fue poder argumentar y comprobar cada cambio.' },
+];
+
+/* ------------------------------------------------------------------ */
 /* Reflexiones del proceso de aprendizaje (texto de cada integrante)   */
 /* ------------------------------------------------------------------ */
 /** Reflexión grupal de la entrega final. Los elementos que empiezan por '# ' son subtítulos. */

@@ -1,6 +1,6 @@
 ---
 import SectionHead from './SectionHead.astro';
-import { team, teamRules, logbook, commitments, groupReflection, reflections, PENDING } from '../data/site';
+import { team, teamRules, logbook, commitments, groupReflection, reflections, iaAspectos, PENDING } from '../data/site';
 // Reflexiones: texto de cada integrante en site.ts; las que faltan se muestran como pendientes.
 ---
 <section class="sec" id="aprendizaje" aria-labelledby="aprendizaje-t">
@@ -15,10 +15,21 @@ import { team, teamRules, logbook, commitments, groupReflection, reflections, PE
         <p>La división por módulos permitió trabajar en paralelo. El cierre exigió revisar juntos la correspondencia entre señales, unidades y estados de lote. Un ejemplo fue seguir la misma orden desde el ERP hasta el MES y el SCADA. Para una siguiente iteración, el equipo puede programar pruebas cruzadas desde el comienzo y registrar la versión, el resultado y la evidencia de cada ensayo.</p>
       </article>
       <article>
-        <header class="block__head"><h3 class="block__t">Uso crítico de IA generativa</h3></header>
+        <header class="block__head"><h3 class="block__t">Uso crítico de IA generativa · ejemplos de la integración</h3></header>
         <p>Durante el desarrollo de Kuajo, ChatGPT apoyó la revisión de contratos y la formulación de pruebas para ERP, MES y Node-RED. La revisión tomó como referencia el flujo publicado, la cola visible en el SCADA y la respuesta de los servicios. Los estados de las órdenes y los eventos del ensayo se comprobaron en las aplicaciones.</p>
         <p>Otro ejemplo fue conciliar las cifras de simulación. La asistencia ayudó a detectar que la presentación mezclaba el OEE meta, el OEE de Tecnomatix y el ajuste académico del MES. Para el sitio se cotejaron los valores con el Excel de réplicas y la configuración del tablero. El aprendizaje fue contrastar cada sugerencia con la fuente del dato y conservar su contexto antes de publicarla.</p>
       </article>
+    </div>
+
+    <div class="block" id="uso-ia" aria-labelledby="uso-ia-t">
+      <header class="block__head"><h3 class="block__t" id="uso-ia-t">Uso de IA generativa en el proyecto y en el aprendizaje</h3>
+        <p class="block__lead">Síntesis grupal por aspecto, con un ejemplo concreto en cada uno. El detalle grupal e individual está en las reflexiones de abajo y en el documento de análisis y reflexión entregado en Classroom.</p></header>
+      <div class="tbl-wrap" style="--tbl-min: 720px" tabindex="0" role="region" aria-label="Uso de IA generativa por aspecto">
+        <table class="table ia">
+          <thead><tr><th scope="col">Aspecto</th><th scope="col">Síntesis del equipo</th><th scope="col">Ejemplo o evidencia</th></tr></thead>
+          <tbody>{iaAspectos.map((a) => <tr><th scope="row">{a.k}</th><td>{a.v}</td><td class="ia__ej">{a.ej}</td></tr>)}</tbody>
+        </table>
+      </div>
     </div>
 
     <div class="block block--first cols cols--57">
@@ -75,6 +86,9 @@ import { team, teamRules, logbook, commitments, groupReflection, reflections, PE
   .apr__text { font: 500 var(--t-3)/1.35 var(--f-display); letter-spacing: -0.02em; max-width: 30ch; }
   .apr__group { display: grid; gap: var(--s-4); max-width: 60ch; font-size: var(--t-lead); line-height: 1.5; }
   .apr__ind { display: grid; gap: var(--s-3); max-width: 68ch; color: var(--ink-2); }
+  .ia th[scope=row] { width: 17%; }
+  .ia td { vertical-align: top; }
+  .ia__ej { color: var(--ink-2); width: 36%; }
   .apr__h { font-weight: 650; color: var(--ink); margin-top: var(--s-2); }
   .apr__text--pending { color: var(--ink-2); display: grid; gap: var(--s-3); justify-items: start; }
 </style>
