@@ -7,6 +7,8 @@ export const hash = value => createHash('sha256').update(value).digest('hex');
 const json = value => JSON.stringify(value);
 const prefixes = { quote:'COT',sale:'PV',request:'REQ',supplier_quote:'CP',purchase:'OC',production:'OP' };
 const id = prefix => prefix+'-'+randomUUID().slice(0,12).toUpperCase();
+const productionMultiples = new Map([['Y1',12],['Y2',8],['Y3',8]]);
+const productionMultiple = sku => productionMultiples.get(sku) ?? 1;
 const dayMs = 86_400_000;
 const today = () => new Date().toISOString().slice(0,10);
 const later = n => new Date(Date.now()+n*dayMs).toISOString().slice(0,10);
@@ -166,6 +168,11 @@ export function openErp(path=':memory:',{seed=true}={}) {
     const next=new Set(seen).add(sku);
     return amount(entry.lines.reduce((sum,l)=>sum+l.qty*standard(l.component,next),entry.minutes*entry.rate));
   }
+  function checkProductionQuantity(sku, quantity) {
+    const multiple=productionMultiple(sku);
+    check(Number.isSafeInteger(quantity)&&quantity>0&&quantity%multiple===0,
+      'La cantidad de producción de '+sku+' debe ser un múltiplo positivo de '+multiple+'.',422);
+  }
   function createDoc(type,input,extra={}) {
     const key=id(prefixes[type]);
     const subject=item(input.sku);
@@ -173,7 +180,10 @@ export function openErp(path=':memory:',{seed=true}={}) {
     if(['quote','sale'].includes(type)) check(party?.kind==='customer','Selecciona un cliente.');
     if(['supplier_quote','purchase'].includes(type)) check(party?.kind==='supplier','Selecciona un proveedor.');
     const entry=type==='production'?bom(subject.sku):null;
-    if(type==='production') check(entry&&entry.lines.length,'El producto requiere una BOM.');
+    if(type==='production') {
+      checkProductionQuantity(subject.sku,input.qty);
+      check(entry&&entry.lines.length,'El producto requiere una BOM.');
+    }
     const sell=type==='quote'||type==='sale';
     const price=input.price??(sell?get('SELECT cents FROM prices WHERE sku=?',subject.sku)?.cents??subject.standard:subject.standard);
     run(`INSERT INTO docs(id,type,state,partner,sku,qty,price,tax_bp,due,source,bom_version,planned_cost,rate,at)
@@ -193,6 +203,7 @@ export function openErp(path=':memory:',{seed=true}={}) {
   }
   function release(row) {
     check(row.state==='draft','La orden ya fue liberada.');
+    checkProductionQuantity(row.sku,row.qty);
     const lines=all('SELECT * FROM bom_lines WHERE sku=? AND version=?',row.sku,row.bom_version);
     check(lines.length,'No se encontró la versión de BOM de esta orden.');
     for(const line of lines) {
@@ -226,6 +237,7 @@ export function openErp(path=':memory:',{seed=true}={}) {
     }
     for(const a of articles) level(a.sku);
     for(const order of all("SELECT * FROM docs WHERE type='production' AND state='draft' AND due<=?",horizon)) {
+      if(order.qty%productionMultiple(order.sku)!==0) continue;
       for(const line of all('SELECT * FROM bom_lines WHERE sku=? AND version=?',order.sku,order.bom_version)) {
         demand.set(line.component,demand.get(line.component)+line.qty*order.qty);
       }
@@ -233,11 +245,14 @@ export function openErp(path=':memory:',{seed=true}={}) {
     return articles.sort((a,b)=>depth.get(b.sku)-depth.get(a.sku)).flatMap(a=>{
       const onHand=available(a.sku,issueWarehouse(a));
       const inbound=get(`SELECT coalesce(sum(qty-executed),0) qty FROM docs WHERE sku=? AND due<=? AND
-        ((type='purchase' AND state IN ('approved','partial')) OR (type='production' AND state IN ('draft','released','running')))`,a.sku,horizon).qty;
+        ((type='purchase' AND state IN ('approved','partial')) OR
+        (type='production' AND (state IN ('released','running') OR (state='draft' AND qty%?=0))))`,a.sku,horizon,productionMultiple(a.sku)).qty;
       const required=demand.get(a.sku)+a.minimum;
-      const quantity=Math.max(0,required-onHand-inbound);
-      if(!quantity) return [];
+      const shortage=Math.max(0,required-onHand-inbound);
+      if(!shortage) return [];
       const entry=tree.get(a.sku);
+      const multiple=entry?productionMultiple(a.sku):1;
+      const quantity=Math.ceil(shortage/multiple)*multiple;
       for(const line of entry?.lines??[]) demand.set(line.component,demand.get(line.component)+line.qty*quantity);
       return [{sku:a.sku,name:a.name,uom:a.uom,kind:entry?'production':'purchase',required,onHand,inbound,quantity,due:horizon}];
     });
@@ -527,7 +542,8 @@ export function openErp(path=':memory:',{seed=true}={}) {
     const book=all('SELECT account,sum(amount) amount FROM journal_lines GROUP BY account');
     const accounts=Object.fromEntries(book.map(x=>[x.account,x.amount]));
     const inventorySummary=all('SELECT * FROM items').map(i=>({...i,stock:totalStock(i.sku,issueWarehouse(i)),
-      available:available(i.sku,issueWarehouse(i)),value:valuation(i.sku,issueWarehouse(i))}));
+      available:available(i.sku,issueWarehouse(i)),value:valuation(i.sku,issueWarehouse(i)),
+      productionMultiple:productionMultiple(i.sku)}));
     const finance=access==='finanzas'||access==='administrador';
     return {today:today(),horizon:later(14),documents,inventory,items:inventorySummary,
       partners:all('SELECT * FROM partners ORDER BY kind,name'),warehouses:all('SELECT * FROM warehouses'),

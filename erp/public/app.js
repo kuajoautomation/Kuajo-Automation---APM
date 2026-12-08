@@ -216,7 +216,9 @@ function production() {
   return panel('Requerimientos de materiales',`<div class="form-stack">
     ${expandable('mrp','Ejecutar MRP y generar órdenes',input('Horizonte','due','date',horizon??data.horizon))}
     ${expandable('production','Crear orden maestra manual',
-      dropdown('Producto','sku',skus(x=>x.kind!=='raw'))+num('Cantidad','qty',50)+input('Fecha requerida','due','date',data.horizon))}</div>`+
+      dropdown('Producto','sku',skus(x=>x.kind!=='raw'))+num('Cantidad','qty',1)+
+      '<small data-production-multiple>Selecciona un producto para ver su múltiplo de producción.</small>'+
+      input('Fecha requerida','due','date',data.horizon))}</div>`+
     table(['Artículo','Tipo','Disponible','Entradas previstas','Faltante','Acción'],rows.map(x=>[
       code(x.sku)+' '+esc(x.name),x.kind==='production'?'Fabricar':'Comprar',qty(x.onHand),qty(x.inbound),
       qty(x.quantity)+' '+esc(x.uom),x.kind==='purchase'&&actionsAllowed('request')?
@@ -298,6 +300,17 @@ root.addEventListener('click',async event=>{
       await refresh();
     }
   } catch(error) {target.disabled=false;show(error.message,true);}
+});
+root.addEventListener('change',event=>{
+  const product=event.target;
+  if(!product.matches('form[data-form="production"] select[name="sku"]')) return;
+  const multiple=data.items.find(item=>item.sku===product.value)?.productionMultiple??1;
+  const quantity=product.form.elements.namedItem('qty');
+  quantity.min=String(multiple);
+  quantity.step=String(multiple);
+  if(!quantity.checkValidity()) quantity.value=String(multiple);
+  product.form.querySelector('[data-production-multiple]').textContent=multiple===1?
+    'Cantidad en unidades.':'Cantidad en múltiplos de '+multiple+' unidades.';
 });
 root.addEventListener('submit',async event=>{
   const element=event.target, action=element.dataset.form;

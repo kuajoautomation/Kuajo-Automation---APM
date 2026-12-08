@@ -55,18 +55,18 @@ test('venta, MRP, liberación, simulador MES, costo real, despacho y cobro',t=>{
   const {orders}=action(erp,'mrp',{due:due()},operator('planeador'));
   const production=orders.find(key=>document(erp,key).sku==='Y1');
   assert.ok(production);
-  assert.equal(document(erp,production).qty,56);
+  assert.equal(document(erp,production).qty,60);
   action(erp,'release',{id:production},operator('planeador'));
   assert.equal(erp.outbox()[0].bomVersion,1);
   assert.ok(erp.outbox()[0].reservations.every(l=>l.quantity>0&&l.uom));
   action(erp,'simulate',{id:production},operator('planeador'));
   const finished=document(erp,production);
   assert.equal(finished.state,'closed');
-  assert.equal(finished.executed,55);
-  assert.equal(finished.scrap,1);
+  assert.equal(finished.executed,58);
+  assert.equal(finished.scrap,2);
   assert.ok(finished.actual_cost>0);
   assert.equal(erp.outbox().length,0);
-  assert.equal(erp.get("SELECT qty FROM lots WHERE sku='Y1' AND code=?",'PT-'+production).qty,55);
+  assert.equal(erp.get("SELECT qty FROM lots WHERE sku='Y1' AND code=?",'PT-'+production).qty,58);
   action(erp,'ship',{id:sale.id,qty:60},operator('almacen'));
   const invoice=erp.get("SELECT * FROM vouchers WHERE doc=? AND kind='AR'",sale.id);
   assert.equal(invoice.qty,60);
@@ -79,10 +79,24 @@ test('venta, MRP, liberación, simulador MES, costo real, despacho y cobro',t=>{
     erp.get("SELECT sum(m.amount) amount FROM moves m JOIN lots l ON l.id=m.lot WHERE l.warehouse='WIP'").amount);
 });
 
+test('valida múltiplos y bloquea la liberación de borradores antiguos inválidos',t=>{
+  const erp=openErp();
+  t.after(()=>erp.db.close());
+  for(const [sku,multiple] of [['Y1',12],['Y2',8],['Y3',8]]) {
+    assert.throws(()=>action(erp,'production',{sku,qty:multiple-1,due:due()}),/múltiplo positivo/);
+    const {id}=action(erp,'production',{sku,qty:multiple*2,due:due()});
+    assert.equal(document(erp,id).qty,multiple*2);
+    erp.run('UPDATE docs SET qty=? WHERE id=?',multiple-1,id);
+    assert.throws(()=>action(erp,'release',{id}),/múltiplo positivo/);
+    assert.equal(document(erp,id).state,'draft');
+  }
+  assert.equal(erp.outbox().length,0);
+});
+
 test('el contrato MES deduplica y revierte cierres inconsistentes',t=>{
   const erp=openErp();
   t.after(()=>erp.db.close());
-  const {id:orderId}=action(erp,'production',{sku:'Y3',qty:2,due:due()});
+  const {id:orderId}=action(erp,'production',{sku:'Y3',qty:8,due:due()});
   action(erp,'release',{id:orderId});
   const planned=erp.outbox()[0];
   const first={...planned.reservations[0],id:'CONSUMO-1',orderId,source:'mes',at:new Date().toISOString(),type:'production.material.consumed.v1'};
