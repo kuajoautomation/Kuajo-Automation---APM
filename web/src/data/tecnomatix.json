@@ -1,0 +1,187 @@
+{
+  "comparacion": [
+    {
+      "indicador": "Producción vendible",
+      "unidad": "kg/día",
+      "valores": [
+        41394.83083333333,
+        50963.05499999986,
+        50994.63874999986
+      ]
+    },
+    {
+      "indicador": "Incremento frente al escenario actual",
+      "unidad": "%",
+      "valores": [
+        0,
+        0.23114538636939375,
+        0.23190837414743704
+      ]
+    },
+    {
+      "indicador": "Cobertura de la meta común de 52.400 kg/día",
+      "unidad": "%",
+      "valores": [
+        0.7899776876590331,
+        0.9725773854961806,
+        0.9731801288167912
+      ]
+    },
+    {
+      "indicador": "OEE efectivo estimado U-232",
+      "unidad": "%",
+      "valores": [
+        0.5213974537037039,
+        0.6726249007936488,
+        0.5888050781249982
+      ]
+    },
+    {
+      "indicador": "Takt según tiempo planificado de cada escenario",
+      "unidad": "s/kg",
+      "valores": [
+        1.1533180778032037,
+        0.9618320610687023,
+        1.099236641221374
+      ]
+    },
+    {
+      "indicador": "Tiempo de flujo Y1",
+      "unidad": "h",
+      "valores": [
+        123.18443333333333,
+        88.88946569444445,
+        76.8459175
+      ]
+    },
+    {
+      "indicador": "Tiempo de flujo Y2",
+      "unidad": "h",
+      "valores": [
+        123.62578327777777,
+        86.0544286111111,
+        76.64736275000001
+      ]
+    },
+    {
+      "indicador": "Tiempo de flujo Y3",
+      "unidad": "h",
+      "valores": [
+        170.18362341666668,
+        135.21966858333332,
+        132.3467896111111
+      ]
+    },
+    {
+      "indicador": "Horas programadas",
+      "unidad": "h",
+      "valores": [
+        1008,
+        1008,
+        1152
+      ]
+    },
+    {
+      "indicador": "Cola final promedio",
+      "unidad": "lotes",
+      "valores": [
+        2.4,
+        0.4,
+        0
+      ]
+    }
+  ],
+  "configuraciones": [
+    {
+      "codigo": "ASIS_10K",
+      "vendible": 41394.83083333333,
+      "oee": 0.5213974537037039,
+      "cobertura": 0.9472501334858886,
+      "mlt": 123.18443333333333
+    },
+    {
+      "codigo": "TOBE_FIJA_10K_D100",
+      "vendible": 47833.26624999986,
+      "oee": 0.6319808283730138,
+      "cobertura": 0.9128485925572493,
+      "mlt": 144.5756216388889
+    },
+    {
+      "codigo": "TOBE_FIJA_20K_D100",
+      "vendible": 50963.05499999986,
+      "oee": 0.6726249007936488,
+      "cobertura": 0.9725773854961806,
+      "mlt": 88.88946569444445
+    },
+    {
+      "codigo": "TOBE_FIJA_10K_D110",
+      "vendible": 46964.38999999986,
+      "oee": 0.6197665178571407,
+      "cobertura": 0.8147881679389288,
+      "mlt": 251.1081985
+    },
+    {
+      "codigo": "TOBE_FIJA_20K_D110",
+      "vendible": 50672.33874999986,
+      "oee": 0.6674640128968233,
+      "cobertura": 0.8791176049618294,
+      "mlt": 178.06368255555557
+    },
+    {
+      "codigo": "TOBE_FIJA_10K_D120",
+      "vendible": 45246.49249999986,
+      "oee": 0.5982267609126961,
+      "cobertura": 0.7195689010814228,
+      "mlt": 370.3613367777778
+    },
+    {
+      "codigo": "TOBE_FIJA_20K_D120",
+      "vendible": 49835.70624999986,
+      "oee": 0.657389955357141,
+      "cobertura": 0.7925525803117026,
+      "mlt": 288.2036101388889
+    },
+    {
+      "codigo": "TOBE_ESC_10K_D100",
+      "vendible": 49863.137499999866,
+      "oee": 0.576272526041665,
+      "cobertura": 0.9515865935114478,
+      "mlt": 111.51287166666667
+    },
+    {
+      "codigo": "TOBE_ESC_20K_D100",
+      "vendible": 50994.63874999986,
+      "oee": 0.5888050781249982,
+      "cobertura": 0.9731801288167912,
+      "mlt": 76.8459175
+    },
+    {
+      "codigo": "TOBE_ESC_10K_D110",
+      "vendible": 48953.07999999986,
+      "oee": 0.5648700520833315,
+      "cobertura": 0.8492900763358754,
+      "mlt": 215.71042502777777
+    },
+    {
+      "codigo": "TOBE_ESC_20K_D110",
+      "vendible": 53838.90874999986,
+      "oee": 0.6211674696180561,
+      "cobertura": 0.9340546278625929,
+      "mlt": 116.980906
+    },
+    {
+      "codigo": "TOBE_ESC_10K_D120",
+      "vendible": 48489.25124999986,
+      "oee": 0.5608847005208315,
+      "cobertura": 0.7711394918893107,
+      "mlt": 305.2639139444444
+    },
+    {
+      "codigo": "TOBE_ESC_20K_D120",
+      "vendible": 52017.52874999986,
+      "oee": 0.6015221571180538,
+      "cobertura": 0.8272507752862573,
+      "mlt": 245.02485294444446
+    }
+  ]
+}

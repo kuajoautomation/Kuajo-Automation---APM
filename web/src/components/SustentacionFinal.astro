@@ -1,0 +1,122 @@
+---
+import SectionHead from './SectionHead.astro';
+import { site } from '../data/site';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const media = base + 'descargas/media/';
+const tree = site.repo + '/tree/main/';
+const blob = site.repo + '/blob/main/';
+const clips = [
+  { file: 'nx_planta.mp4', title: 'Vista general del gemelo NX MCD', description: 'Recorrido por la línea, desde el llenado hasta la salida de cajas y pallets.' },
+  { file: 'nx_vasos.mp4', title: 'Línea de vasos · Y1 y Y2', description: 'Alimentación de vasos, llenado, sellado y verificación por peso.' },
+  { file: 'nx_botellas.mp4', title: 'Línea de botellas · Y3', description: 'Movimiento de botellas por llenado, tapado, inspección y encajonado.' },
+  { file: 'ensayo_plc_nx.mp4', title: 'Ensayo PLC–NX', description: 'Grabación de las secuencias de vasos, botellas y paletizado en el gemelo.' },
+  { file: 'robot_celda.mp4', title: 'Celda robotizada', description: 'Vista de la distribución y del flujo de producto por la celda.' },
+  { file: 'robotstudio.mp4', title: 'Simulación en RobotStudio', description: 'Movimiento del robot en la estación de manipulación de cajas.' },
+];
+const capturas = [
+  { file: 'scada.jpg', title: 'Sinóptico de la línea', description: 'Estado del proceso y de los equipos supervisados desde PC3.' },
+  { file: 'scada_alarmas.jpg', title: 'Operación y alarmas', description: 'Vista de operación del SCADA de la sustentación.' },
+  { file: 'nodered.jpg', title: 'Flujos Node-RED', description: 'Puentes de PC1 y PC2 y orquestación en PC3.' },
+];
+const control = [
+  ['diapo-nx-mapeo.jpg', 'Mapeo de señales de NX al controlador'],
+  ['diapo-grafcet-transiciones.jpg', 'Transiciones de G1 en GRAFCET'],
+  ['diapo-ladder-transiciones.jpg', 'Transiciones de G1 implementadas en Ladder'],
+  ['diapo-grafcet-acciones.jpg', 'Acciones de las etapas de G1'],
+  ['diapo-ladder-acciones.jpg', 'Acciones de G1 implementadas en Ladder'],
+];
+const conexiones = [
+  ['PC1 · Control y gemelo', 'Studio 5000, Logix Emulate v32, RSLinx y NX MCD', 'RSLinx expone el enlace OPC DA con NX. El puente de PC1 integra las señales del PLC con MQTT.'],
+  ['PC2 · Robótica', 'RobotStudio y controlador virtual ABB', 'El puente usa OPC UA para intercambiar marcha, receta y confirmaciones de pick con el robot.'],
+  ['PC3 · Supervisión', 'SCADA Node-RED Dashboard y broker MQTT', 'Supervisa estados y lotes. Consulta órdenes e indicadores del MES y envía eventos del PLC por HTTPS.'],
+  ['Nube · Negocio y operaciones', 'ERP y MES Kuajo', 'El ERP libera órdenes. El MES despacha al banco, registra ejecución, calidad y trazabilidad, y sincroniza los resultados con el ERP.'],
+];
+---
+<section class="sec" id="demostrador" aria-labelledby="demostrador-t">
+  <div class="wrap">
+    <SectionHead id="demostrador" title="El demostrador de la línea de yogures" note="Sustentación final · equipo 2">
+      <p class="sec__intro lead">El banco de laboratorio conecta tres portátiles y las aplicaciones Kuajo en la nube. El diseño industrial de Pomar usa SAP, Sepasoft e Ignition como plataformas de referencia. En el banco, ERP/MES Kuajo, Node-RED, Logix Emulate, NX MCD y RobotStudio materializan los cinco niveles de ISA-95.</p>
+      <p class="sec__intro"><a class="link" href={base+'descargas/Sustentacion_Final_Kuajo_APM_2026-2.html'}>Abrir la presentación con sus medios</a> · <a class="link" href={base+'descargas/Guion_Sustentacion_Kuajo_APM_2026-2.pdf'}>Guion de referencia</a></p>
+    </SectionHead>
+
+    <section class="block block--first" id="gemelo-nx" aria-labelledby="gemelo-nx-t">
+      <header class="block__head"><h3 class="block__t" id="gemelo-nx-t">Gemelo digital NX MCD y control en Logix Emulate</h3>
+        <p class="block__lead">El mapeo OPC DA registra 34 señales: 14 sensores virtuales, 17 actuadores y 3 señales de simulación. El banco representa llenado, sellado o tapado, pesaje, rechazo, encajonado y paletizado.</p></header>
+      <div class="tbl-wrap" style="--tbl-min:650px" tabindex="0" role="region" aria-label="Conversión de GRAFCET a Ladder">
+        <table class="table">
+          <thead><tr><th scope="col">Etapa funcional</th><th scope="col">Condición en Ladder</th><th scope="col">Resultado observable</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Espera de lote → liberación</th><td>Marcha, lote cargado y caja en posición.</td><td>Ingresa un envase al recorrido de su receta.</td></tr>
+            <tr><th scope="row">Llenado → sellado o tapado</th><td>Etapa de llenado activa y temporizador cumplido. La rutina desactiva esa etapa y activa la siguiente.</td><td>Se cierra el llenado y el envase avanza al cierre.</td></tr>
+            <tr><th scope="row">Pesaje → rechazo o pick</th><td>Dos transiciones excluyentes según la lectura de peso y el rango de la receta.</td><td>El producto fuera de rango se expulsa. El aprobado avanza al robot.</td></tr>
+            <tr><th scope="row">Encajonado → fin de lote</th><td>Confirmación del pick y comparación de conteos con las metas de caja y lote.</td><td>Sale la caja llena y se emite el evento de cierre cuando se completa el lote.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">La presentación reporta cuatro lotes de prueba, dos de Y1 y dos de Y3. Y2 está incluida en las recetas del controlador; los ensayos citados corresponden a Y1 y Y3.</p>
+      <p><a class="link" href={tree+'06_gemelo_nx'}>Modelo NX y archivos de ingeniería</a> · <a class="link" href={tree+'07_plc'}>Proyecto Logix y exportación L5X</a> · <a class="link" href={base+'descargas/Guia_Linea_Digital_Kuajo_APM_2026-2.pdf'}>Guía de la línea digital</a></p>
+      <details class="fold"><summary>Ver el mapeo y las capturas de GRAFCET y Ladder de las diapositivas</summary><div class="fold__body evidence-grid">
+        {control.map(([file, title]) => <figure class="fig evidence"><a href={media+file}><img src={media+file} alt={title} loading="lazy" /></a><figcaption class="fig__cap"><b>{title}</b></figcaption></figure>)}
+      </div></details>
+      <div class="evidence-grid">
+        {clips.slice(0, 4).map(clip => <figure class="fig evidence"><video controls preload="none" playsinline aria-label={clip.title} src={media+clip.file}></video><figcaption class="fig__cap"><b>{clip.title}</b><span>{clip.description}</span></figcaption></figure>)}
+      </div>
+    </section>
+
+    <section class="block" id="robotstudio" aria-labelledby="robotstudio-t">
+      <header class="block__head"><h3 class="block__t" id="robotstudio-t">Celda ABB en RobotStudio</h3>
+        <p class="block__lead">La selección de ingeniería usa dos deltas ABB IRB 360-3/1130 FlexPicker para encajonar y un IRB 460-110/2.4 para paletizar. El griego Y2 condiciona la carga del delta, con unos 2,5 kg por movimiento, y la tasa requerida de Y1 y Y3 justifica dos deltas en paralelo.</p></header>
+      <p>El intercambio de señales contempla marcha, receta, solicitud de pick, confirmación y caja llena. La presentación incluye un ejemplo RAPID simplificado. La propuesta de seguridad prevé separación física de la celda, resguardos y enclavamientos para limitar el acceso durante el movimiento.</p>
+      <p><a class="link" href={base+'descargas/Seleccion_Robots_Kuajo.xlsx'}>Matriz de selección y dimensionamiento</a></p>
+      <div class="evidence-grid">
+        <figure class="fig evidence"><img src={media+'robot_celda.jpg'} alt="Distribución de la celda robotizada en RobotStudio" loading="lazy" /><figcaption class="fig__cap"><b>Layout de la celda</b></figcaption></figure>
+        {clips.slice(4).map(clip => <figure class="fig evidence"><video controls preload="none" playsinline aria-label={clip.title} src={media+clip.file}></video><figcaption class="fig__cap"><b>{clip.title}</b><span>{clip.description}</span></figcaption></figure>)}
+      </div>
+    </section>
+
+    <section class="block" id="scada-integracion" aria-labelledby="scada-integracion-t">
+      <header class="block__head"><h3 class="block__t" id="scada-integracion-t">SCADA, comunicaciones y trazabilidad de la orden</h3>
+        <p class="block__lead">La interfaz aplicó criterios de ISA-101: fondo neutro y color para anomalías. Reúne estado y etapa de línea, recetas, lotes, alarmas, tendencias de temperatura, nivel y peso, e indicadores del MES.</p></header>
+      <dl class="kv">{conexiones.map(([puesto, herramientas, datos]) => <div><dt>{puesto}</dt><dd><b>{herramientas}.</b> {datos}</dd></div>)}</dl>
+      <p>En la arquitectura de control, EtherNet/IP corresponde al entorno Rockwell y OPC DA al trayecto RSLinx–NX. Los portátiles intercambian mandos y telemetría por MQTT. Los puentes de Node-RED registran los cambios de estado y conteos, mientras HTTPS conecta el SCADA con el MES.</p>
+      <p><a class="link" href={tree+'08_nodered/pc1'}>Puente del PLC en PC1</a> · <a class="link" href={blob+'mes/integrations/Kuajo_P3_Deltas_Enlace_MES.json'}>Flujo final de PC3</a> · <a class="link" href={base+'descargas/Contrato_Senales_Topicos_Kuajo_L1.pdf'}>Contrato de señales y tópicos</a></p>
+      <div class="evidence-grid">
+        {capturas.map(x => <figure class="fig evidence"><img src={media+x.file} alt={x.description} loading="lazy" /><figcaption class="fig__cap"><b>{x.title}</b><span>{x.description}</span></figcaption></figure>)}
+      </div>
+
+      <div class="block">
+        <h4 class="block__t">Demostración integrada · orden Y1 de 12 unidades</h4>
+        <ol class="demo-steps">
+          <li>Crear y liberar la orden en el ERP. Ubicar la misma referencia en el MES.</li>
+          <li>Abrir la cola de solicitudes en el SCADA. Cargar la receta Y1 y observar la respuesta de marcha o paro del banco.</li>
+          <li>Seguir la línea de vasos en NX, la operación de la celda en RobotStudio y el retorno de conteos al SCADA y al MES.</li>
+          <li>Revisar el resultado, liberar el lote desde calidad y consultar el inventario en el ERP.</li>
+        </ol>
+        <figure class="fig evidence"><video controls preload="none" playsinline aria-label="Grabación de la demostración integrada" src={media+'demo_en_vivo.mp4'}></video><figcaption class="fig__cap"><b>Grabación de la demostración usada en las diapositivas</b><span>El recorrido de arriba describe el guion del ensayo.</span></figcaption></figure>
+      </div>
+    </section>
+
+    <section class="block" id="mes-erp" aria-labelledby="mes-erp-t">
+      <header class="block__head"><h3 class="block__t" id="mes-erp-t">ERP y MES en la nube</h3>
+        <p class="block__lead">El ERP administra planeación, órdenes, inventario y costos. El MES registra ejecución, controles de calidad, paradas y genealogía. El puente enlaza órdenes y eventos de lote con su referencia original.</p></header>
+      <p>El tablero muestra el rendimiento medido y el ajuste académico del demostrador. El rendimiento simulado aplica un factor ×4 con tope de 85 %. El OEE simulado combina ese rendimiento con la disponibilidad y calidad medidas.</p>
+      <div class="evidence-grid">
+        <figure class="fig evidence"><img src={media+'diapo-mes.png'} alt="Resumen de planta del MES con indicadores del turno y cola de producción" loading="lazy" /><figcaption class="fig__cap"><b>MES · resumen de planta</b><span>Captura de la sustentación con el OEE medido del ensayo.</span></figcaption></figure>
+        <figure class="fig evidence"><img src={media+'diapo-erp.png'} alt="Planeación del ERP con órdenes maestras y confirmaciones del MES" loading="lazy" /><figcaption class="fig__cap"><b>ERP · órdenes maestras e intercambio con el MES</b></figcaption></figure>
+      </div>
+      <p><a class="link" href="https://kuajo-apm.alwaysdata.net/erp/">Abrir ERP</a> · <a class="link" href="https://kuajo-apm.alwaysdata.net/mes/">Abrir MES</a> · <a class="link" href={base+'descargas/Guia_Implementacion_Kuajo_V3.pdf'}>Guía de puesta en marcha</a></p>
+    </section>
+  </div>
+</section>
+
+<style>
+  .evidence-grid { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:var(--s-5); margin-top:var(--s-5); }
+  .evidence { min-width:0; }
+  .evidence :is(video,img) { display:block; width:100%; height:auto; }
+  .evidence video { aspect-ratio:16/9; background:#142724; }
+  .demo-steps { padding-inline-start:1.35rem; margin-block:var(--s-4); list-style:decimal; }
+  .demo-steps li { margin-block:var(--s-2); }
+  .block > p { margin-block:var(--s-3); }
+  @media (max-width:42rem) { .evidence-grid { grid-template-columns:1fr; } }
+</style>

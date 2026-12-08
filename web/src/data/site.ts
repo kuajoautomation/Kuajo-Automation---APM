@@ -1,6 +1,6 @@
-// Contenido del sitio. Fuente principal: Informe_Kuajo_APM_2026-2_Linea1_Yogures (versión B, 11/10/2026).
+// Contenido del sitio. Fuentes principales: informe final, sustentación final y libros de planeación y Tecnomatix.
 // Las series largas (Gantt, histograma, flujos, instrumentos, matrices) vienen de excel.json,
-// que se genera desde el libro Planeacion_PM4R_Kuajo_Pomar.xlsx con `npm run sync`.
+// que se genera desde el libro Planeacion_PM4R_Kuajo_Pomar_Final.xlsx con `npm run sync`.
 // `npm run check` compara las cifras de este archivo con el Excel.
 // Todo dato operativo es un supuesto del caso académico.
 
@@ -13,17 +13,17 @@ export const site = {
   description:
     'Kuajo Automation integra proceso, PLC, SCADA, MES y ERP bajo ISA-95 e ISA-88. Propuesta de transformación digital industrial para la línea de yogures de Lácteos Pomar, Cajicá (caso académico).',
   repo: 'https://github.com/kuajoautomation/Kuajo-Automation---APM',
-  video: 'https://www.youtube.com/watch?v=E6pVgTWkzJ8', // video de la sustentación en YouTube
+  video: 'https://www.youtube.com/watch?v=E6pVgTWkzJ8',
   course: 'Automatización de Procesos de Manufactura · 2026-2',
   university: 'Universidad Nacional de Colombia',
   disclaimer:
     'Caso académico. Lácteos Pomar es una empresa real usada como referencia de escala y portafolio; los problemas, indicadores y datos operativos son supuestos del curso.',
   coords: '04°55′N 74°02′W',
   rev: 'REV.D',
-  informe: 'Informe versión B · 11 oct. 2026',
+  informe: 'Informe final · 8 dic. 2026',
   preliminar:
     'Las metas de proceso y las cifras financieras son estimaciones basadas en cálculos preliminares, con datos supuestos del caso académico. Se confirmarán con la medición de la línea base y con cotizaciones. El cálculo completo está en el informe y en el libro de planeación (anexo A).',
-  videoNota: 'Video en edición (25 a 30 min)',
+  videoNota: 'Video final en edición',
 };
 
 /** Textos de la etiqueta de estimación preliminar (componente Preliminar). */
@@ -39,6 +39,7 @@ export const sections = [
   { id: 'propuesta', n: '06', code: 'KA-PFD', label: 'Proceso propuesto', short: 'Propuesta' },
   { id: 'recetas', n: '07', code: 'KA-REC', label: 'Recetas e ISA-88', short: 'ISA-88' },
   { id: 'arquitectura', n: '08', code: 'KA-ARQ', label: 'Arquitectura ISA-95', short: 'ISA-95' },
+  { id: 'demostrador', n: '08A', code: 'KA-DEM', label: 'Demostrador y sustentación final', short: 'Demostrador' },
   { id: 'instrumentacion', n: '09', code: 'KA-INS', label: 'Instrumentación y P&ID', short: 'P&ID' },
   { id: 'simulacion', n: '10', code: 'KA-SIM', label: 'Simulación', short: 'Simulación' },
   { id: 'resultados', n: '11', code: 'KA-RES', label: 'Resultados por módulo', short: 'Módulos' },
@@ -52,7 +53,7 @@ export const sections = [
 ] as const;
 export type SectionId = (typeof sections)[number]['id'];
 /** Secciones visibles en la barra de navegación de escritorio. */
-export const navQuick: SectionId[] = ['actual', 'vsm', 'arquitectura', 'simulacion', 'planeacion', 'evaluacion', 'oferta'];
+export const navQuick: SectionId[] = ['vsm', 'arquitectura', 'demostrador', 'simulacion', 'planeacion', 'evaluacion', 'oferta'];
 
 /* ------------------------------------------------------------------ */
 /* KPIs principales y tabla de indicadores (Tablas 1.1 y 6.9)          */
@@ -375,7 +376,7 @@ export const simKpis: [string, string, string, string, string, string][] = [
   ['Lotes atrasados a 13 semanas', '—', '3', '—', '2', '21 (crece)'],
 ];
 export const simModel = [
-  { k: 'Herramienta', v: 'Simulador propio de eventos discretos en Python, paso de 1 min (sim.py). El modelo en Tecnomatix Plant Simulation está en curso con los mismos datos.' },
+  { k: 'Herramienta', v: 'Modelo preliminar: simulador propio de eventos discretos en Python, paso de 1 min (sim.py).' },
   { k: 'Réplicas', v: '10 réplicas de 13 semanas (1 de calentamiento); promedio ± desviación estándar.' },
   { k: 'Fallas', v: 'Distribución exponencial por equipo con su MTBF y MTTR.' },
   { k: 'Reglas', v: 'U-224 dedicado al kéfir; un fermentador solo se vacía si hay sitio en el pulmón o en la maduración.' },
@@ -396,11 +397,11 @@ export const modules: { n: string; t: string; owner: string; tools: string[]; d:
   { n: 'M01', t: 'Transformación Digital Industrial', owner: 'Paula · Jose Luis', tools: ['ISA-95', 'Red OT/IT', 'ISA-88', 'P&ID'], d: 'Arquitectura ISA-95 y red OT/IT, modelos físico y procedimental ISA-88 y P&ID preliminar con 86 tags.', status: 'Entregado' },
   { n: 'M02', t: 'Gestión de la producción', owner: 'Juan · David', tools: ['VSM', 'KPIs', 'Python'], d: 'VSM actual y futuro, línea base de KPIs y simulación de eventos discretos en Python con 3 escenarios.', status: 'Entregado' },
   { n: 'M03', t: 'Planeación de proyectos', owner: 'Duvan · Ian', tools: ['EDT', 'Cronograma', 'Presupuesto', 'Oferta'], d: 'EDT, cronograma nivelado, presupuesto, flujos de Pomar y Kuajo y oferta comercial.', status: 'Entregado' },
-  { n: 'M04', t: 'Simulación en Tecnomatix', owner: 'Juan · David', tools: ['Plant Simulation'], d: 'Modelo en Tecnomatix con los mismos objetos y datos del modelo en Python.', status: 'En curso' },
+  { n: 'M04', t: 'Simulación en Tecnomatix', owner: 'Paula · Juan', tools: ['Plant Simulation'], d: '65 corridas, análisis por capacidad de pulmón y demanda, e informe técnico con contraste frente al modelo Python.', status: 'Entrega final' },
   { n: 'M05', t: 'Controladores industriales', owner: 'Jose Luis · David', tools: ['Grafcet', 'Ladder', 'Logix Emulate'], d: 'Grafcet y Ladder en Logix Emulate, con las recetas de la línea 1.', status: 'Entrega final' },
-  { n: 'M06', t: 'SCADA', owner: 'Ian · Paula', tools: ['Ignition', 'ISA-101', 'OPC'], d: 'SCADA en Ignition con HMI según ISA-101 y comunicación OPC.', status: 'Entrega final' },
+  { n: 'M06', t: 'SCADA', owner: 'Juan · Ian', tools: ['Node-RED', 'ISA-101', 'MQTT'], d: 'SCADA Node-RED en el banco, con supervisión de lotes y alarmas. Ignition es la plataforma de referencia en la propuesta industrial.', status: 'Entrega final' },
   { n: 'M07', t: 'Digital Factory', owner: 'Ian · Juan', tools: ['Gemelo digital', 'Logix Emulate'], d: 'Gemelo digital de la línea 1 conectado a Logix Emulate.', status: 'Entrega final' },
-  { n: 'M08', t: 'Celda robotizada', owner: 'Jose Luis · Duvan', tools: ['RobotStudio', 'Riesgos'], d: 'Diseño de la celda, simulación en RobotStudio y análisis de riesgos.', status: 'Entrega final' },
+  { n: 'M08', t: 'Celda robotizada', owner: 'David · Jose Luis', tools: ['RobotStudio', 'RAPID', 'Riesgos'], d: 'Diseño de celda, selección documentada de los robots, simulación en RobotStudio y análisis de riesgos.', status: 'Entrega final' },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -484,7 +485,7 @@ export const offer = {
     'Ingeniería conceptual, básica y de detalle: diagnóstico, VSM, arquitectura ISA-95/88, P&ID, FDS y planos eléctricos.',
     '52 instrumentos de campo nuevos (con NIR, registrador del PCC 1, 8 lectores de código y RFID de formato), 24 válvulas mix-proof, 13 válvulas de control, válvula de desvío, 12 variadores e inspección en 2 llenadoras.',
     'PLC ControlLogix con fases ISA-88 para Y1, Y2 y Y3, y PLC de seguridad para la celda.',
-    'Celda robotizada: 2 robots delta, 1 paletizador con 2 estaciones, envolvedora y etiquetado GS1-128.',
+    'Celda robotizada: 2 robots delta ABB IRB 360-3/1130 FlexPicker, 1 paletizador ABB IRB 460 con 2 estaciones, envolvedora y etiquetado GS1-128.',
     'SCADA Ignition con HMI ISA-101 e historian; MES Sepasoft e interfaz con SAP.',
     'Infraestructura OT/IT: servidores redundantes, red industrial y DMZ con firewall (ISA/IEC 62443).',
     'Gemelo digital y FAT virtual con Logix Emulate antes de la parada.',
@@ -538,12 +539,12 @@ export const plant = [
 /* ------------------------------------------------------------------ */
 export const conclusions = [
   'Estimamos que la línea de yogures puede producir 20 % más sin comprar equipos de proceso, subiendo el OEE de 55 % a cerca de 78 %.',
-  'La simulación preliminar lo respalda y dice qué cuidar en la operación: escalonar las pausas y secuenciar con el MES, porque la fermentación pasa a ser la restricción.',
+  'En Tecnomatix, la propuesta escalonada de 20 t produce 50.995 kg/día a demanda base, con 97,32 % de cobertura y 58,88 % de OEE efectivo estimado en U-232. El 78 % permanece como meta de diseño.',
   'Un solo procedimiento ISA-88 produce las tres recetas, y el MES integrado con SAP bajaría la trazabilidad de 6 h a menos de 30 min.',
   'Con cálculos preliminares, el proyecto valdría para Pomar unos $15.000 M en valor presente (inversión ≈ $9.600 M) y resiste escenarios adversos.',
   'Para Kuajo es un buen contrato (≈ 11 % neto), con un riesgo de caja que se financia con un crédito rotativo, y deja la planta lista para seguir con UHT y quesos.',
 ];
-export const nextSteps = 'Medir la línea base para confirmar estas estimaciones, terminar el modelo en Tecnomatix, reemplazar estimaciones por cotizaciones y preparar la Fase 2.';
+export const nextSteps = 'Medir la línea base de planta, validar escenarios de capacidad y sincronización con datos operativos, confirmar las cotizaciones y preparar la Fase 2.';
 
 /* ------------------------------------------------------------------ */
 /* Equipo y trabajo en equipo (secciones 2 y 15)                       */
@@ -577,7 +578,7 @@ export const commitments: { c: string; r: string; f: string; hecho?: boolean; no
   { c: 'Repositorio por módulos y archivo con los 3 enlaces', r: 'R6 (R1 sube el archivo)', f: '12/10/2026', hecho: true },
   { c: 'Página web con las cifras del informe y el proceso de aprendizaje', r: 'R6, con textos de cada integrante', f: '12/10/2026', hecho: true },
   { c: 'Video con los 6 integrantes', r: 'R6 edita; todos graban', f: '12/10/2026', hecho: true, nota: 'Publicado en YouTube, con los 6 integrantes e intro y outro de Kuajo.' },
-  { c: 'Modelo en Tecnomatix con los 3 escenarios', r: 'R4 (apoyo de R3)', f: '19/10/2026' },
+  { c: 'Modelo en Tecnomatix con los 3 escenarios', r: 'R4 (apoyo de R2 y R3)', f: '19/10/2026', hecho: true, nota: 'Se documentaron 65 corridas en el análisis final.' },
   { c: 'Segundo pulmón y programación de fermentadores en el modelo', r: 'R3 y R4', f: '26/10/2026' },
   { c: 'Cotizaciones de válvulas, inspección, celda y robots', r: 'R5 y R1', f: '26/10/2026' },
   { c: 'Celda en RobotStudio, gemelo digital, PLC y SCADA', r: 'R5 y R6, con R2', f: '07/12/2026' },
@@ -587,9 +588,19 @@ export const commitments: { c: string; r: string; f: string; hecho?: boolean; no
 /* Descargas y fuentes                                                 */
 /* ------------------------------------------------------------------ */
 export const downloads = [
+  { k: 'Informe final de ingeniería (Word)', f: 'descargas/Informe_Kuajo_APM_2026-2_Linea1_Yogures_Final.docx', n: 'Versión final del 8 de diciembre' },
+  { k: 'Anexo A · Planeación PM4R final (Excel)', f: 'descargas/Planeacion_PM4R_Kuajo_Pomar_Final.xlsx', n: 'Oferta, EDT, recursos, cronograma, presupuesto y evaluación financiera' },
+  { k: 'Informe técnico de Tecnomatix (PDF)', f: 'descargas/Informe_Tecnico_Simulacion_Kuajo_Tecnomatix.pdf', n: 'Escenarios, validación, supuestos y conclusiones' },
+  { k: 'Análisis detallado de Tecnomatix (Excel)', f: 'descargas/Kuajo_Analisis_Tecnomatix_Detallado.xlsx', n: '13 configuraciones, 65 corridas y sensibilidad' },
+  { k: 'Resultados corregidos de las réplicas', f: 'descargas/Analisis_replicas_Tecnomatix_OEE_CORREGIDO.xlsx', n: 'Estadísticas y metodología del OEE' },
+  { k: 'Selección y dimensionamiento de robots', f: 'descargas/Seleccion_Robots_Kuajo.xlsx', n: 'Alternativas, cargas, alcance y fichas técnicas' },
+  { k: 'Guion de referencia de la sustentación', f: 'descargas/Guion_Sustentacion_Kuajo_APM_2026-2.pdf', n: 'Secuencia de exposición' },
+  { k: 'Guía de implementación V3', f: 'descargas/Guia_Implementacion_Kuajo_V3.pdf', n: 'Configuración e integración del banco' },
+  { k: 'Guía de la línea digital', f: 'descargas/Guia_Linea_Digital_Kuajo_APM_2026-2.pdf', n: 'Gemelo digital y prueba de la línea' },
+  { k: 'Contrato de señales y tópicos', f: 'descargas/Contrato_Senales_Topicos_Kuajo_L1.pdf', n: 'Intercambio de datos del demostrador' },
   { k: 'Informe de avance (PDF)', f: 'descargas/Informe_Kuajo_APM_2026-2_Linea1_Yogures.pdf', n: '112 páginas · versión B' },
   { k: 'Resumen de estimaciones (Excel)', f: 'descargas/Resumen_Estimaciones_Kuajo.xlsx', n: 'Resumen de 5 hojas: cifras clave, supuestos y la referencia a la hoja y celda del libro completo de donde sale cada una' },
-  { k: 'Anexo A · Planeación PM4R (Excel)', f: 'descargas/Planeacion_PM4R_Kuajo_Pomar.xlsx', n: '23 hojas con fórmulas vivas' },
+  { k: 'Anexo A · Planeación PM4R de avance (Excel)', f: 'descargas/Planeacion_PM4R_Kuajo_Pomar.xlsx', n: 'Versión de la entrega intermedia' },
   { k: 'Anexo B · Figuras en A3 (PDF)', f: 'descargas/Anexo_B_Figuras_A3.pdf', n: '12 figuras técnicas vectoriales' },
   { k: 'Anexo C · Líneas 2 y 3 (Word)', f: 'descargas/Anexo_C_Lineas_2_y_3.docx', n: 'Quesos y UHT: recetas, parámetros y KPIs' },
   { k: 'Anexo D · Simulador (Python)', f: 'descargas/sim.py', n: 'Eventos discretos, sin librerías externas' },
@@ -619,6 +630,7 @@ export const sources = [
   'Instrumart. Sensores de pH Endress+Hauser.',
   'Instrumart. Transmisor Liquiline CM42.',
   'EVS Robot. Industrial Robot Price 2026.',
+  'ABB Robotics. Fichas técnicas IRB 360 FlexPicker e IRB 460.',
   'Standard Bots. Robotic palletizing cost 2026.',
   'Anexee. SCADA pricing 2026.',
   'Damodaran (ene. 2026). Costo de capital por industria (Food Processing).',

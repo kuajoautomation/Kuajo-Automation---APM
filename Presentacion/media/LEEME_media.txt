@@ -1,0 +1,24 @@
+Presentación final Kuajo · espacios para videos e imágenes
+==========================================================
+
+Guarda cada archivo en la carpeta "media", junto al HTML:
+  Presentacion\media\<nombre>.mp4   (o .webm, .png, .jpg)
+Al abrir la presentación, cada espacio se llena solo. Los videos se reproducen
+en silencio y en bucle cuando llegas a su diapositiva. La tecla V los pausa.
+
+Diap.  Nombre          Qué grabar
+16     tecnomatix      Modelo de Plant Simulation y variables (listo: imagen; el video AVI de 1,1 GB no se incluyó)
+18     nx_planta       Animación de la planta (Animación2.mp4, 65 s) (listo)
+21     nx_vasos        Línea de vasos Y1/Y2 (listo)
+21     nx_botellas     Línea de botellas Y3 (listo)
+34     ensayo_plc_nx   Ensayo en NX: vasos, paletizado y botellas, 43 s (listo)
+36     robot_celda     Layout de la celda en RobotStudio (listo)
+39     robotstudio     Celda en RobotStudio, 40 s (listo)
+42     scada           Sinóptico del SCADA (listo)
+43     scada_alarmas   Pantalla de operación del SCADA (listo)
+44     nodered         Flujos de Node-RED (listo)
+56     demo_en_vivo    Grabación de la demo, 11:50 con audio y controles (listo)
+
+Teclas: → / espacio = siguiente · ← = anterior · F = pantalla completa
+        N = notas del orador con el tiempo de cada diapositiva · H = ayuda
+Exposición estimada: ≈ 30 min (≈ 5 min por persona) (58 diapositivas) + 8–10 min de demo en vivo.

@@ -1,4 +1,4 @@
-// Sincroniza src/data/excel.json con el libro Planeacion_PM4R_Kuajo_Pomar.xlsx (valores calculados).
+// Sincroniza los datos publicados con los libros finales de planeación y simulación.
 // Uso: npm run sync   (o: node scripts/sync-excel.mjs ruta/al/libro.xlsx)
 // El JSON se versiona: la compilación no necesita leer el Excel.
 import XLSX from 'xlsx';
@@ -8,10 +8,41 @@ import { fileURLToPath } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 // Fuente: el Excel de la carpeta 05_pm4r/ del repositorio.
-const xlsxPath = process.argv[2] ?? path.resolve(here, '../../05_pm4r/Planeacion_PM4R_Kuajo_Pomar.xlsx');
+const xlsxPath = process.argv[2] ?? path.resolve(here, '../../05_pm4r/Planeacion_PM4R_Kuajo_Pomar_Final.xlsx');
 const out = path.resolve(here, '../src/data/excel.json');
 
 const wb = XLSX.readFile(xlsxPath);
+const libroTecnomatix = XLSX.readFile(path.resolve(here, '../../Tecnomatix/Kuajo_Analisis_Tecnomatix_Detallado.xlsx'));
+const lectura = (nombre) => XLSX.utils.sheet_to_json(libroTecnomatix.Sheets[nombre], { header: 1 });
+const filasBase = lectura('Comparacion_base');
+const filasKpi = lectura('KPI');
+const columnasKpi = filasKpi[0];
+const baseTakt = ['ASIS_10K', 'TOBE_FIJA_20K_D100', 'TOBE_ESC_20K_D100'].map((codigo) =>
+  filasKpi.find((fila) => fila[0] === codigo)?.[columnasKpi.indexOf('Takt s/kg')]);
+const indicadores = [
+  ['Producción vendible (kg/día)', 'Producción vendible', 'kg/día'],
+  ['Incremento vs AS-IS', 'Incremento frente al escenario actual', '%'],
+  ['Cobertura de meta común 52.400', 'Cobertura de la meta común de 52.400 kg/día', '%'],
+  ['OEE efectivo U232', 'OEE efectivo estimado U-232', '%'],
+  ['Takt s/kg', 'Takt según tiempo planificado de cada escenario', 's/kg'],
+  ['MLT Y1 ajustado (h)', 'Tiempo de flujo Y1', 'h'],
+  ['MLT Y2 ajustado (h)', 'Tiempo de flujo Y2', 'h'],
+  ['MLT Y3 ajustado (h)', 'Tiempo de flujo Y3', 'h'],
+  ['Horas programadas total', 'Horas programadas', 'h'],
+  ['Cola final (lotes)', 'Cola final promedio', 'lotes'],
+];
+const comparacion = indicadores.map(([clave, indicador, unidad]) => ({
+  indicador, unidad, valores: clave === 'Takt s/kg' ? baseTakt : filasBase.find((fila) => fila[0] === clave)?.slice(1, 4),
+}));
+const configuraciones = filasKpi.slice(1).filter((fila) => /^(ASIS|TOBE)_/.test(fila[0])).map((fila) => ({
+  codigo: fila[0], vendible: fila[columnasKpi.indexOf('TH kg/día')], oee: fila[columnasKpi.indexOf('OEE U232')],
+  cobertura: fila[columnasKpi.indexOf('Cobertura')], mlt: fila[columnasKpi.indexOf('MLT Y1 h ajustado')],
+}));
+if (comparacion.some(({ valores }) => valores?.length !== 3 || !valores.every(Number.isFinite)) ||
+  configuraciones.length !== 13 || configuraciones.some(({ codigo, ...valores }) => !Object.values(valores).every(Number.isFinite))) {
+  throw new Error('El Excel de Tecnomatix no incluye la comparación completa y las 13 configuraciones esperadas.');
+}
+writeFileSync(path.resolve(here, '../src/data/tecnomatix.json'), JSON.stringify({ comparacion, configuraciones }, null, 2) + '\n');
 const rows = (sheet) => XLSX.utils.sheet_to_json(wb.Sheets[sheet], { header: 1, raw: true, defval: null, blankrows: true });
 const num = (v) => (typeof v === 'number' ? v : v == null || v === '' ? null : Number(v));
 const str = (v) => (v == null ? '' : String(v).replace(/\s+/g, ' ').trim());

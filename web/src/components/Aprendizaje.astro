@@ -5,9 +5,21 @@ import { team, teamRules, logbook, commitments, groupReflection, reflections, PE
 ---
 <section class="sec" id="aprendizaje" aria-labelledby="aprendizaje-t">
   <div class="wrap">
-    <SectionHead id="aprendizaje" title="Una reunión semanal, un documento compartido y GitHub para lo que sigue." note="Sección 15 · proceso de aprendizaje">
-      <p class="sec__intro lead">Cómo se organiza el equipo de Kuajo para el proyecto del curso. Lo del proyecto con Pomar está en las matrices de comunicaciones y RACI (sección 12).</p>
+    <SectionHead id="aprendizaje" title="Proceso de aprendizaje y trabajo en equipo" note="Reflexión de la entrega final">
+      <p class="sec__intro lead">La integración dependió de acordar el significado de cada evento entre control, supervisión y gestión. Las reuniones semanales y el documento compartido sirvieron para planear el trabajo. Los contratos de señales, el repositorio y las pruebas cruzadas sirvieron para unir los módulos.</p>
     </SectionHead>
+
+    <div class="block block--first cols cols--57">
+      <article>
+        <header class="block__head"><h3 class="block__t">Gestión y colaboración en la integración</h3></header>
+        <p>La división por módulos permitió trabajar en paralelo. El cierre exigió revisar juntos la correspondencia entre señales, unidades y estados de lote. Un ejemplo fue seguir la misma orden desde el ERP hasta el MES y el SCADA. Para una siguiente iteración, el equipo puede programar pruebas cruzadas desde el comienzo y registrar la versión, el resultado y la evidencia de cada ensayo.</p>
+      </article>
+      <article>
+        <header class="block__head"><h3 class="block__t">Uso crítico de IA generativa</h3></header>
+        <p>Durante el desarrollo de Kuajo, ChatGPT apoyó la revisión de contratos y la formulación de pruebas para ERP, MES y Node-RED. La revisión tomó como referencia el flujo publicado, la cola visible en el SCADA y la respuesta de los servicios. Los estados de las órdenes y los eventos del ensayo se comprobaron en las aplicaciones.</p>
+        <p>Otro ejemplo fue conciliar las cifras de simulación. La asistencia ayudó a detectar que la presentación mezclaba el OEE meta, el OEE de Tecnomatix y el ajuste académico del MES. Para el sitio se cotejaron los valores con el Excel de réplicas y la configuración del tablero. El aprendizaje fue contrastar cada sugerencia con la fuente del dato y conservar su contexto antes de publicarla.</p>
+      </article>
+    </div>
 
     <div class="block block--first cols cols--57">
       <div>
@@ -35,11 +47,11 @@ import { team, teamRules, logbook, commitments, groupReflection, reflections, PE
 
     <div class="block cols cols--57">
       <article>
-        <header class="block__head"><h3 class="block__t">Reflexión grupal.</h3></header>
+        <header class="block__head"><h3 class="block__t">Reflexión grupal de la entrega intermedia</h3></header>
         {groupReflection ? <div class="apr__group">{groupReflection.map((p) => <p>{p}</p>)}</div> : <p class="apr__text apr__text--pending"><span class="pending">{PENDING}</span> La escribe el equipo para la entrega final.</p>}
       </article>
       <div>
-        <h3 class="micro">Reflexiones individuales</h3>
+        <h3 class="micro">Reflexiones individuales de la entrega intermedia</h3>
         <ol style="margin-top: var(--s-3)">
           {team.map((m) => (
             <li>

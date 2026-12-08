@@ -8,7 +8,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '..');
-const xlsxPath = process.argv[2] ?? path.resolve(root, '../05_pm4r/Planeacion_PM4R_Kuajo_Pomar.xlsx'); // Excel de la carpeta 05_pm4r/
+const xlsxPath = process.argv[2] ?? path.resolve(root, '../05_pm4r/Planeacion_PM4R_Kuajo_Pomar_Final.xlsx'); // Excel de la carpeta 05_pm4r/
 const site = await import(pathToFileURL(path.join(root, 'src/data/site.ts')).href);
 const json = JSON.parse(readFileSync(path.join(root, 'src/data/excel.json'), 'utf8'));
 const wb = XLSX.readFile(xlsxPath);

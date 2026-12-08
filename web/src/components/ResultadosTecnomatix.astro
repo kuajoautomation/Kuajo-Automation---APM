@@ -1,0 +1,49 @@
+---
+import resultado from '../data/tecnomatix.json';
+import { num, pct } from '../lib/fmt';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const formatear = (valor: number, unidad: string) => unidad === '%' ? pct(valor, 2) : num(valor, unidad === 'kg/día' ? 0 : 2);
+---
+<article class="block block--first" aria-labelledby="tecnomatix-t">
+  <header class="block__head">
+    <h3 class="block__t" id="tecnomatix-t">Resultados finales de Tecnomatix Plant Simulation</h3>
+    <p class="block__lead">65 corridas de eventos discretos: 13 configuraciones con 5 réplicas cada una. Cada corrida cubre 91 días, con 7 de calentamiento y 84 de medición. El modelo simula lotes y estima el comportamiento de las llenadoras a partir de conteos y velocidades nominales.</p>
+  </header>
+  <div class="tbl-wrap" style="--tbl-min: 690px" tabindex="0" role="region" aria-label="Comparación de escenarios de Tecnomatix">
+    <table class="table">
+      <caption class="micro">Configuraciones representativas a demanda base</caption>
+      <thead><tr><th scope="col">Indicador</th><th scope="col">Actual · 10 t</th><th scope="col">Propuesta fija · 20 t</th><th scope="col">Propuesta escalonada · 20 t</th></tr></thead>
+      <tbody>{resultado.comparacion.map(({ indicador, unidad, valores }) => (
+        <tr><th scope="row">{indicador} {unidad && <small>({unidad})</small>}</th>{valores.map(v => <td class="num">{formatear(v, unidad)}</td>)}</tr>
+      ))}</tbody>
+    </table>
+  </div>
+  <p class="note">Las dos propuestas de 20 t dan una producción vendible similar a demanda base. El escenario escalonado reduce la cola final y el tiempo de flujo, con 144 horas programadas adicionales durante el periodo comparado. El OEE del 78 % es una meta de diseño. El OEE efectivo estimado por Tecnomatix y el OEE académico del MES se calculan para pruebas distintas.</p>
+  <details class="fold">
+    <summary>Consultar las 13 configuraciones y la sensibilidad a la demanda</summary>
+    <div class="fold__body">
+      <p>10K y 20K indican la capacidad del pulmón en kilogramos. D100, D110 y D120 aplican el 100 %, 110 % y 120 % de la demanda base de la propuesta.</p>
+      <div class="tbl-wrap" style="--tbl-min: 640px" tabindex="0" role="region" aria-label="Sensibilidad y resultados de Tecnomatix">
+        <table class="table">
+          <thead><tr><th scope="col">Configuración</th><th scope="col">Vendible (kg/día)</th><th scope="col">OEE efectivo U-232</th><th scope="col">Cobertura propia</th><th scope="col">MLT Y1 (h)</th></tr></thead>
+          <tbody>{resultado.configuraciones.map(({ codigo, vendible, oee, cobertura, mlt }) => (
+            <tr><th scope="row"><code>{codigo}</code></th><td class="num">{num(vendible)}</td><td class="num">{pct(oee, 2)}</td><td class="num">{pct(cobertura, 2)}</td><td class="num">{num(mlt, 2)}</td></tr>
+          ))}</tbody>
+        </table>
+      </div>
+    </div>
+  </details>
+  <div class="block cols cols--57">
+    <figure class="fig"><img src={base+'descargas/media/tecnomatix.jpg'} alt="Modelo de la línea de yogures en Tecnomatix Plant Simulation" loading="lazy" /><figcaption class="fig__cap"><b>Modelo mostrado en la sustentación</b></figcaption></figure>
+    <figure class="fig"><img src={base+'descargas/media/variablesTecnomatix.png'} alt="Pantalla de variables configuradas para la simulación de producción" loading="lazy" /><figcaption class="fig__cap"><b>Variables del experimento</b></figcaption></figure>
+  </div>
+  <figure class="fig block"><video src={base+'descargas/media/tecnomatix.mp4'} poster={base+'descargas/media/tecnomatix.jpg'} controls preload="none" playsinline aria-label="Simulación de la línea en Tecnomatix"></video><figcaption class="fig__cap"><b>Grabación del modelo en Plant Simulation</b></figcaption></figure>
+  <p class="block"><a class="link" href={base+'descargas/Informe_Tecnico_Simulacion_Kuajo_Tecnomatix.pdf'}>Informe técnico</a> · <a class="link" href={base+'descargas/Kuajo_Analisis_Tecnomatix_Detallado.xlsx'}>Excel de resultados y metodología</a></p>
+</article>
+<style>
+  .fig img { display:block; width:100%; height:auto; }
+  .fig video { display:block; width:100%; max-width:54rem; height:auto; }
+  details { margin-top:var(--s-5); }
+  .fold__body p { margin-bottom:var(--s-4); }
+</style>
