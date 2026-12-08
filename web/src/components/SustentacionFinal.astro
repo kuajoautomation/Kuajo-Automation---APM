@@ -26,6 +26,14 @@ const control = [
   ['diapo-grafcet-acciones.jpg', 'Acciones de las etapas de G1'],
   ['diapo-ladder-acciones.jpg', 'Acciones de G1 implementadas en Ladder'],
 ];
+const capitulos = [
+  ['0:09', 'Empresa, caso y alcance'], ['1:55', 'Arquitectura ISA-95 e ISA-88'], ['6:25', 'Producción y VSM'],
+  ['8:26', 'Simulación en Tecnomatix'], ['9:51', 'Gemelo NX MCD'], ['11:48', 'GRAFCET'], ['14:20', 'Ladder en Studio 5000'],
+  ['18:09', 'Robots ABB y RobotStudio'], ['21:43', 'SCADA y Node-RED'], ['23:25', 'MES y ERP'], ['24:42', 'Planeación PM4R'],
+  ['27:36', 'Animación del gemelo'], ['28:41', 'Demostración integrada'], ['40:31', 'Conclusiones'],
+];
+const ytId = (u: string) => (u.match(/(?:youtu\.be\/|v=)([\w-]{11})/) || [])[1];
+const ytStart = (t: string) => t.split(':').reduce((a, x) => a * 60 + Number(x), 0);
 const conexiones = [
   ['PC1 · Control y gemelo', 'Studio 5000, Logix Emulate v32, RSLinx y NX MCD', 'RSLinx expone el enlace OPC DA con NX. El puente de PC1 integra las señales del PLC con MQTT.'],
   ['PC2 · Robótica', 'RobotStudio y controlador virtual ABB', 'El puente usa OPC UA para intercambiar marcha, receta y confirmaciones de pick con el robot.'],
@@ -40,7 +48,19 @@ const conexiones = [
       <p class="sec__intro"><a class="link" href={base+'descargas/Sustentacion_Final_Kuajo_APM_2026-2.html'}>Abrir la presentación con sus medios</a> · <a class="link" href={base+'descargas/Guion_Sustentacion_Kuajo_APM_2026-2.pdf'}>Guion de referencia</a></p>
     </SectionHead>
 
-    <section class="block block--first" id="gemelo-nx" aria-labelledby="gemelo-nx-t">
+    <section class="block block--first" id="videos" aria-labelledby="videos-t">
+      <header class="block__head"><h3 class="block__t" id="videos-t">Videos de la sustentación final y de la entrega intermedia</h3>
+        <p class="block__lead">El video final (≈41 min) recorre las diapositivas narradas por los seis integrantes, la animación del gemelo en NX y la demostración integrada de una orden desde el ERP hasta el banco. El video intermedio se conserva como referencia del avance del 12 de octubre.</p></header>
+      <div class="evidence-grid">
+        <figure class="fig evidence"><iframe class="yt" src={`https://www.youtube-nocookie.com/embed/${ytId(site.videoFinal)}`} title="Video de la sustentación final de Kuajo Automation" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe><figcaption class="fig__cap"><b>Sustentación final · 8 dic. 2026</b><span><a class="link" href={site.videoFinal} rel="noopener">Abrir en YouTube ↗</a></span></figcaption></figure>
+        <figure class="fig evidence"><iframe class="yt" src={`https://www.youtube-nocookie.com/embed/${ytId(site.video)}`} title="Video de la entrega intermedia de Kuajo Automation" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe><figcaption class="fig__cap"><b>Entrega intermedia · 12 oct. 2026</b><span><a class="link" href={site.video} rel="noopener">Abrir en YouTube ↗</a></span></figcaption></figure>
+      </div>
+      <details class="fold"><summary>Capítulos del video final</summary><div class="fold__body">
+        <ol class="chapters">{capitulos.map(([t, k]) => <li><a class="link mono" href={`${site.videoFinal}?t=${ytStart(t)}`} rel="noopener">{t}</a> {k}</li>)}</ol>
+      </div></details>
+    </section>
+
+    <section class="block" id="gemelo-nx" aria-labelledby="gemelo-nx-t">
       <header class="block__head"><h3 class="block__t" id="gemelo-nx-t">Gemelo digital NX MCD y control en Logix Emulate</h3>
         <p class="block__lead">El mapeo OPC DA registra 34 señales: 14 sensores virtuales, 17 actuadores y 3 señales de simulación. El banco representa llenado, sellado o tapado, pesaje, rechazo, encajonado y paletizado.</p></header>
       <div class="tbl-wrap" style="--tbl-min:650px" tabindex="0" role="region" aria-label="Conversión de GRAFCET a Ladder">
@@ -114,7 +134,9 @@ const conexiones = [
   .evidence-grid { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:var(--s-5); margin-top:var(--s-5); }
   .evidence { min-width:0; }
   .evidence :is(video,img) { display:block; width:100%; height:auto; }
-  .evidence video { aspect-ratio:16/9; background:#142724; }
+  .evidence video, .evidence .yt { aspect-ratio:16/9; background:#142724; }
+  .evidence .yt { display:block; width:100%; height:auto; border:0; }
+  .chapters { display:grid; grid-template-columns:repeat(auto-fill, minmax(16rem,1fr)); gap:var(--s-2) var(--s-5); list-style:none; padding:0; margin:0; }
   .demo-steps { padding-inline-start:1.35rem; margin-block:var(--s-4); list-style:decimal; }
   .demo-steps li { margin-block:var(--s-2); }
   .block > p { margin-block:var(--s-3); }

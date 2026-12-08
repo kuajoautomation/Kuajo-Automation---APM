@@ -14,6 +14,8 @@ export const site = {
     'Kuajo Automation integra proceso, PLC, SCADA, MES y ERP bajo ISA-95 e ISA-88. Propuesta de transformación digital industrial para la línea de yogures de Lácteos Pomar, Cajicá (caso académico).',
   repo: 'https://github.com/kuajoautomation/Kuajo-Automation---APM',
   video: 'https://www.youtube.com/watch?v=E6pVgTWkzJ8',
+  /** Video de la sustentación final (8 dic. 2026). `video` conserva el de la entrega intermedia. */
+  videoFinal: 'https://youtu.be/vqcMuYr6W1k',
   course: 'Automatización de Procesos de Manufactura · 2026-2',
   university: 'Universidad Nacional de Colombia',
   disclaimer:
@@ -23,7 +25,7 @@ export const site = {
   informe: 'Informe final · 8 dic. 2026',
   preliminar:
     'Las metas de proceso y las cifras financieras son estimaciones basadas en cálculos preliminares, con datos supuestos del caso académico. Se confirmarán con la medición de la línea base y con cotizaciones. El cálculo completo está en el informe y en el libro de planeación (anexo A).',
-  videoNota: 'Video final en edición',
+  videoNota: 'El video de la sustentación final y el de la entrega intermedia están publicados en YouTube',
 };
 
 /** Textos de la etiqueta de estimación preliminar (componente Preliminar). */
@@ -572,6 +574,7 @@ export const logbook = [
   { f: '28/09/2026', r: 'Arranque del proyecto', d: 'Empresa, roles, las 9 referencias, línea a detalle (yogures) y cliente (Lácteos Pomar).' },
   { f: 'Semanas siguientes', r: 'Trabajo semanal', d: 'Reuniones semanales por Google Meet y documento compartido en Google Docs.' },
   { f: '12/10/2026', r: 'Entrega intermedia', d: 'Repositorio en GitHub, página web, presentación y video.' },
+  { f: '08/12/2026', r: 'Entrega final', d: 'Informe final, Tecnomatix, gemelo NX con Logix Emulate, celda en RobotStudio, SCADA en Node-RED, MES y ERP en la nube, presentación y video de la sustentación.' },
 ];
 /** Tabla 15.2. `hecho`: compromisos ya cumplidos en la entrega intermedia. */
 export const commitments: { c: string; r: string; f: string; hecho?: boolean; nota?: string }[] = [
@@ -582,6 +585,7 @@ export const commitments: { c: string; r: string; f: string; hecho?: boolean; no
   { c: 'Segundo pulmón y programación de fermentadores en el modelo', r: 'R3 y R4', f: '26/10/2026' },
   { c: 'Cotizaciones de válvulas, inspección, celda y robots', r: 'R5 y R1', f: '26/10/2026' },
   { c: 'Celda en RobotStudio, gemelo digital, PLC y SCADA', r: 'R5 y R6, con R2', f: '07/12/2026' },
+  { c: 'Video de la sustentación final', r: 'R1 edita; todos exponen', f: '08/12/2026', hecho: true, nota: 'Publicado en YouTube: diapositivas narradas por los 6 integrantes, animación del gemelo NX y demostración integrada ERP–MES–SCADA–PLC–NX–RobotStudio.' },
 ];
 
 /* ------------------------------------------------------------------ */

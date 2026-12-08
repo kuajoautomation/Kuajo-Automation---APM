@@ -269,7 +269,7 @@ La propuesta conserva los equipos de proceso de Pomar y añade:
 - MES Sepasoft integrado con SAP,
 - pH en línea,
 - inspección automática (pesadora, detector de metales y visión),
-- una celda robotizada con 2 robots delta y un paletizador.
+- una celda robotizada con 2 robots delta ABB IRB 360-3/1130 FlexPicker y un paletizador ABB IRB 460 (selección y dimensionamiento en `05_pm4r/Seleccion_Robots_Kuajo.xlsx` y en la sección 7.8.1 del informe final).
 
 Con la propuesta, la restricción pasa de la llenadora a la **fermentación**, que depende de la biología del cultivo.
 
