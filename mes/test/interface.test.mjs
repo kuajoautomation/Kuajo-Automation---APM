@@ -34,9 +34,10 @@ test('la interfaz presenta el acceso, la sesión y las vistas del piloto',async 
   assert.match(root.innerHTML,/Ingresa a operaciones/);
   const click = dataset => handlers.get('click')({ target:{closest:()=>({dataset})} });
   await click({ action:'demo:supervisor' });
-  assert.match(root.innerHTML,/OEE simulado del turno<\/span><strong>75,24 %/);
+  assert.match(root.innerHTML,/OEE simulado del turno<\/span><strong>72,68 %/);
   assert.match(root.innerHTML,/Desglose del OEE simulado/);
-  assert.match(root.innerHTML,/Rendimiento simulado<\/span><strong>88 %/);
+  assert.match(root.innerHTML,/Rendimiento simulado<\/span><strong>85 %/);
+  assert.match(root.innerHTML,/Rendimiento antes del límite: 88 %/);
   assert.match(root.innerHTML,/Medido: 20 %/);
   assert.equal((root.innerHTML.match(/OEE medido: 17,1 %/g) ?? []).length,2);
   assert.match(root.innerHTML,/ciclo equivalente 3,02 s/);

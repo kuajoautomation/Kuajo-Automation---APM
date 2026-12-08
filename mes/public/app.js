@@ -33,6 +33,7 @@ const fmt = value => value == null ? '—' : n.format(value);
 const percent = value => value == null ? '—' : fmt(value*100)+' %';
 const cycleSeconds = ms => ms == null ? '—' : fmt(ms/1000)+' s';
 const academicFactor = 4.4;
+const academicPerformanceLimit = .85;
 const tm = value => value == null ? '—' : hour.format(value);
 const mins = ms => fmt(ms/60_000)+' min';
 const badge = (value,label = labels[value] ?? value) => `<span class="badge ${esc(value)}"><i></i>${esc(label)}</span>`;
@@ -140,7 +141,7 @@ function stat(title,value,foot) {
 function overview() {
   const m = data.metrics;
   const scaledPerformance = m.performance == null ? null : m.performance*academicFactor;
-  const performance = scaledPerformance == null ? null : Math.min(scaledPerformance,1);
+  const performance = scaledPerformance == null ? null : Math.min(scaledPerformance,academicPerformanceLimit);
   const oee = m.oee == null ? null : m.availability*performance*m.quality;
   const active = data.orders.filter(row=>row.status==='executing');
   const visible = data.orders.filter(row=>['executing','released','executed'].includes(row.status)).slice(0,6);
@@ -167,8 +168,8 @@ function overview() {
         <p>Ciclo medido ${cycleSeconds(m.cycleMs)} · ciclo equivalente ${cycleSeconds(m.cycleMs == null ? null : m.cycleMs/academicFactor)} · estándar ${cycleSeconds(m.idealCycleMs)}.</p>
         <p><strong>Ajuste académico ×${fmt(academicFactor)}.</strong> La capacidad de cómputo limita la velocidad de la simulación.
         El factor representa un escenario de referencia: un ciclo de 11,70 s se divide por 4,4 para proyectar 2,66 s.
-        El OEE simulado multiplica la disponibilidad y la calidad medidas por ese rendimiento ajustado, con un máximo de 100 % para el rendimiento.</p>
-        ${scaledPerformance>1 ? `<p>Rendimiento antes del límite: ${percent(scaledPerformance)}.</p>` : ''}
+        El OEE simulado multiplica la disponibilidad y la calidad medidas por ese rendimiento ajustado, con un máximo de ${percent(academicPerformanceLimit)} para el rendimiento.</p>
+        ${scaledPerformance>academicPerformanceLimit ? `<p>Rendimiento antes del límite: ${percent(scaledPerformance)}.</p>` : ''}
       </div></section>
     </div><section class="panel spaced"><div class="section-head"><div><h2>Estado de estaciones</h2><p>Últimas señales de cada unidad</p></div>${button('nav:assets','Ver planta','quiet')}</div>
       ${assetCards(data.assets.filter(x=>['U-232','U-233','U-234','U-242'].includes(x.unit)))}
