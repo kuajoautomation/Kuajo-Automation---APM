@@ -1,6 +1,7 @@
 ---
 import SectionHead from './SectionHead.astro';
 import { team, teamRules, logbook, commitments, groupReflection, reflections, iaAspectos, PENDING } from '../data/site';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 // Reflexiones: texto de cada integrante en site.ts; las que faltan se muestran como pendientes.
 ---
 <section class="sec" id="aprendizaje" aria-labelledby="aprendizaje-t">
@@ -23,7 +24,7 @@ import { team, teamRules, logbook, commitments, groupReflection, reflections, ia
 
     <div class="block" id="uso-ia" aria-labelledby="uso-ia-t">
       <header class="block__head"><h3 class="block__t" id="uso-ia-t">Uso de IA generativa en el proyecto y en el aprendizaje</h3>
-        <p class="block__lead">Síntesis grupal por aspecto, con un ejemplo concreto en cada uno. El detalle grupal e individual está en las reflexiones de abajo y en el documento de análisis y reflexión entregado en Classroom.</p></header>
+        <p class="block__lead">Síntesis grupal por aspecto, con un ejemplo concreto en cada uno. El detalle grupal e individual está en las reflexiones de abajo y en el <a class="link" href={base+'descargas/Reflexiones_Kuajo_APM_2026-2.pdf'}>documento de análisis y reflexión</a> entregado en Classroom.</p></header>
       <div class="tbl-wrap" style="--tbl-min: 720px" tabindex="0" role="region" aria-label="Uso de IA generativa por aspecto">
         <table class="table ia">
           <thead><tr><th scope="col">Aspecto</th><th scope="col">Síntesis del equipo</th><th scope="col">Ejemplo o evidencia</th></tr></thead>

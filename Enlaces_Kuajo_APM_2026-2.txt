@@ -1,11 +1,20 @@
 Kuajo Automation S.A.S. - Proyecto Integrador APM 2026-2 - Equipo 2
 Universidad Nacional de Colombia
 
-1. Video de sustentacion en YouTube:
+1. Video de la sustentacion final en YouTube:
+https://youtu.be/vqcMuYr6W1k
+
+2. Video de la entrega intermedia en YouTube:
 https://www.youtube.com/watch?v=E6pVgTWkzJ8
 
-2. Pagina web del proyecto:
+3. Pagina web del proyecto:
 https://kuajoautomation.github.io/Kuajo-Automation---APM/
 
-3. Repositorio de GitHub:
+4. Repositorio de GitHub:
 https://github.com/kuajoautomation/Kuajo-Automation---APM
+
+5. MES Kuajo (en la nube):
+https://kuajo-apm.alwaysdata.net/mes/
+
+6. ERP Kuajo (en la nube):
+https://kuajo-apm.alwaysdata.net/erp/

@@ -12,13 +12,17 @@
 Proyecto integrador · Automatización de Procesos de Manufactura 2026-2 · Universidad Nacional de Colombia · Equipo 2
 
 [![Página web](https://img.shields.io/badge/P%C3%A1gina_web-en_l%C3%ADnea-0E5A52?style=for-the-badge&logo=githubpages&logoColor=white)](https://kuajoautomation.github.io/Kuajo-Automation---APM/)
-[![Informe](https://img.shields.io/badge/Informe-PDF-C8D94A?style=for-the-badge&logo=adobeacrobatreader&logoColor=black)](informes/Informe_Kuajo_APM_2026-2_Linea1_Yogures.pdf)
-[![Excel PM4R](https://img.shields.io/badge/Planeaci%C3%B3n_PM4R-Excel-217346?style=for-the-badge&logo=microsoftexcel&logoColor=white)](05_pm4r/Planeacion_PM4R_Kuajo_Pomar.xlsx)
-[![Video](https://img.shields.io/badge/Video-YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/watch?v=E6pVgTWkzJ8)
+[![Video final](https://img.shields.io/badge/Video_final-YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://youtu.be/vqcMuYr6W1k)
+[![Video intermedio](https://img.shields.io/badge/Video_intermedio-YouTube-B00000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/watch?v=E6pVgTWkzJ8)
+[![Informe final](https://img.shields.io/badge/Informe_final-Word-2B579A?style=for-the-badge&logo=microsoftword&logoColor=white)](informes/Informe_Kuajo_APM_2026-2_Linea1_Yogures_Final.docx)
+[![Excel PM4R](https://img.shields.io/badge/Planeaci%C3%B3n_PM4R-Excel-217346?style=for-the-badge&logo=microsoftexcel&logoColor=white)](05_pm4r/Planeacion_PM4R_Kuajo_Pomar_Final.xlsx)
+[![MES](https://img.shields.io/badge/MES-en_la_nube-C8D94A?style=for-the-badge)](https://kuajo-apm.alwaysdata.net/mes/)
+[![ERP](https://img.shields.io/badge/ERP-en_la_nube-C8D94A?style=for-the-badge)](https://kuajo-apm.alwaysdata.net/erp/)
 
 [![Publicación](https://github.com/kuajoautomation/Kuajo-Automation---APM/actions/workflows/deploy-pagina.yml/badge.svg)](https://github.com/kuajoautomation/Kuajo-Automation---APM/actions/workflows/deploy-pagina.yml)
 ![ISA-95](https://img.shields.io/badge/ISA--95-integraci%C3%B3n_OT%2FIT-0E5A52)
 ![ISA-88](https://img.shields.io/badge/ISA--88-recetas_por_lotes-0E5A52)
+![ISA-101](https://img.shields.io/badge/ISA--101-HMI-0E5A52)
 ![PM4R](https://img.shields.io/badge/PM4R-BID-0E5A52)
 
 </div>
@@ -26,30 +30,82 @@ Proyecto integrador · Automatización de Procesos de Manufactura 2026-2 · Univ
 > [!NOTE]
 > **Caso académico.** Lácteos Pomar es una empresa real usada como referencia de escala y portafolio. Los problemas, indicadores y datos operativos son supuestos del curso.
 >
-> **Estimaciones preliminares.** Las metas de proceso y las cifras financieras son estimaciones basadas en cálculos preliminares, con datos supuestos del caso académico. Se confirmarán con la medición de la línea base y con cotizaciones. El cálculo completo está en el [informe](informes/Informe_Kuajo_APM_2026-2_Linea1_Yogures.pdf) y en el [libro de planeación](05_pm4r/Planeacion_PM4R_Kuajo_Pomar.xlsx) (anexo A); el [resumen de estimaciones](05_pm4r/Resumen_Estimaciones_Kuajo.xlsx) indica de qué hoja y celda sale cada cifra.
+> **Estimaciones preliminares.** Las metas de proceso y las cifras financieras son estimaciones basadas en cálculos preliminares, con datos supuestos del caso académico. Se confirmarán con la medición de la línea base y con cotizaciones. El cálculo completo está en el [informe final](informes/Informe_Kuajo_APM_2026-2_Linea1_Yogures_Final.docx) y en el [libro de planeación](05_pm4r/Planeacion_PM4R_Kuajo_Pomar_Final.xlsx) (anexo A); el [resumen de estimaciones](05_pm4r/Resumen_Estimaciones_Kuajo.xlsx) indica de qué hoja y celda sale cada cifra.
 
 ---
 
 ## Contenido
 
-1. [Resumen ejecutivo](#resumen-ejecutivo)
-2. [Equipo](#equipo)
-3. [Cliente y problema](#cliente-y-problema)
-4. [Planta y líneas de producción](#planta-y-líneas-de-producción)
-5. [Situación actual y VSM](#situación-actual-y-vsm)
-6. [Solución propuesta](#solución-propuesta)
-7. [Recetas e ISA-88](#recetas-e-isa-88)
-8. [Arquitectura ISA-95 y red OT/IT](#arquitectura-isa-95-y-red-otit)
-9. [Instrumentación y P&ID](#instrumentación-y-pid)
-10. [Simulación](#simulación)
-11. [Planeación PM4R](#planeación-pm4r)
-12. [Evaluación financiera](#evaluación-financiera)
-13. [Oferta comercial y líneas 2 y 3](#oferta-comercial-y-líneas-2-y-3)
-14. [Estado por módulo](#estado-por-módulo)
-15. [Conclusiones](#conclusiones)
-16. [Entregables y enlaces](#entregables-y-enlaces)
-17. [Organización del repositorio](#organización-del-repositorio)
-18. [Página web: publicación y desarrollo](#página-web-publicación-y-desarrollo)
+1. [Entrega final en un vistazo](#entrega-final-en-un-vistazo)
+2. [Videos](#videos)
+3. [Resumen ejecutivo](#resumen-ejecutivo)
+4. [Equipo](#equipo)
+5. [Cliente y problema](#cliente-y-problema)
+6. [Planta y líneas de producción](#planta-y-líneas-de-producción)
+7. [Situación actual y VSM](#situación-actual-y-vsm)
+8. [Solución propuesta](#solución-propuesta)
+9. [Recetas e ISA-88](#recetas-e-isa-88)
+10. [Arquitectura ISA-95 y red OT/IT](#arquitectura-isa-95-y-red-otit)
+11. [Instrumentación y P&ID](#instrumentación-y-pid)
+12. [Simulación en Tecnomatix](#simulación-en-tecnomatix)
+13. [Demostrador: tres portátiles y la nube](#demostrador-tres-portátiles-y-la-nube)
+14. [Planeación PM4R](#planeación-pm4r)
+15. [Evaluación financiera](#evaluación-financiera)
+16. [Oferta comercial y líneas 2 y 3](#oferta-comercial-y-líneas-2-y-3)
+17. [Estado por módulo](#estado-por-módulo)
+18. [Proceso de aprendizaje y uso de IA generativa](#proceso-de-aprendizaje-y-uso-de-ia-generativa)
+19. [Conclusiones](#conclusiones)
+20. [Entregables y enlaces](#entregables-y-enlaces)
+21. [Organización del repositorio](#organización-del-repositorio)
+22. [Página web: publicación y desarrollo](#página-web-publicación-y-desarrollo)
+
+---
+
+## Entrega final en un vistazo
+
+Cada criterio de la [rúbrica de la sustentación final](00_curso/Rubrica_APM_2026-2_Sustentacion_Final.pdf) y dónde está su evidencia:
+
+| Criterio | Evidencia principal | Dónde |
+|:--|:--|:--|
+| **Video YouTube** | Sustentación de 41 min con los 6 integrantes, animación del gemelo y demostración integrada | [youtu.be/vqcMuYr6W1k](https://youtu.be/vqcMuYr6W1k) |
+| **Sitio web** | Todo el proyecto con imágenes, videos cortos por módulo y descargas | [Página web](https://kuajoautomation.github.io/Kuajo-Automation---APM/) |
+| **Análisis y reflexión del aprendizaje** | Reflexión grupal, 6 reflexiones individuales y uso de IA en 7 aspectos | [`11_aprendizaje/`](11_aprendizaje) · [web](https://kuajoautomation.github.io/Kuajo-Automation---APM/#aprendizaje) |
+| **Transformación digital industrial** | Arquitectura ISA-95, red OT/IT, ISA-88, P&ID y propuesta de valor | [`01_proceso`](01_proceso) · [`02_isa88`](02_isa88) · [`03_isa95`](03_isa95) |
+| **Gestión y evaluación de la producción** | VSM antes y después, KPIs (OEE, takt, throughput, MLT) y Tecnomatix con 65 corridas | [`04_produccion`](04_produccion) · [`Tecnomatix`](Tecnomatix) |
+| **Planeación y evaluación de proyectos** | EDT, cronograma, presupuesto detallado, FOB, transporte e importación, rentabilidad y oferta | [`05_pm4r`](05_pm4r) |
+| **Celda robotizada · Portátil 2** | Selección y dimensionamiento, RobotStudio, RAPID y riesgos | [`10_robotstudio`](10_robotstudio) · [`Seleccion_Robots_Kuajo.xlsx`](05_pm4r/Seleccion_Robots_Kuajo.xlsx) |
+| **Digital Factory NX · Portátil 1** | Gemelo de la línea 1 con 34 señales OPC DA (14 sensores, 17 actuadores, 3 de simulación) y 3 recetas | [`06_gemelo_nx`](06_gemelo_nx) · [`09_video_gemelo`](09_video_gemelo) |
+| **PLC Logix Emulate · Portátil 1** | GRAFCET en tres niveles, conversión a Ladder y validación PLC–NX | [`07_plc`](07_plc) |
+| **SCADA Node-RED · Portátil 3** | HMI ISA-101 con estados, lotes, recetas, alarmas, tendencias e indicadores del MES | [`08_nodered`](08_nodered) · [flujo PC3](mes/integrations/Kuajo_P3_Deltas_Enlace_MES.json) |
+| **Comunicaciones industriales** | OPC DA, EtherNet/IP, OPC UA, MQTT y HTTPS; START/STOP observable en NX y ABB | [Contrato de señales](mes/integrations/Contrato_Senales_Topicos_Kuajo_L1.pdf) · [guía V3](guias/Guia_Implementacion_Kuajo_V3.pdf) |
+| **Valor agregado** | MES y ERP funcionales en la nube, integrados con el banco | [`mes/`](mes) · [`erp/`](erp) · [MES](https://kuajo-apm.alwaysdata.net/mes/) · [ERP](https://kuajo-apm.alwaysdata.net/erp/) |
+
+---
+
+## Videos
+
+<div align="center">
+
+<a href="https://youtu.be/vqcMuYr6W1k"><img src="https://img.youtube.com/vi/vqcMuYr6W1k/hqdefault.jpg" width="49%" alt="Video de la sustentación final"></a>
+<a href="https://www.youtube.com/watch?v=E6pVgTWkzJ8"><img src="https://img.youtube.com/vi/E6pVgTWkzJ8/hqdefault.jpg" width="49%" alt="Video de la entrega intermedia"></a>
+
+**Sustentación final** (8 dic. 2026, 41 min) · **Entrega intermedia** (12 oct. 2026)
+
+</div>
+
+**Capítulos del video final**
+
+| Tiempo | Parte | Tiempo | Parte |
+|:--:|:--|:--:|:--|
+| [0:09](https://youtu.be/vqcMuYr6W1k?t=9) | Empresa, caso y alcance | [18:09](https://youtu.be/vqcMuYr6W1k?t=1089) | Robots ABB y RobotStudio |
+| [1:55](https://youtu.be/vqcMuYr6W1k?t=115) | Arquitectura ISA-95 e ISA-88 | [21:43](https://youtu.be/vqcMuYr6W1k?t=1303) | SCADA y Node-RED |
+| [6:25](https://youtu.be/vqcMuYr6W1k?t=385) | Producción y VSM | [23:25](https://youtu.be/vqcMuYr6W1k?t=1405) | MES y ERP |
+| [8:26](https://youtu.be/vqcMuYr6W1k?t=506) | Simulación en Tecnomatix | [24:42](https://youtu.be/vqcMuYr6W1k?t=1482) | Planeación PM4R y finanzas |
+| [9:51](https://youtu.be/vqcMuYr6W1k?t=591) | Gemelo NX MCD | [27:36](https://youtu.be/vqcMuYr6W1k?t=1656) | Animación del gemelo |
+| [11:48](https://youtu.be/vqcMuYr6W1k?t=708) | GRAFCET | [28:41](https://youtu.be/vqcMuYr6W1k?t=1721) | Demostración integrada |
+| [14:20](https://youtu.be/vqcMuYr6W1k?t=860) | Ladder en Studio 5000 | [40:31](https://youtu.be/vqcMuYr6W1k?t=2431) | Conclusiones |
+
+Videos cortos por módulo (en [`Presentacion/media`](Presentacion/media)): [planta en NX](Presentacion/media/nx_planta.mp4) · [línea de vasos](Presentacion/media/nx_vasos.mp4) · [línea de botellas](Presentacion/media/nx_botellas.mp4) · [ensayo PLC–NX](Presentacion/media/ensayo_plc_nx.mp4) · [celda ABB](Presentacion/media/robot_celda.mp4) · [RobotStudio](Presentacion/media/robotstudio.mp4) · [Tecnomatix](Presentacion/media/tecnomatix.mp4) · [demostración integrada](Presentacion/media/demo_en_vivo.mp4) · [gemelo completo (OBS)](09_video_gemelo/Kuajo_Gemelo_Digital.mp4)
 
 ---
 
@@ -60,9 +116,9 @@ Proyecto integrador · Automatización de Procesos de Manufactura 2026-2 · Univ
 Lácteos Pomar debe producir **20 % más** en su línea de yogures para cumplir un contrato nuevo, sin construir otra planta. Proponemos automatizar la línea 1 con:
 
 - recetas ISA-88,
-- un MES integrado con SAP,
+- un MES integrado con SAP (en el banco académico: MES y ERP propios de Kuajo, en la nube),
 - inspección automática,
-- una celda robotizada de fin de línea,
+- una celda robotizada de fin de línea (2 deltas ABB IRB 360-3/1130 y un paletizador IRB 460),
 - y comisionamiento virtual con gemelo digital.
 
 Con esto, estimamos que la línea pasaría de **43.700 a ≈ 52.400 kg/día** sin comprar equipos de proceso nuevos.
@@ -88,6 +144,7 @@ Con esto, estimamos que la línea pasaría de **43.700 a ≈ 52.400 kg/día** si
 
 </div>
 
+
 ---
 
 ## Equipo
@@ -100,54 +157,55 @@ Cada módulo tiene dos responsables que se revisan entre sí (ver [Estado por m�
       <img src="web/src/assets/equipo/duvan.jpg" width="150" alt="Duvan Felipe Pacheco Rodriguez"><br>
       <b>Duvan Felipe Pacheco Rodriguez</b><br>
       <sub><code>R1</code> Gerente de proyecto</sub><br>
-      <sub>PM4R, EDT, cronograma, curva S, riesgos y bitácora</sub><br>
+      <sub>PM4R, EDT, cronograma, curva S, riesgos, finanzas y desarrollo de MES y ERP</sub><br>
       <a href="mailto:dupachecor@unal.edu.co">dupachecor@unal.edu.co</a>
     </td>
     <td align="center" width="33%">
       <img src="web/src/assets/equipo/paula.jpg" width="150" alt="Paula Valentina Alvarez Chaparro"><br>
       <b>Paula Valentina Alvarez Chaparro</b><br>
       <sub><code>R2</code> Arquitecta TDI (OT/IT)</sub><br>
-      <sub>ISA-95, ISA-88, MES y ERP</sub><br>
+      <sub>ISA-95, ISA-88, arquitectura MES/ERP, contrato de señales y Tecnomatix</sub><br>
       <a href="mailto:palvarezch@unal.edu.co">palvarezch@unal.edu.co</a>
     </td>
     <td align="center" width="33%">
       <img src="web/src/assets/equipo/david.jpg" width="150" alt="David Felipe Garcia Lopez"><br>
       <b>David Felipe Garcia Lopez</b><br>
       <sub><code>R3</code> Ingeniero de procesos</sub><br>
-      <sub>Caracterización, 9 recetas, balance de masa y diagramas</sub><br>
+      <sub>Caracterización, recetas, balance de masa, diagramas y celda de RobotStudio</sub><br>
       <a href="mailto:dagarcialo@unal.edu.co">dagarcialo@unal.edu.co</a>
     </td>
   </tr>
   <tr>
-    <td align="center">
+    <td align="center" width="33%">
       <img src="web/src/assets/equipo/juan.jpg" width="150" alt="Juan Angel Vargas Rodriguez"><br>
       <b>Juan Angel Vargas Rodriguez</b><br>
       <sub><code>R4</code> Ingeniero de producción</sub><br>
-      <sub>VSM, KPIs base, simulación y Tecnomatix</sub><br>
+      <sub>VSM, KPIs, simulación, SCADA y Node-RED</sub><br>
       <a href="mailto:juvargasro@unal.edu.co">juvargasro@unal.edu.co</a>
     </td>
-    <td align="center">
+    <td align="center" width="33%">
       <img src="web/src/assets/equipo/jose-luis.jpg" width="150" alt="Jose Luis Pulido Fonseca"><br>
       <b>Jose Luis Pulido Fonseca</b><br>
       <sub><code>R5</code> Ingeniero de control y robótica</sub><br>
-      <sub>P&amp;ID, instrumentación, PLC y RobotStudio</sub><br>
+      <sub>P&amp;ID, instrumentación, control PLC y Ladder en Studio 5000</sub><br>
       <a href="mailto:jpulidof@unal.edu.co">jpulidof@unal.edu.co</a>
     </td>
-    <td align="center">
+    <td align="center" width="33%">
       <img src="web/src/assets/equipo/ian.jpg" width="150" alt="Ian Saonni Rodriguez Pulido"><br>
       <b>Ian Saonni Rodriguez Pulido</b><br>
       <sub><code>R6</code> Ingeniero de supervisión y comunicaciones</sub><br>
-      <sub>SCADA Ignition, gemelo digital, GitHub, web y video</sub><br>
+      <sub>NX MCD, GRAFCET y Ladder, comunicaciones, GitHub, sitio web y video</sub><br>
       <a href="mailto:irodriguezpu@unal.edu.co">irodriguezpu@unal.edu.co</a>
     </td>
   </tr>
 </table>
 
 **Forma de trabajo:**
-- **Reuniones:** una reunión semanal por Google Meet. No llevamos actas: en cada reunión quedan tareas para la semana, con fecha de entrega.
-- **Documento compartido:** durante la preparación trabajamos en un Google Docs compartido, al que todos teníamos acceso y que editábamos al mismo tiempo.
-- **Repositorio:** al terminar esta etapa creamos este repositorio en GitHub para reunir los documentos finales.
-- **Siguiente etapa:** usaremos GitHub para organizar y compartir los desarrollos de simulación, control, SCADA y gemelo digital.
+- **Reuniones:** una reunión semanal por Google Meet, con tareas y fechas para la semana siguiente. En la etapa final, reuniones adicionales de integración (muchas muy temprano o en la noche).
+- **Documento compartido:** durante la preparación trabajamos en un Google Docs compartido que editábamos al mismo tiempo.
+- **Repositorio:** GitHub reúne los documentos y los desarrollos de simulación, control, robótica, SCADA, MES, ERP y la página web.
+- **Integración:** un contrato de señales y tópicos común para los tres portátiles y la nube, y pruebas cruzadas entre módulos.
+
 
 ---
 
@@ -170,6 +228,7 @@ Lácteos Pomar necesita aumentar su producción un 20 % y lanzar nuevas referenc
 | P5 | Datos aislados | KPIs en Excel, una vez por semana | SCADA · MES · Power BI |
 | P6 | Riesgo ergonómico | Paletizado manual de cajas de 12 a 18 kg | Celda robotizada |
 | P7 | Consumos no medidos | Sin submedición de vapor, agua ni energía | SCADA · KPIs |
+
 
 ---
 
@@ -194,6 +253,7 @@ La planta tiene tres líneas con tres referencias cada una (9 recetas). Este pro
 
 </details>
 
+
 ---
 
 ## Situación actual y VSM
@@ -213,7 +273,7 @@ xychart-beta
 **¿Cómo sabemos que la meta es alcanzable?**
 - El OEE se descompone pérdida por pérdida: disponibilidad ≈ 86 %, rendimiento ≈ 91 % y calidad ≈ 99 %, cada una ligada a una mejora concreta.
 - Para cumplir el +20 % basta un OEE de **≈ 70 %** (9,72 de las 14 h disponibles), así que la meta de ≈ 78 % deja margen.
-- La simulación preliminar da un resultado parecido. El primer paso del proyecto es medir la línea base para confirmarlo.
+- La simulación en Tecnomatix (65 corridas) confirma el aumento: ≈ 50.990 kg/día vendibles con la propuesta, ≈ 97 % de la meta. El primer paso del proyecto en planta es medir la línea base para confirmarlo.
 
 Las ocho mejoras kaizen del VSM futuro y su efecto estimado:
 
@@ -240,6 +300,7 @@ Las ocho mejoras kaizen del VSM futuro y su efecto estimado:
 <p align="center"><sub>VSM futuro · heijunka en los fermentadores y FIFO aguas abajo</sub></p>
 
 </details>
+
 
 ---
 
@@ -284,6 +345,7 @@ Con la propuesta, la restricción pasa de la llenadora a la **fermentación**, q
 
 </details>
 
+
 ---
 
 ## Recetas e ISA-88
@@ -307,6 +369,7 @@ Un solo procedimiento ISA-88, con sus parámetros, produce las tres recetas. El 
   <img src="02_isa88/Fig_10.2_Modelo_procedimental_ISA-88.png" width="49%" alt="Modelo procedimental ISA-88">
 </p>
 <p align="center"><sub>Figuras 10.1 y 10.2 · Modelos físico y procedimental ISA-88 · <a href="01_proceso/Fig_7.1_Rutas_recetas.png">rutas de las recetas (Fig. 7.1)</a></sub></p>
+
 
 ---
 
@@ -341,6 +404,7 @@ La DMZ industrial es el único paso entre OT e IT, según la norma ISA/IEC 62443
 </p>
 <p align="center"><sub>Figuras 11.1 y 11.2 · Arquitectura ISA-95 y red OT/IT</sub></p>
 
+
 ---
 
 ## Instrumentación y P&ID
@@ -361,33 +425,104 @@ El desvío por temperatura del **PCC 1** no es una fase de la receta. Es un encl
 <p align="center"><img src="01_proceso/Fig_12.1_PID_Linea1.png" width="100%" alt="P&ID de la línea 1"></p>
 <p align="center"><sub>Figura 12.1 · P&amp;ID preliminar de la línea 1</sub></p>
 
+
 ---
 
-## Simulación
+## Simulación en Tecnomatix
 
-El simulador es propio: modela eventos discretos en Python con paso de 1 min ([`sim.py`](04_produccion/simulacion/sim.py), anexo D). Corre 10 réplicas de 13 semanas y genera fallas exponenciales con el MTBF y el MTTR de cada equipo.
+El modelo final está en **Tecnomatix Plant Simulation** ([`Tecnomatix/`](Tecnomatix)): 13 configuraciones × 5 réplicas = **65 corridas** de 91 días (7 de calentamiento y 84 de medición). El modelo simula lotes y estima el comportamiento de las llenadoras a partir de conteos y velocidades nominales.
 
 ```mermaid
 xychart-beta
-    title "Producción vendible simulada, meta estimada (kg/día)"
-    x-axis ["Actual", "Propuesta · pausas escalonadas", "Propuesta · pausas fijas"]
+    title "Producción vendible en Tecnomatix (kg/día)"
+    x-axis ["Actual", "Propuesta · pausas fijas 20 t", "Propuesta · escalonada 20 t"]
     y-axis "kg/día" 0 --> 55000
-    bar [41186, 50874, 48960]
+    bar [41395, 50963, 50995]
 ```
 
-| Escenario | Vendible (kg/día) | Lectura |
-|:--|:--:|:--|
-| Actual | 41.200 ± 202 | Calibra el modelo: 43.300 kg/día simulados frente a 43.700 del cálculo |
-| Propuesta con pausas escalonadas | **50.900 ± 39** | **≈ +24 %** frente a hoy; el atraso no crece |
-| Propuesta con pausas fijas | 49.000 ± 210 | El atraso crece hasta 21 lotes en 13 semanas |
+| Indicador | Actual | Propuesta · pausas fijas (20 t) | Propuesta · escalonada (20 t) |
+|:--|:--:|:--:|:--:|
+| Producción vendible (kg/día) | 41.395 | 50.963 | **50.995** |
+| Incremento frente a hoy | — | +23,1 % | **+23,2 %** |
+| Cobertura de la meta de 52.400 kg/día | 79,0 % | 97,3 % | **97,3 %** |
+| OEE efectivo estimado de la llenadora U-232 | 52,1 % | 67,3 % | 58,9 % |
+| Tiempo de flujo de Y1 (h) | 123,2 | 88,9 | 76,8 |
+| Cola final promedio (lotes) | 2,4 | 0,4 | 0 |
 
-La simulación preliminar, con datos supuestos, respalda el aumento. Los fermentadores quedan casi saturados (98 %): por eso el plan solo se cumple con pausas escalonadas y con la secuencia que programa el MES. El modelo en Tecnomatix Plant Simulation está en curso con los mismos datos.
+Las dos propuestas con pulmón de 20 t llegan a una producción vendible parecida. La escalonada reduce la cola y el tiempo de flujo, con 144 h programadas adicionales. El OEE del 78 % es una meta de diseño. Detalle: [informe técnico](Tecnomatix/Informe_Tecnico_Simulacion_Kuajo_Tecnomatix.pdf) · [análisis de 65 corridas](Tecnomatix/Kuajo_Analisis_Tecnomatix_Detallado.xlsx) · [réplicas y OEE](Tecnomatix/Analisis_replicas_Tecnomatix_OEE_CORREGIDO.xlsx).
+
+<details>
+<summary><b>Antecedente: simulador preliminar en Python (entrega intermedia)</b></summary>
+
+El simulador propio de eventos discretos ([`sim.py`](04_produccion/simulacion/sim.py), anexo D) corrió 10 réplicas de 13 semanas con fallas exponenciales: 41.200 kg/día hoy, 50.900 con pausas escalonadas y 49.000 con pausas fijas. Tecnomatix confirmó el orden de magnitud y la necesidad de escalonar las pausas.
+
+</details>
+
+
+---
+
+## Demostrador: tres portátiles y la nube
+
+El banco de laboratorio materializa los cinco niveles de ISA-95. El diseño industrial de Pomar usa SAP, Sepasoft e Ignition como plataformas de referencia; en el banco se usan herramientas equivalentes.
+
+```mermaid
+flowchart LR
+    subgraph PC1["Portátil 1 · Control y gemelo"]
+      NX["NX MCD<br/>gemelo de la línea 1"] <-->|"OPC DA · RSLinx<br/>34 señales"| PLC["Logix Emulate v32<br/>KUAJO_L1 · V3"]
+      PLC <--> B1["Node-RED PC1<br/>puente del PLC"]
+    end
+    subgraph PC2["Portátil 2 · Robótica"]
+      RS["RobotStudio<br/>2 deltas + IRB 460"] <-->|"OPC UA<br/>ABB IoT Gateway"| B2["Node-RED PC2"]
+    end
+    subgraph PC3["Portátil 3 · Supervisión"]
+      SC["SCADA Node-RED<br/>HMI ISA-101"]
+      MQ(("Broker MQTT"))
+    end
+    subgraph Nube["Nube · alwaysdata"]
+      MES["MES Kuajo"] <--> ERP["ERP Kuajo"]
+    end
+    B1 <-->|MQTT| MQ
+    B2 <-->|MQTT| MQ
+    SC <--> MQ
+    SC <-->|HTTPS| MES
+```
+
+| Módulo | Qué se hizo | Evidencia |
+|:--|:--|:--|
+| **Gemelo NX MCD** | Línea 1 completa: llenado de vasos y botellas, sellado o tapado, pesaje, rechazo, encajonado y paletizado; 3 recetas | [`06_gemelo_nx`](06_gemelo_nx) · [video](Presentacion/media/nx_planta.mp4) |
+| **PLC** | GRAFCET G1 (secuencia), G2 (nivel) y G3 (marcha y fallas) en tres niveles, traducidos a Ladder | [`07_plc`](07_plc) · [ensayo PLC–NX](Presentacion/media/ensayo_plc_nx.mp4) |
+| **Celda robotizada** | 2 deltas ABB IRB 360-3/1130 (vasos y botellas) y paletizador IRB 460; RAPID por receta; riesgos y mitigación | [`10_robotstudio`](10_robotstudio) · [video](Presentacion/media/robotstudio.mp4) |
+| **SCADA** | Sinóptico, recetas, lotes, alarmas, tendencias de temperatura, nivel y peso, e indicadores del MES | [`08_nodered`](08_nodered) · [flujo PC3](mes/integrations/Kuajo_P3_Deltas_Enlace_MES.json) |
+| **MES y ERP** | Órdenes, ejecución, calidad, paradas, genealogía, inventario y costos; sincronización ERP ↔ MES | [`mes/`](mes) · [`erp/`](erp) · [`deploy/`](deploy) |
+
+**Demostración integrada (orden Y1 de 12 unidades):** crear y liberar la orden en el ERP → verla en el MES → cargar la receta desde el SCADA y dar marcha → seguir la línea en NX y la celda en RobotStudio → los conteos vuelven al SCADA y al MES → liberar el lote en calidad y consultar el inventario en el ERP. [Ver la grabación](Presentacion/media/demo_en_vivo.mp4) o el [capítulo del video](https://youtu.be/vqcMuYr6W1k?t=1721).
+
+<p align="center">
+  <img src="Presentacion/media/diapo-nx-mapeo.jpg" width="49%" alt="Mapeo de señales OPC DA en NX">
+  <img src="Presentacion/media/robot_celda.jpg" width="49%" alt="Celda ABB en RobotStudio">
+</p>
+<p align="center">
+  <img src="Presentacion/media/diapo-grafcet-transiciones.jpg" width="49%" alt="Transiciones de G1 en GRAFCET">
+  <img src="Presentacion/media/diapo-ladder-transiciones.jpg" width="49%" alt="Transiciones de G1 en Ladder">
+</p>
+<p align="center">
+  <img src="Presentacion/media/scada.jpg" width="49%" alt="Sinóptico del SCADA">
+  <img src="Presentacion/media/nodered.jpg" width="49%" alt="Flujos de Node-RED">
+</p>
+<p align="center">
+  <img src="Presentacion/media/diapo-mes.png" width="49%" alt="Resumen de planta del MES">
+  <img src="Presentacion/media/diapo-erp.png" width="49%" alt="Planeación del ERP">
+</p>
+<p align="center"><sub>Mapeo OPC DA en NX · celda en RobotStudio · GRAFCET y Ladder de G1 · SCADA · Node-RED · MES · ERP</sub></p>
+
+**Comunicaciones:** OPC DA entre RSLinx y NX; EtherNet/IP en el entorno Rockwell; OPC UA entre Node-RED y el controlador ABB; MQTT entre los portátiles; HTTPS entre el SCADA y el MES. El diccionario común está en el [contrato de señales y tópicos](mes/integrations/Contrato_Senales_Topicos_Kuajo_L1.pdf). Para montar el banco: [guía de arranque NX–PLC](GUIA_ARRANQUE_NX_PLC.md) y [guía de implementación V3](guias/Guia_Implementacion_Kuajo_V3.pdf).
+
 
 ---
 
 ## Planeación PM4R
 
-El proyecto se planeó con la metodología **PM4R del BID**. La planeación completa está en el [libro de Excel](05_pm4r/Planeacion_PM4R_Kuajo_Pomar.xlsx) (anexo A), que tiene 23 hojas con fórmulas vivas. Incluye:
+El proyecto se planeó con la metodología **PM4R del BID**. La planeación completa está en el [libro de Excel final](05_pm4r/Planeacion_PM4R_Kuajo_Pomar_Final.xlsx) (anexo A; la [versión intermedia](05_pm4r/Planeacion_PM4R_Kuajo_Pomar.xlsx) se conserva), con fórmulas vivas. Incluye:
 
 - EDT de 38 paquetes,
 - CPM con ruta crítica,
@@ -441,6 +576,7 @@ pie showData
 </p>
 <p align="center"><sub>Gantt nivelado, curva S e histograma de horas del equipo (pico de 254 h/semana)</sub></p>
 
+
 ---
 
 ## Evaluación financiera
@@ -485,6 +621,7 @@ xychart-beta
 
 <p align="center"><img src="05_pm4r/flujo_pomar.png" width="80%" alt="Flujo de caja de Pomar"></p>
 
+
 ---
 
 ## Oferta comercial y líneas 2 y 3
@@ -505,96 +642,150 @@ xychart-beta
 
 Se recomienda empezar por UHT, la de mejor retorno. Con las tres fases, la planta pasaría de 133.377 a ≈ 151.120 kg/día (+13 %). El detalle de las líneas 2 y 3 está en el [anexo C](informes/Anexo_C_Lineas_2_y_3.docx).
 
+
 ---
 
 ## Estado por módulo
 
-Todo el equipo trabajó en esta entrega. Cada módulo tiene dos responsables que se revisan entre sí.
+Cada módulo tiene dos responsables que se revisan entre sí.
 
 | Módulo | Evidencia | Responsables | Estado |
 |:--|:--|:--|:--:|
-| Transformación Digital Industrial | ISA-95, red OT/IT, ISA-88 físico y procedimental, P&ID | Paula · Jose Luis | Entregado |
-| Gestión de la producción | VSM actual y futuro, KPIs, simulación en Python | Juan · David | Entregado |
-| Planeación de proyectos | EDT, cronograma, presupuesto, flujos, oferta | Duvan · Ian | Entregado |
-| Simulación en Tecnomatix | Mismos objetos y datos del modelo en Python | Juan · David | En curso |
-| Controladores industriales | Grafcet y Ladder en Logix Emulate con recetas | Jose Luis · David | Entrega final |
-| SCADA | Ignition con HMI ISA-101 y OPC | Ian · Paula | Entrega final |
-| Digital Factory | Gemelo digital de la línea 1 con Logix Emulate | Ian · Juan | Entrega final |
-| Celda robotizada | Diseño, simulación en RobotStudio y riesgos | Jose Luis · Duvan | Entrega final |
+| Transformación Digital Industrial | ISA-95, red OT/IT, ISA-88 físico y procedimental, P&ID con 86 tags | Paula · Jose Luis | ✅ Entregado |
+| Gestión de la producción | VSM actual y futuro, KPIs y simulación preliminar en Python | Juan · David | ✅ Entregado |
+| Planeación de proyectos | EDT, cronograma, presupuesto, cotizaciones, flujos y oferta | Duvan · Ian | ✅ Entregado |
+| Simulación en Tecnomatix | 65 corridas e informe técnico | Paula · Juan | ✅ Entrega final |
+| Controladores industriales | GRAFCET y Ladder en Logix Emulate con las recetas de la línea 1 | Jose Luis · David | ✅ Entrega final |
+| SCADA | Node-RED con HMI ISA-101, lotes, alarmas e indicadores del MES | Juan · Ian | ✅ Entrega final |
+| Digital Factory | Gemelo de la línea 1 en NX conectado a Logix Emulate | Ian · Juan | ✅ Entrega final |
+| Celda robotizada | Selección de robots, RobotStudio, RAPID y riesgos | David · Jose Luis | ✅ Entrega final |
+| Valor agregado | MES y ERP funcionales en la nube | Duvan · Paula | ✅ Entrega final |
+
+
+---
+
+## Proceso de aprendizaje y uso de IA generativa
+
+El documento completo de **análisis y reflexión** (entregado en Classroom) está en [`11_aprendizaje/Reflexiones_Kuajo_APM_2026-2.pdf`](11_aprendizaje/Reflexiones_Kuajo_APM_2026-2.pdf), y la página web lo presenta en la sección [Proceso de aprendizaje](https://kuajoautomation.github.io/Kuajo-Automation---APM/#aprendizaje). Sigue las cinco partes de las indicaciones del curso:
+
+| Aspecto | Carácter | Idea central del equipo |
+|:--|:--|:--|
+| **Gestión del proyecto** | Grupal | Dividir por módulos permitió avanzar en paralelo, pero al inicio faltó precisar quién entregaba cada insumo, cuándo y con qué criterio. Para otro proyecto fijaríamos las interfaces desde el inicio y haríamos pruebas parciales de integración. |
+| **Trabajo colaborativo** | Grupal | El equipo reunió modelado, control, producción, programación y planeación. Explicar a los demás cómo se resolvía un problema ayudó a avanzar; coordinar seis ritmos de trabajo exigió más seguimiento del previsto. |
+| **Proceso de aprendizaje** | Individual | Cada integrante describe qué aprendió en su módulo (ISA-88/95 y Tecnomatix, celda robotizada, PLC, SCADA, gemelo digital, MES/ERP) y qué dificultades enfrentó. |
+| **Recomendaciones para futuros proyectos** | Individual | Definir responsables, fechas y datos de cada interfaz desde el inicio; acordar el mapa de señales antes de diseñar pantallas; probar por bloques; revisar la carga de trabajo. |
+| **Uso de IA generativa** | Grupal e individual | Ver la tabla siguiente. |
+
+**Uso de IA generativa por aspecto** (indicaciones, sección 3.1):
+
+| Aspecto | Síntesis | Ejemplo o evidencia |
+|:--|:--|:--|
+| **Herramientas utilizadas** | Claude (principalmente Claude Opus 5.5, con razonamiento medio y alto) y ChatGPT (incluido GPT Sol, con razonamiento medio). | Cada integrante eligió la herramienta según la tarea; Juan Ángel trabajó el SCADA con ChatGPT y Duván el MES/ERP sobre todo con Claude. |
+| **Ámbitos de aplicación** | Gemelo digital en NX MCD, SCADA en Node-RED, integración con MES/ERP, simulación en Tecnomatix y RobotStudio, control PLC, gestión del proyecto y documentación técnica (informes, diagramas y gráficos). | También se usó para el aprendizaje autónomo de herramientas que el equipo no dominaba. |
+| **Propósitos y formas de utilización** | Aprender software, explorar alternativas, generar y depurar código, revisar configuraciones y compatibilidad, formular pruebas y entender errores de integración. La forma más útil fue pedir ayuda sobre un problema acotado y pedir explicaciones a medida que se avanzaba. | En Tecnomatix se pidió orientación concreta sobre la operación que había que realizar en el software. |
+| **Alcance de sus aportes** | La IA orientó qué revisar, propuso código, pantallas y composiciones visuales, y agilizó la búsqueda. Las decisiones de diseño, el contrato de señales y tags, las pruebas en los simuladores y la aceptación de cada cambio fueron del equipo. | En NX, la IA orientó la revisión de la caja que debía desaparecer de la banda al confirmar el pick; Ian reprodujo el problema, probó el cambio en el simulador y comprobó el efecto. |
+| **Verificación y validación** | Cada sugerencia se contrastó con una prueba o con los datos del proyecto antes de incorporarla: ensayos en los simuladores (NX y RobotStudio), comparación con los tags acordados y con lo observado en los otros portátiles, y revisión de cifras, escalas y relaciones en figuras y gráficos. | En el MES, la lógica de los indicadores se contrastó con conteos, tiempos de ciclo y el tablero para distinguir el rendimiento medido del ajuste académico del demostrador. |
+| **Fortalezas y limitaciones** | Fortalezas: rapidez para formular preguntas, probar alternativas, aprender lenguajes nuevos y conectar aplicaciones por API. Limitaciones: propuestas incompatibles con el proceso, inconsistencias con los datos del caso y respuestas con errores que necesitaban ajustes. | En el SCADA, algunas pantallas funcionaban técnicamente pero comunicaban estados que las señales disponibles no permitían confirmar; se reorganizaron y se retiraron indicadores sin evidencia. |
+| **Impacto en el aprendizaje** | Pasar de la duda a una prueba concreta y entender por qué funcionaba una solución. El criterio de ingeniería fue necesario para decidir qué aceptar, modificar o descartar, y para justificar cada cambio ante el equipo. | La IA permitió avanzar más rápido y hacer mejores preguntas; el aprendizaje principal fue poder argumentar y comprobar cada cambio. |
+
+Ejemplos de instrucciones usadas con IA están en [`11_aprendizaje/prompts`](11_aprendizaje/prompts).
+
 
 ---
 
 ## Conclusiones
 
 1. Estimamos que la línea de yogures puede producir **20 % más sin comprar equipos de proceso**, subiendo el OEE de 55 % a cerca de 78 %.
-2. La simulación preliminar lo respalda y dice qué cuidar en la operación: escalonar las pausas y secuenciar con el MES, porque la fermentación pasa a ser la restricción.
-3. Un solo procedimiento ISA-88 produce las tres recetas, y el MES integrado con SAP bajaría la trazabilidad de 6 h a menos de 30 min.
-4. Con cálculos preliminares, el proyecto valdría para Pomar unos **$15.000 M** en valor presente (inversión ≈ $9.600 M) y resiste escenarios adversos.
-5. Para Kuajo es un buen contrato (≈ 11 % neto), con un riesgo de caja que se financia con un crédito rotativo, y deja la planta lista para seguir con UHT y quesos.
+2. En Tecnomatix, la propuesta escalonada de 20 t produce **50.995 kg/día** a demanda base, con 97,3 % de cobertura; la fermentación pasa a ser la restricción y hay que escalonar las pausas y secuenciar con el MES.
+3. Un solo procedimiento ISA-88 produce las tres recetas, y el MES integrado con el ERP bajaría la trazabilidad de 6 h a menos de 30 min.
+4. El demostrador integró los cinco niveles de ISA-95 en tres portátiles y la nube: gemelo NX, PLC en Logix Emulate, celda ABB, SCADA en Node-RED, MES y ERP, con una orden real de punta a punta.
+5. Con cálculos preliminares, el proyecto valdría para Pomar unos **$15.000 M** en valor presente (inversión ≈ $9.600 M); para Kuajo es un buen contrato (≈ 11 % neto) que deja la planta lista para seguir con UHT y quesos.
 
-**Próximos pasos:**
-- medir la línea base para confirmar estas estimaciones,
-- terminar el modelo en Tecnomatix,
-- reemplazar estimaciones por cotizaciones,
-- preparar la Fase 2.
+**Próximos pasos:** medir la línea base en planta, validar los escenarios de capacidad con datos operativos, confirmar las cotizaciones y preparar la Fase 2.
+
 
 ---
 
 ## Entregables y enlaces
 
-Para abrir y probar la simulación NX–PLC en otro computador, sigue la [guía de arranque](GUIA_ARRANQUE_NX_PLC.md). La [guía de implementación V3](Guia_Implementacion_Kuajo_V3.pdf) cubre la integración de los tres portátiles. El flujo y los archivos de arranque están en [Node-RED de PC1](08_nodered/pc1/README.md).
-
 | Entregable | Archivo | Descripción |
 |:--|:--|:--|
-| **Página web** | [kuajoautomation.github.io/Kuajo-Automation---APM](https://kuajoautomation.github.io/Kuajo-Automation---APM/) | Todo el proyecto en una sola página, con las cifras del Excel |
+| **Video de la sustentación final** | [YouTube](https://youtu.be/vqcMuYr6W1k) | 41 min, 6 integrantes, demostración integrada |
+| **Video de la entrega intermedia** | [YouTube](https://www.youtube.com/watch?v=E6pVgTWkzJ8) | Sustentación del 12 de octubre |
+| **Página web** | [kuajoautomation.github.io/Kuajo-Automation---APM](https://kuajoautomation.github.io/Kuajo-Automation---APM/) | Todo el proyecto, con evidencias y descargas |
+| **MES y ERP** | [MES](https://kuajo-apm.alwaysdata.net/mes/) · [ERP](https://kuajo-apm.alwaysdata.net/erp/) | Aplicaciones Kuajo en la nube (código en [`mes/`](mes) y [`erp/`](erp)) |
+| **Informe final** | [Word](informes/Informe_Kuajo_APM_2026-2_Linea1_Yogures_Final.docx) | Versión del 8 de diciembre de 2026 |
 | **Informe de avance** | [PDF](informes/Informe_Kuajo_APM_2026-2_Linea1_Yogures.pdf) · [Word](informes/Informe_Kuajo_APM_2026-2_Linea1_Yogures.docx) | 112 páginas · versión B (11/10/2026) |
-| **Resumen de estimaciones** | [Excel](05_pm4r/Resumen_Estimaciones_Kuajo.xlsx) | 5 hojas: cifras clave, supuestos y la hoja y celda del libro completo de donde sale cada una |
-| **Anexo A · Planeación PM4R** | [Excel](05_pm4r/Planeacion_PM4R_Kuajo_Pomar.xlsx) | 23 hojas con fórmulas vivas |
+| **Análisis y reflexión del aprendizaje** | [PDF](11_aprendizaje/Reflexiones_Kuajo_APM_2026-2.pdf) | Reflexión grupal, individuales y uso de IA |
+| **Anexo A · Planeación PM4R** | [Final](05_pm4r/Planeacion_PM4R_Kuajo_Pomar_Final.xlsx) · [intermedia](05_pm4r/Planeacion_PM4R_Kuajo_Pomar.xlsx) | Oferta, EDT, cronograma, presupuesto y evaluación financiera |
+| **Resumen de estimaciones** | [Excel](05_pm4r/Resumen_Estimaciones_Kuajo.xlsx) | Cifras clave con su hoja y celda de origen |
+| **Selección de robots** | [Excel](05_pm4r/Seleccion_Robots_Kuajo.xlsx) | Alternativas, cargas, alcance y fichas |
+| **Simulación en Tecnomatix** | [Informe técnico](Tecnomatix/Informe_Tecnico_Simulacion_Kuajo_Tecnomatix.pdf) · [modelos](Tecnomatix) | 65 corridas, escenarios y sensibilidad |
 | **Anexo B · Figuras en A3** | [PDF](informes/Anexo_B_Figuras_A3.pdf) | 12 figuras técnicas vectoriales |
-| **Anexo C · Líneas 2 y 3** | [Word](informes/Anexo_C_Lineas_2_y_3.docx) | Quesos y UHT: recetas, parámetros y KPIs |
-| **Anexo D · Simulador** | [`sim.py`](04_produccion/simulacion/sim.py) | Eventos discretos, sin librerías externas |
-| **Video** | [YouTube](https://www.youtube.com/watch?v=E6pVgTWkzJ8) | Sustentación con los 6 integrantes |
-| **Presentación** | [HTML](Presentacion/Sustentacion_Kuajo_APM_2026-2.html) · [Guion (PDF)](Presentacion/Guion_Sustentacion_Kuajo_APM_2026-2.pdf) | Diapositivas de la sustentación (descárgalas y ábrelas en el navegador) y guion del video |
-| **Intro y outro del video** | [Intro](Presentacion/Kuajo_Intro.mp4) · [Outro](Presentacion/Kuajo_Outro.mp4) | Animaciones de Kuajo, con y sin audio |
-| **Enlaces de la entrega** | [`Enlaces_Kuajo_APM_2026-2.txt`](Enlaces_Kuajo_APM_2026-2.txt) | Video, página web y repositorio |
-| **Marca Kuajo** | [Manual (PDF)](Marca_Kuajo/00_Manual_de_marca_Kuajo.pdf) · [`Marca_Kuajo/`](Marca_Kuajo) | Logos (SVG, PNG, PDF), colores, tipografías, patrón, íconos y aplicaciones |
-| **Enunciado del curso** | [Proyecto integrador](00_curso/3.%20APM%20Proyecto%20Integrador%202026-2.pdf) · [Programa](00_curso/1.APM%20Programa%202026-2.pdf) · [Guía PM4R](00_curso/Gu%C3%ADa%20Metodolog%C3%ADa%20PM4R.pdf) | |
+| **Anexo C · Líneas 2 y 3** | [Word](informes/Anexo_C_Lineas_2_y_3.docx) | Quesos y UHT |
+| **Anexo D · Simulador en Python** | [`sim.py`](04_produccion/simulacion/sim.py) | Antecedente de la simulación |
+| **Presentación final** | [HTML](Presentacion/Sustentacion_Final_Kuajo_APM_2026-2.html) · [Guion (PDF)](Presentacion/Guion_Sustentacion_Kuajo_APM_2026-2.pdf) | 59 diapositivas con medios (descarga la carpeta `Presentacion/` y abre el HTML) |
+| **Presentación intermedia** | [HTML](Presentacion/Sustentacion_Kuajo_APM_2026-2.html) | Entrega del 12 de octubre |
+| **Guías técnicas** | [Arranque NX–PLC](GUIA_ARRANQUE_NX_PLC.md) · [`guias/`](guias) | Implementación V3, línea digital y NX paso a paso |
+| **Contrato de señales y tópicos** | [PDF](mes/integrations/Contrato_Senales_Topicos_Kuajo_L1.pdf) | Intercambio de datos del demostrador |
+| **Enlaces de la entrega** | [`Enlaces_Kuajo_APM_2026-2.txt`](Enlaces_Kuajo_APM_2026-2.txt) | Videos, página, repositorio, MES y ERP |
+| **Marca Kuajo** | [Manual (PDF)](Marca_Kuajo/00_Manual_de_marca_Kuajo.pdf) · [`Marca_Kuajo/`](Marca_Kuajo) | Logos, colores, tipografías, patrón, íconos y aplicaciones |
+| **Curso** | [Proyecto integrador](00_curso/3.%20APM%20Proyecto%20Integrador%202026-2.pdf) · [Programa](00_curso/1.APM%20Programa%202026-2.pdf) · [Guía PM4R](00_curso/Gu%C3%ADa%20Metodolog%C3%ADa%20PM4R.pdf) · [Rúbrica final](00_curso/Rubrica_APM_2026-2_Sustentacion_Final.pdf) | |
+
 
 ---
 
 ## Organización del repositorio
 
-Hay una carpeta por módulo, como indica el informe (sección 15.1). Cada integrante sube su trabajo con commits propios en la carpeta de su módulo.
+Una carpeta por módulo; cada una tiene su propio `README.md` con el contenido y cómo abrirlo.
 
 ```text
 Kuajo-Automation---APM/
-├── 00_curso/        Programa, enunciado del proyecto y guía PM4R del BID
-├── 01_proceso/      Bloques, PFD, distribución, rutas de recetas y P&ID (SVG · PDF · PNG)
-├── 02_isa88/        Modelos físico y procedimental
-├── 03_isa95/        Arquitectura ISA-95 y red OT/IT
-├── 04_produccion/   VSM actual y futuro · simulacion/sim.py
-├── 05_pm4r/         Libro PM4R (Excel) y gráficas de Gantt, histograma, curva S y flujo
-├── informes/        Informe (Word y PDF) y anexos B y C
-├── gestion/         Auditoría interna, prompts de trabajo y fotos originales del equipo
-├── Presentacion/    Sustentación (HTML), guion, intro y outro del video
-├── Marca_Kuajo/     Manual de marca, logos, colores, tipografías, patrón, íconos y aplicaciones
-├── web/             Página web del proyecto (Astro)
-├── Enlaces_Kuajo_APM_2026-2.txt   Enlaces de la entrega: video, página y repositorio
-└── README.md        Este documento
+├── 00_curso/          Programa, enunciado, guía PM4R y rúbrica de la sustentación final
+├── 01_proceso/        Bloques, PFD, distribución, rutas de recetas y P&ID (SVG · PDF · PNG)
+├── 02_isa88/          Modelos físico y procedimental
+├── 03_isa95/          Arquitectura ISA-95 y red OT/IT
+├── 04_produccion/     VSM actual y futuro · simulacion/sim.py (antecedente)
+├── 05_pm4r/           Planeación PM4R final e intermedia, estimaciones y selección de robots
+├── 06_gemelo_nx/      Gemelo digital NX MCD (Portátil 1): ensamble, piezas, STEP y journals
+├── 07_plc/            Programa V3 de Logix Emulate (ACD, L5X y Ladder en texto)
+├── 08_nodered/        Flujos de Node-RED de PC1 (PLC) y PC2 (celda ABB)
+├── 09_video_gemelo/   Grabación del gemelo digital en operación
+├── 10_robotstudio/    Celda ABB (Pack and Go) y programas RAPID
+├── 11_aprendizaje/    Análisis y reflexión del aprendizaje, uso de IA y prompts
+├── Tecnomatix/        Modelos de Plant Simulation, informe técnico y análisis de corridas
+├── mes/               MES Kuajo (Node.js) e integraciones: flujo SCADA PC3, contrato de señales
+├── erp/               ERP Kuajo (Node.js)
+├── deploy/            Despliegue de MES y ERP en la nube
+├── informes/          Informe final, informe de avance y anexos B y C
+├── Presentacion/      Presentación final e intermedia, guion, intro, outro y media/
+├── guias/             Guías de implementación, línea digital y NX paso a paso
+├── gestion/           Auditoría interna y fotos del equipo
+├── Marca_Kuajo/       Manual de marca, logos, colores, tipografías, patrón e íconos
+├── web/               Página web del proyecto (Astro)
+├── GUIA_ARRANQUE_NX_PLC.md        Arranque rápido del gemelo con el PLC
+├── Enlaces_Kuajo_APM_2026-2.txt   Enlaces de la entrega
+└── README.md                      Este documento
 ```
 
 | Carpeta | Responsable |
 |:--|:--|
-| [`01_proceso/`](01_proceso) | R3 David Felipe · R5 Jose Luis |
-| [`02_isa88/`](02_isa88) | R2 Paula |
-| [`03_isa95/`](03_isa95) | R2 Paula · R6 Ian |
-| [`04_produccion/`](04_produccion) | R4 Juan |
+| [`01_proceso/`](01_proceso) | R3 David · R5 Jose Luis |
+| [`02_isa88/`](02_isa88) · [`03_isa95/`](03_isa95) | R2 Paula · R6 Ian |
+| [`04_produccion/`](04_produccion) | R4 Juan · R3 David |
 | [`05_pm4r/`](05_pm4r) | R1 Duvan |
-| [`informes/`](informes) | Todos |
-| [`gestion/`](gestion) · [`gestion/equipo/fotos/`](gestion/equipo/fotos) | R1 Duvan |
-| [`Presentacion/`](Presentacion) | R1 Duvan · R6 Ian (video) |
-| [`Marca_Kuajo/`](Marca_Kuajo) | R1 Duvan |
-| [`web/`](web) | R6 Ian |
+| [`06_gemelo_nx/`](06_gemelo_nx) · [`09_video_gemelo/`](09_video_gemelo) | R6 Ian · R4 Juan |
+| [`07_plc/`](07_plc) | R5 Jose Luis · R6 Ian |
+| [`08_nodered/`](08_nodered) | R4 Juan · R6 Ian (SCADA y PC1) · R3 David (PC2) |
+| [`10_robotstudio/`](10_robotstudio) | R3 David · R5 Jose Luis |
+| [`Tecnomatix/`](Tecnomatix) | R2 Paula · R4 Juan |
+| [`mes/`](mes) · [`erp/`](erp) · [`deploy/`](deploy) | R1 Duvan |
+| [`11_aprendizaje/`](11_aprendizaje) · [`informes/`](informes) | Todos |
+| [`Presentacion/`](Presentacion) · [`Marca_Kuajo/`](Marca_Kuajo) | R1 Duvan · R6 Ian |
+| [`web/`](web) | R6 Ian · R1 Duvan |
+
+Las versiones de prueba antiguas (respaldos del gemelo y del PLC, archivos de depuración de NX) se retiraron para dejar solo las versiones finales; siguen disponibles en el historial de Git.
+
 
 ---
 

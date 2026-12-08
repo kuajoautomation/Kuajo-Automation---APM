@@ -34,6 +34,7 @@ const descargas = [
   'Anexo_B_Figuras_A3.pdf',
   'Anexo_C_Lineas_2_y_3.docx',
   'sim.py',
+  'Reflexiones_Kuajo_APM_2026-2.pdf',
 ];
 const figuras = /^(Fig_\d+\.\d+[ab]?_.+|VSM_(Actual|Futuro)_Yogures_Kuajo)\.(png|svg|pdf)$/;
 
