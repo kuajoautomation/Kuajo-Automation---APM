@@ -32,7 +32,7 @@ const esc = value => String(value ?? '').replace(/[&<>"']/g,char => ({
 const fmt = value => value == null ? '—' : n.format(value);
 const percent = value => value == null ? '—' : fmt(value*100)+' %';
 const cycleSeconds = ms => ms == null ? '—' : fmt(ms/1000)+' s';
-const academicFactor = 4.4;
+const academicFactor = 4;
 const academicPerformanceLimit = .85;
 const tm = value => value == null ? '—' : hour.format(value);
 const mins = ms => fmt(ms/60_000)+' min';
@@ -170,7 +170,7 @@ function overview() {
       <div class="hint metrics-note">
         <p>Ciclo medido ${cycleSeconds(m.cycleMs)} · ciclo equivalente ${cycleSeconds(m.cycleMs == null ? null : m.cycleMs/academicFactor)} · estándar ${cycleSeconds(m.idealCycleMs)}.</p>
         <p><strong>Ajuste académico ×${fmt(academicFactor)}.</strong> La capacidad de cómputo limita la velocidad de la simulación.
-        El factor representa un escenario de referencia: un ciclo de 11,70 s se divide por 4,4 para proyectar 2,66 s.
+        Como referencia, un ciclo de ${cycleSeconds(2660*academicFactor)} se divide por ${fmt(academicFactor)} para proyectar ${cycleSeconds(2660)}.
         El OEE simulado multiplica la disponibilidad y la calidad medidas por ese rendimiento ajustado, con un máximo de ${percent(academicPerformanceLimit)} para el rendimiento.</p>
         ${scaledPerformance>academicPerformanceLimit ? `<p>Rendimiento antes del límite: ${percent(scaledPerformance)}.</p>` : ''}
       </div></section>
