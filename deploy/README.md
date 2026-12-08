@@ -30,3 +30,6 @@ Para P3 configura `MES_BRIDGE_URL=https://TU-CUENTA.alwaysdata.net/mes/api/v1/in
 Importa mes/integrations/Kuajo_P3_Deltas_Enlace_MES.json en Node-RED de P3 como sustituto del flujo Deltas. Activa una sola copia para evitar duplicar suscripciones y eventos. Conserva el broker del banco y las dos variables de entorno de P3. El flujo consulta cada 5 segundos el endpoint autenticado /mes/api/v1/integrations/node-red/orders.
 
 En **Operación → Órdenes liberadas del MES**, confirma la referencia del ERP y selecciona la receta de la primera orden de esa receta y unidad. Comprueba que el objetivo coincida con un lote del PLC (Y1/Y3: 12, Y2: 8). La carga y el arranque se solicitan desde los mandos existentes del SCADA. El MES atribuye el evento de inicio a la primera orden compatible que esté liberada. El estado de la cola queda visible en P3 si la consulta falla.
+
+
+P3 puede consultar los mismos indicadores del turno que muestra el tablero MES mediante `GET /mes/api/v1/integrations/node-red/metrics` con `Authorization: Bearer <MES_BRIDGE_TOKEN>`. La respuesta contiene únicamente `metrics`, `shift` y `now`. Las marcas y duraciones están en milisegundos y las proporciones pueden ser nulas cuando no hay datos.

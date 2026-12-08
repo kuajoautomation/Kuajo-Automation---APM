@@ -112,6 +112,14 @@ paths:
       responses:
         '200': { description: 'Lista de {id, unit, recipe, plcRecipe, target, status, batch_state, good, scrap, external_id}' }
         '403': { description: Perfil inactivo o credenciales inválidas }
+  /integrations/node-red/metrics:
+    get:
+      summary: Consultar los indicadores del turno que muestra el tablero MES (modo observación)
+      security:
+        - bridge: []
+      responses:
+        '200': { description: 'Objeto {metrics, shift, now}; marcas de tiempo en milisegundos y proporciones sin multiplicar por 100' }
+        '403': { description: Perfil inactivo o credenciales inválidas }
   /integrations/node-red/events:
     post:
       summary: Registrar telemetría o un evento de lote observado en el PLC (modo observación)

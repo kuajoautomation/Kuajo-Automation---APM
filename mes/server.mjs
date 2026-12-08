@@ -136,6 +136,12 @@ export function createMes(options = {}) {
           403,'Adaptador fuera de perfil o sin credenciales.');
         return json(response,200,store.dispatch());
       }
+      if (method==='GET' && path===api+'/integrations/node-red/metrics') {
+        requireThat(mode==='observer' && equal(request.headers.authorization ?? '', 'Bearer '+options.bridgeToken),
+          403,'Adaptador fuera de perfil o sin credenciales.');
+        const { metrics, shift, now } = store.productionSnapshot();
+        return json(response,200,{ metrics, shift, now });
+      }
       requireThat(path.startsWith(api+'/'),404,'Ruta desconocida.');
       if (method==='POST') requireThat(request.headers.origin === base.origin,403,'Origen de solicitud no permitido.');
       if (method==='POST' && path===api+'/login') {

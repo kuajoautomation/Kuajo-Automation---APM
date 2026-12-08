@@ -82,16 +82,16 @@ export function openStore(path, mode, clock = Date.now) {
       at, actor, action, entity, data, prior, hash);
   }
 
-  function shift() {
+  function shift(at = clock(), persist = true) {
     // Dos turnos demostrativos de ocho horas y una ventana nocturna de ensayo.
     const hours = 8 * 3600_000;
     const epoch = new Date('2026-01-01T11:00:00Z').getTime();
-    const index = Math.floor((clock() - epoch) / hours);
+    const index = Math.floor((at - epoch) / hours);
     const start = epoch + index * hours;
     const label = ['Turno mañana','Turno tarde','Turno noche'][((index % 3) + 3) % 3];
     const id = String(start);
-    run('INSERT OR IGNORE INTO shifts VALUES (?,?,?,?)', id, label, start, start + hours);
-    return get('SELECT * FROM shifts WHERE id=?', id);
+    if (persist) run('INSERT OR IGNORE INTO shifts VALUES (?,?,?,?)', id, label, start, start + hours);
+    return get('SELECT * FROM shifts WHERE id=?', id) ?? { id, label, start_ms:start, end_ms:start+hours };
   }
 
   function createOrder(input, actor) {
@@ -461,14 +461,19 @@ export function openStore(path, mode, clock = Date.now) {
       idealCycleMs:good+scrap ? idealMs/(good+scrap) : null };
   }
 
-  function snapshot() {
+  function productionSnapshot() {
     const now = clock();
-    const selectedShift = shift();
+    const selectedShift = shift(now,false);
     const orders = all('SELECT * FROM orders ORDER BY created_ms DESC,rowid DESC').map(row => ({...row,snapshot:parse(row.snapshot)}));
     const stops = all('SELECT * FROM stops ORDER BY start_ms DESC');
-    return { mode, now, shift:selectedShift, orders, stops, metrics:metrics(orders,stops,selectedShift,now),
+    return { now, shift:selectedShift, orders, stops, metrics:metrics(orders,stops,selectedShift,now) };
+  }
+
+  function snapshot() {
+    const production = productionSnapshot();
+    return { mode, ...production,
       plant:all('SELECT * FROM plant'),
-      assets:all('SELECT * FROM assets').map(asset => ({...asset,stale:asset.last_ms === null || now-asset.last_ms>9000})),
+      assets:all('SELECT * FROM assets').map(asset => ({...asset,stale:asset.last_ms === null || production.now-asset.last_ms>9000})),
       recipes:all('SELECT * FROM recipes r WHERE version=(SELECT max(version) FROM recipes WHERE code=r.code)').map(row => ({...row,parameters:parse(row.parameters),checks:parse(row.checks)})),
       lots:all('SELECT * FROM lots'),
       consumptions:all('SELECT * FROM consumptions'),
@@ -574,7 +579,7 @@ export function openStore(path, mode, clock = Date.now) {
     });
   }
 
-  return { db, get, all, run, atomic, expire, snapshot, action, ingest, order,
+  return { db, get, all, run, atomic, expire, snapshot, productionSnapshot, action, ingest, order,
     importErpOrder, queueProgress, erpPending, erpDelivered:(...args) => atomic(() => erpDelivered(...args)), erpStatus, dispatch,
     create(input,actor) {
       requireThat(roles[actor.role]?.includes('create'),403,'Solo supervisión puede crear órdenes.');

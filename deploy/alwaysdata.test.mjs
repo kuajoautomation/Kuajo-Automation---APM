@@ -7,6 +7,7 @@ import test from 'node:test';
 import { createCloud } from './alwaysdata.mjs';
 
 test('sirve dos aplicaciones, protege sus cookies e integra ERP con MES',async t=>{
+  t.mock.timers.enable({apis:['Date'],now:new Date('2026-12-08T15:30:00Z')});
   const origin='https://kuajo-test.alwaysdata.net';
   const directory=mkdtempSync(join(tmpdir(),'kuajo-cloud-test-'));
   const password='clave-larga-de-prueba';
@@ -61,4 +62,27 @@ test('sirve dos aplicaciones, protege sus cookies e integra ERP con MES',async t
   assert.equal(order.target,12);
   assert.equal(order.plcRecipe,1);
   assert.equal(order.plcLotSize,12);
+
+  const metricsPath='/mes/api/v1/integrations/node-red/metrics';
+  assert.equal((await send(metricsPath)).status,403);
+  assert.equal((await send(metricsPath,undefined,{authorization:'Bearer incorrecto'})).status,403);
+  const mesLogin=await send('/mes/api/v1/login',{username:'supervisor',password});
+  assert.equal(mesLogin.status,200,mesLogin.payload);
+  const mesSession={cookie:mesLogin.headers['Set-Cookie'].split(';')[0]};
+  assert.equal((await send(metricsPath,undefined,mesSession)).status,403);
+  const at=Date.now()-3_000;
+  const base={v:1,type:'batch',unit:'U-232',order:order.id};
+  const eventPath='/mes/api/v1/integrations/node-red/events';
+  assert.equal((await send(eventPath,{...base,id:'metric-lot-start',at,event:'started',recipe:'Y1'},bridgeHeaders)).status,200);
+  assert.equal((await send(eventPath,{...base,id:'metric-lot-end',at:at+2_000,event:'completed',good:12,scrap:0},bridgeHeaders)).status,200);
+  const kpi=await send(metricsPath,undefined,bridgeHeaders);
+  assert.equal(kpi.status,200);
+  assert.equal(kpi.headers['Cache-Control'],'no-store');
+  const report=JSON.parse(kpi.payload);
+  assert.deepEqual(Object.keys(report).sort(),['metrics','now','shift']);
+  assert.equal(report.now,Date.now());
+  const dashboard=JSON.parse((await send('/mes/api/v1/snapshot',undefined,mesSession)).payload);
+  assert.deepEqual(report.shift,dashboard.shift);
+  assert.deepEqual(report.metrics,dashboard.metrics);
+  assert.equal(report.metrics.good,12);
 });
