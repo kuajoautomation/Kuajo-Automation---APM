@@ -8,6 +8,7 @@ test('la interfaz presenta el acceso, la sesión y las vistas del piloto',async 
   const store = openStore(':memory:','simulation');
   t.after(()=>store.db.close());
   const state = store.snapshot();
+  Object.assign(state.metrics, { availability:.9,performance:.2,quality:.95,oee:.171,cycleMs:13300,idealCycleMs:2660 });
   const handlers = new Map();
   const root = { innerHTML:'',addEventListener:(event,handler)=>handlers.set(event,handler) };
   const toast = {};
@@ -33,7 +34,13 @@ test('la interfaz presenta el acceso, la sesión y las vistas del piloto',async 
   assert.match(root.innerHTML,/Ingresa a operaciones/);
   const click = dataset => handlers.get('click')({ target:{closest:()=>({dataset})} });
   await click({ action:'demo:supervisor' });
-  assert.match(root.innerHTML,/OEE del turno/);
+  assert.match(root.innerHTML,/OEE simulado del turno<\/span><strong>75,24 %/);
+  assert.match(root.innerHTML,/Desglose del OEE simulado/);
+  assert.match(root.innerHTML,/Rendimiento simulado<\/span><strong>88 %/);
+  assert.match(root.innerHTML,/Medido: 20 %/);
+  assert.equal((root.innerHTML.match(/OEE medido: 17,1 %/g) ?? []).length,2);
+  assert.match(root.innerHTML,/ciclo equivalente 3,02 s/);
+  assert.match(root.innerHTML,/11,70 s se divide por 4,4 para proyectar 2,66 s/);
   for (const [view,title] of [
     ['orders','Órdenes de producción'],['assets','Planta en vivo'],['quality','Calidad en línea'],
     ['trace','Buscar genealogía'],['recipes','Recetas de producción'],['audit','Auditoría operativa'],

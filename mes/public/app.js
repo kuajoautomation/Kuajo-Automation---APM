@@ -31,6 +31,8 @@ const esc = value => String(value ?? '').replace(/[&<>"']/g,char => ({
 })[char]);
 const fmt = value => value == null ? '—' : n.format(value);
 const percent = value => value == null ? '—' : fmt(value*100)+' %';
+const cycleSeconds = ms => ms == null ? '—' : fmt(ms/1000)+' s';
+const academicFactor = 4.4;
 const tm = value => value == null ? '—' : hour.format(value);
 const mins = ms => fmt(ms/60_000)+' min';
 const badge = (value,label = labels[value] ?? value) => `<span class="badge ${esc(value)}"><i></i>${esc(label)}</span>`;
@@ -127,15 +129,19 @@ function render() {
     </main></div></div>`;
 }
 
-const metricsRows = m => [['Disponibilidad',m.availability],['Rendimiento',m.performance],['Calidad',m.quality]]
-  .map(([label,value])=>`<div class="metric-row"><div><span>${label}</span><strong>${percent(value)}</strong></div>
-     ${progress(value??0,1)}</div>`).join('');
+const metricsRows = (m, performance) => [
+  ['Disponibilidad',m.availability],['Rendimiento simulado',performance,`Medido: ${percent(m.performance)}`],['Calidad',m.quality],
+].map(([label,value,reference])=>`<div class="metric-row"><div><span>${label}</span><strong>${percent(value)}</strong></div>
+     ${progress(value??0,1)}${reference ? `<small class="hint">${reference}</small>` : ''}</div>`).join('');
 
 function stat(title,value,foot) {
   return `<article class="panel stat"><span>${title}</span><strong>${value}</strong><small>${foot}</small></article>`;
 }
 function overview() {
   const m = data.metrics;
+  const scaledPerformance = m.performance == null ? null : m.performance*academicFactor;
+  const performance = scaledPerformance == null ? null : Math.min(scaledPerformance,1);
+  const oee = m.oee == null ? null : m.availability*performance*m.quality;
   const active = data.orders.filter(row=>row.status==='executing');
   const visible = data.orders.filter(row=>['executing','released','executed'].includes(row.status)).slice(0,6);
   const losses = new Map();
@@ -144,7 +150,7 @@ function overview() {
     if (duration) losses.set(stop.reason,(losses.get(stop.reason)??0)+duration);
   }
   return `<section class="stats" aria-label="Indicadores del turno">
-    ${stat('OEE del turno',percent(m.oee),'Disponibilidad × rendimiento × calidad')}
+    ${stat('OEE simulado del turno',percent(oee),'OEE medido: '+percent(m.oee))}
     ${stat('Unidades buenas',fmt(m.good),fmt(m.scrap)+' rechazos · '+percent(m.quality===null?null:1-m.quality)+' de merma')}
     ${stat('Tiempo en parada',mins(m.stopMs),'Sobre el tiempo de producción registrado')}
     ${stat('Lotes en ejecución',fmt(active.length),fmt(data.orders.filter(x=>x.status==='released').length)+' órdenes en cola')}
@@ -154,10 +160,16 @@ function overview() {
       ${visible.length?table(['Orden','Producto','Estado','Avance'], visible.map(o=>[
         button('order:'+o.id,o.id,'link'),esc(o.snapshot.name),state(o),`${fmt(o.good+o.scrap)} / ${fmt(o.target)}`
       ])):empty('Todavía no hay órdenes en planta.')}</section>
-      <section class="panel"><div class="section-head"><div><h2>Desglose del OEE</h2><p>Turno en curso</p></div></div>
-      <div class="metric-list">${metricsRows(m)}</div>
-      <p class="hint metrics-note">Ciclo real ${m.cycleMs==null?'—':fmt(m.cycleMs/1000)+' s'} · estándar ${m.idealCycleMs==null?'—':fmt(m.idealCycleMs/1000)+' s'}
-        ${m.performance>1?' · Revisa el estándar de ciclo.':''}</p></section>
+      <section class="panel"><div class="section-head"><div><h2>Desglose del OEE simulado</h2><p>Turno en curso · OEE simulado ${percent(oee)}</p>
+      <small class="hint">OEE medido: ${percent(m.oee)}</small></div></div>
+      <div class="metric-list">${metricsRows(m,performance)}</div>
+      <div class="hint metrics-note">
+        <p>Ciclo medido ${cycleSeconds(m.cycleMs)} · ciclo equivalente ${cycleSeconds(m.cycleMs == null ? null : m.cycleMs/academicFactor)} · estándar ${cycleSeconds(m.idealCycleMs)}.</p>
+        <p><strong>Ajuste académico ×${fmt(academicFactor)}.</strong> La capacidad de cómputo limita la velocidad de la simulación.
+        El factor representa un escenario de referencia: un ciclo de 11,70 s se divide por 4,4 para proyectar 2,66 s.
+        El OEE simulado multiplica la disponibilidad y la calidad medidas por ese rendimiento ajustado, con un máximo de 100 % para el rendimiento.</p>
+        ${scaledPerformance>1 ? `<p>Rendimiento antes del límite: ${percent(scaledPerformance)}.</p>` : ''}
+      </div></section>
     </div><section class="panel spaced"><div class="section-head"><div><h2>Estado de estaciones</h2><p>Últimas señales de cada unidad</p></div>${button('nav:assets','Ver planta','quiet')}</div>
       ${assetCards(data.assets.filter(x=>['U-232','U-233','U-234','U-242'].includes(x.unit)))}
     </section><section class="panel spaced"><div class="section-head"><h2>Paradas del turno por motivo</h2></div>
