@@ -138,10 +138,13 @@ const metricsRows = (m, performance) => [
 function stat(title,value,foot) {
   return `<article class="panel stat"><span>${title}</span><strong>${value}</strong><small>${foot}</small></article>`;
 }
+function adjustedPerformance(measured) {
+  const scaled = measured == null ? null : measured*academicFactor;
+  return { scaled, capped:scaled == null ? null : Math.min(scaled,academicPerformanceLimit) };
+}
 function overview() {
   const m = data.metrics;
-  const scaledPerformance = m.performance == null ? null : m.performance*academicFactor;
-  const performance = scaledPerformance == null ? null : Math.min(scaledPerformance,academicPerformanceLimit);
+  const {scaled:scaledPerformance,capped:performance} = adjustedPerformance(m.performance);
   const oee = m.oee == null ? null : m.availability*performance*m.quality;
   const active = data.orders.filter(row=>row.status==='executing');
   const visible = data.orders.filter(row=>['executing','released','executed'].includes(row.status)).slice(0,6);
@@ -254,7 +257,10 @@ function assetCards(entries) {
 
 function assets() {
   const groups=data.plant.filter(x=>x.kind==='center');
+  const measured=data.metrics.performance;
+  const {capped:performance}=adjustedPerformance(measured);
   return `<div class="plant-path">Lácteos Pomar <span>›</span> Cajicá <span>›</span> Área 200 · Yogures</div>
+    ${stat('Rendimiento simulado del turno',percent(performance),'Medido: '+percent(measured))}
     ${groups.map(group=>`<section class="panel spaced"><div class="section-head"><div><p class="eyebrow">Centro ${esc(group.id)}</p>
      <h2>${esc(group.name)}</h2></div></div>${assetCards(data.assets.filter(a=>data.plant.some(p=>p.id===a.unit&&p.parent===group.id)))}</section>`).join('')}`;
 }

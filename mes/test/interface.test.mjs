@@ -49,6 +49,8 @@ test('la interfaz presenta el acceso, la sesión y las vistas del piloto',async 
     await click({view});
     assert.ok(root.innerHTML.includes(title),title);
   }
+  await click({view:'assets'});
+  assert.match(root.innerHTML,/Rendimiento simulado del turno<\/span><strong>85 %<\/strong><small>Medido: 20 %/);
   const active = state.orders.find(order=>order.status==='executing');
   await click({ action:'trace:'+active.batch_id });
   assert.match(root.innerHTML,/MP-LECHE-021/);
