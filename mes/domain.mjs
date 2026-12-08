@@ -569,7 +569,8 @@ export function openStore(path, mode, clock = Date.now) {
     return all(`SELECT id,unit,recipe,recipe_version,target,status,batch_state,good,scrap,external_id,snapshot
       FROM orders WHERE status IN ('released','executing') ORDER BY unit,status DESC,created_ms,rowid`).map(row => {
       const { snapshot:recipe,...rest } = row;
-      return { ...rest,plcRecipe:parse(recipe).parameters?.plc?.code ?? null };
+      const plc = parse(recipe).parameters?.plc;
+      return { ...rest,plcRecipe:plc?.code ?? null,plcLotSize:plc?.perLot ?? null };
     });
   }
 

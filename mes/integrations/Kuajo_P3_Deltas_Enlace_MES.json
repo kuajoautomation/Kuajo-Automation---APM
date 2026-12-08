@@ -1,0 +1,2349 @@
+[
+  {
+    "id": "bb3c62d9c8d47ba1",
+    "type": "tab",
+    "label": "APM_SCADA · Kuajo P3 · Contrato 1",
+    "disabled": false,
+    "info": "Contrato consolidado, 5 dic 2026. MQTT en loopback. Ruta /dashboard/kuajo. Cada salida cmd solicita una única escritura. El puente de planta devuelve /resp y el PLC limpia los pulsos.",
+    "env": [
+      {
+        "name": "ROL",
+        "value": "Operador",
+        "type": "str"
+      },
+      {
+        "name": "OPERADOR",
+        "value": "Juan",
+        "type": "str"
+      },
+      {
+        "name": "DB_FILE",
+        "value": "C:/Users/juvar/Documents/ChatGPT/Juan Grado/APM_SCADA/Kuajo_P3.sqlite",
+        "type": "str"
+      },
+      {
+        "name": "CICLO_Y1_S",
+        "value": "2.5",
+        "type": "str"
+      },
+      {
+        "name": "CICLO_Y2_S",
+        "value": "7",
+        "type": "str"
+      },
+      {
+        "name": "CICLO_Y3_S",
+        "value": "3.5",
+        "type": "str"
+      }
+    ]
+  },
+  {
+    "id": "9d4ff2e01b905f27",
+    "type": "ui-base",
+    "name": "My Dashboard",
+    "path": "/dashboard",
+    "appIcon": "",
+    "includeClientData": true,
+    "acceptsClientConfig": [
+      "ui-notification",
+      "ui-control"
+    ],
+    "showPathInSidebar": false,
+    "headerContent": "page",
+    "navigationStyle": "default",
+    "titleBarStyle": "default",
+    "showReconnectNotification": true,
+    "notificationDisplayTime": 1,
+    "showDisconnectNotification": true,
+    "allowInstall": false
+  },
+  {
+    "id": "c4535418399fc859",
+    "type": "ui-theme",
+    "name": "Kuajo V3 · PAS",
+    "colors": {
+      "surface": "#dedede",
+      "primary": "#39444e",
+      "bgPage": "#d5d5d5",
+      "groupBg": "#d5d5d5",
+      "groupOutline": "#d5d5d5"
+    },
+    "sizes": {
+      "density": "default",
+      "pagePadding": "16px",
+      "groupGap": "16px",
+      "groupBorderRadius": "4px",
+      "widgetGap": "12px"
+    }
+  },
+  {
+    "id": "4fadb8f5037e229d",
+    "type": "mqtt-broker",
+    "name": "Kuajo · PC3 · MQTT local",
+    "broker": "127.0.0.1",
+    "port": "1884",
+    "clientid": "KuajoE2P3Contrato1",
+    "autoConnect": true,
+    "usetls": false,
+    "protocolVersion": "4",
+    "keepalive": "60",
+    "cleansession": true,
+    "autoUnsubscribe": true,
+    "birthTopic": "kuajo/l1/v3/p3/online",
+    "birthQos": "1",
+    "birthRetain": "true",
+    "birthPayload": "true",
+    "closeTopic": "kuajo/l1/v3/p3/online",
+    "closeQos": "1",
+    "closeRetain": "true",
+    "closePayload": "false",
+    "willTopic": "kuajo/l1/v3/p3/online",
+    "willQos": "1",
+    "willRetain": "true",
+    "willPayload": "false",
+    "tls": ""
+  },
+  {
+    "id": "a596e5c8a8f55b06",
+    "type": "ui-page",
+    "name": "SCADA · Sinóptico",
+    "ui": "9d4ff2e01b905f27",
+    "path": "/kuajo",
+    "icon": "sitemap",
+    "layout": "grid",
+    "theme": "c4535418399fc859",
+    "breakpoints": [
+      {
+        "name": "Móvil",
+        "px": "0",
+        "cols": "6"
+      },
+      {
+        "name": "Escritorio",
+        "px": "850",
+        "cols": "12"
+      }
+    ],
+    "tabs": [],
+    "order": 9,
+    "className": "",
+    "visible": true,
+    "disabled": "false"
+  },
+  {
+    "id": "4609f4466cbd3e73",
+    "type": "ui-group",
+    "name": "Kuajo · Sinóptico",
+    "page": "a596e5c8a8f55b06",
+    "width": "12",
+    "height": "1",
+    "order": 1,
+    "showTitle": false,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "467f842c6cd340e7",
+    "type": "ui-page",
+    "name": "SCADA · Operación",
+    "ui": "9d4ff2e01b905f27",
+    "path": "/kuajo-lotes",
+    "icon": "tune",
+    "layout": "grid",
+    "theme": "c4535418399fc859",
+    "breakpoints": [
+      {
+        "name": "Móvil",
+        "px": "0",
+        "cols": "6"
+      },
+      {
+        "name": "Escritorio",
+        "px": "850",
+        "cols": "12"
+      }
+    ],
+    "tabs": [],
+    "order": 10,
+    "className": "",
+    "visible": true,
+    "disabled": "false"
+  },
+  {
+    "id": "5db05eab27fd311b",
+    "type": "ui-group",
+    "name": "Kuajo · Operación",
+    "page": "467f842c6cd340e7",
+    "width": "12",
+    "height": "1",
+    "order": 1,
+    "showTitle": false,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "72a5c49e9d8f9cc7",
+    "type": "ui-page",
+    "name": "SCADA · Robot y salida",
+    "ui": "9d4ff2e01b905f27",
+    "path": "/kuajo-robot",
+    "icon": "robot-industrial",
+    "layout": "grid",
+    "theme": "c4535418399fc859",
+    "breakpoints": [
+      {
+        "name": "Móvil",
+        "px": "0",
+        "cols": "6"
+      },
+      {
+        "name": "Escritorio",
+        "px": "850",
+        "cols": "12"
+      }
+    ],
+    "tabs": [],
+    "order": 11,
+    "className": "",
+    "visible": false,
+    "disabled": "false"
+  },
+  {
+    "id": "d5413c967f1251d0",
+    "type": "ui-group",
+    "name": "Kuajo · Robot y salida",
+    "page": "72a5c49e9d8f9cc7",
+    "width": "12",
+    "height": "1",
+    "order": 1,
+    "showTitle": false,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "255906cce57e5589",
+    "type": "ui-page",
+    "name": "SCADA · Alarmas",
+    "ui": "9d4ff2e01b905f27",
+    "path": "/kuajo-alarmas",
+    "icon": "chart-line",
+    "layout": "grid",
+    "theme": "c4535418399fc859",
+    "breakpoints": [
+      {
+        "name": "Móvil",
+        "px": "0",
+        "cols": "6"
+      },
+      {
+        "name": "Escritorio",
+        "px": "850",
+        "cols": "12"
+      }
+    ],
+    "tabs": [],
+    "order": 12,
+    "className": "",
+    "visible": true,
+    "disabled": "false"
+  },
+  {
+    "id": "85d3ef5049476f1c",
+    "type": "ui-group",
+    "name": "Kuajo · Alarmas",
+    "page": "255906cce57e5589",
+    "width": "12",
+    "height": "1",
+    "order": 1,
+    "showTitle": false,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "2354a01e95d502de",
+    "type": "ui-page",
+    "name": "SCADA · Histórico",
+    "ui": "9d4ff2e01b905f27",
+    "path": "/kuajo-historico",
+    "icon": "database-clock",
+    "layout": "grid",
+    "theme": "c4535418399fc859",
+    "breakpoints": [
+      {
+        "name": "Móvil",
+        "px": "0",
+        "cols": "6"
+      },
+      {
+        "name": "Escritorio",
+        "px": "850",
+        "cols": "12"
+      }
+    ],
+    "tabs": [],
+    "order": 13,
+    "className": "",
+    "visible": true,
+    "disabled": "false"
+  },
+  {
+    "id": "756fac9292f869ee",
+    "type": "ui-group",
+    "name": "Kuajo · Histórico",
+    "page": "2354a01e95d502de",
+    "width": "12",
+    "height": "1",
+    "order": 1,
+    "showTitle": false,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "2503b0f2beba0708",
+    "type": "ui-template",
+    "z": "bb3c62d9c8d47ba1",
+    "group": "4609f4466cbd3e73",
+    "page": "",
+    "ui": "",
+    "name": "Sinóptico",
+    "order": 1,
+    "width": 0,
+    "height": 0,
+    "head": "",
+    "format": "<template>\n<div class=\"k3\">\n<nav><b>KUAJO / L1 · v1</b><a href=\"/dashboard/kuajo\" class=\"on\" aria-current=\"page\">Sinóptico</a><a href=\"/dashboard/kuajo-lotes\" >Operación</a><a href=\"/dashboard/kuajo-robot\" >Robot y salida</a><a href=\"/dashboard/kuajo-alarmas\" >Alarmas</a><a href=\"/dashboard/kuajo-historico\" >Histórico</a></nav>\n<div class=\"links\"><b>MQTT · {{v.net?'Conectado':'Sin enlace'}}</b><span>Línea · {{v.a?.status}} · {{v.a?.age}}</span><span>Lote · {{v.b?.status}} · {{v.b?.age}}</span>\n<span>SQLite · {{v.ok?'Listo':'Revisar'}}</span><span>{{v.operator||'P3'}} · {{v.role}}</span>\n<span :class=\"{alarm:p.alarmas?.activa||flags.length||r.falla}\">{{!v.p?'Alarmas PLC sin dato':flags.length?'▲ '+flags.map(k=>codes[k]).join(' · '):p.alarmas.activa?'▲ Falla activa':p.alarmaIncompleta?'Alarmas sin verificar':'PLC sin alarmas'}} {{r.falla?'▲ Falla ABB':''}}</span></div>\n<div class=\"warn\" v-if=\"v.error\">SQLite · {{v.error}}</div>\n<div class=\"warn\" v-if=\"v.drain\">Salida pendiente en U-241 · {{v.drain.id}}</div>\n<div class=\"warn\" v-if=\"v.notice\">{{v.notice}}</div>\n<h2>Línea de yogures · Lácteos Pomar</h2>\n<div class=\"grid\">\n<article><h3>Marcha del PLC</h3><span class=\"big value\">{{mode}}</span> · {{stage}}</article>\n<article><h3>Receta confirmada</h3><span class=\"big value\">{{fmt.name}}</span> · {{fmt.route}}</article>\n<article><h3>Avance del lote</h3><span class=\"big value\">{{val(p.n_lote)}} / {{val(fmt.lot)}}</span> envases</article>\n</div>\n<article class=\"space\"><h3>Flujo de producto</h3>\n<div class=\"diagram\"><svg viewBox=\"0 0 1090 229\" role=\"img\" aria-label=\"Rutas de vasos y botellas hacia encajonado y paletizado\">\n<path d=\"M235 113 H265 V56 H295 M265 113 V172 H295 M540 56 H601 M540 172 H601 M821 56 H846 V172 H821 M846 113 H872\" stroke=\"#515960\" stroke-width=\"3\" fill=\"none\"/>\n<path d=\"M294 56l-10-6v12z M294 172l-10-6v12z M600 56l-10-6v12z M600 172l-10-6v12z M870 113l-10-6v12z\" fill=\"#515960\"/>\n<rect x=\"5\" y=\"40\" width=\"230\" height=\"146\" fill=\"none\" stroke=\"#717579\" stroke-dasharray=\"6 4\"/>\n<text x=\"22\" y=\"72\" class=\"bold\">Referencia CAD</text><text x=\"22\" y=\"105\">Preparación · U-211/212</text>\n<text x=\"22\" y=\"133\">Fermentación · U-221–224</text><text x=\"22\" y=\"161\">Maduración · U-227</text>\n<g transform=\"translate(295 8)\">\n<rect x=\"0\" y=\"0\" width=\"245\" height=\"96\" rx=\"4\" fill=\"#dedede\" stroke=\"#515960\" :stroke-width=\"p.receta && p.linea_bot===false?3:1\"/>\n<svg viewBox=\"0 0 220 146\" role=\"img\" aria-label=\"Banda transportadora NX\" x=\"0\" y=\"8\" width=\"93\" height=\"77\">\n  <path d=\"M53 92v27m115-27v27M44 120h18m97 0h18\" fill=\"none\" stroke=\"#414141\" stroke-width=\"5\"/>\n  <rect x=\"19\" y=\"58\" width=\"182\" height=\"38\" rx=\"19\" :fill=\"tone(outs.M232)\" stroke=\"#414141\" stroke-width=\"3\"/>\n  <g fill=\"none\" stroke=\"#414141\" stroke-width=\"2.5\">\n    <circle cx=\"39\" cy=\"77\" r=\"11\"/><circle cx=\"181\" cy=\"77\" r=\"11\"/>\n    <path d=\"M39 66h142M39 88h142\"/>\n  </g>\n</svg>\n<text x=\"94\" y=\"32\" class=\"bold\">U-232 · Vasos</text>\n<text x=\"94\" y=\"59\">M232 {{bit(outs.M232,'ON','OFF')}}</text>\n<text x=\"94\" y=\"80\" v-if=\"p.receta &amp;&amp; p.linea_bot===false\">Ruta activa</text></g><g transform=\"translate(295 124)\">\n<rect x=\"0\" y=\"0\" width=\"245\" height=\"96\" rx=\"4\" fill=\"#dedede\" stroke=\"#515960\" :stroke-width=\"p.receta && p.linea_bot===true?3:1\"/>\n<svg viewBox=\"0 0 220 146\" role=\"img\" aria-label=\"Banda transportadora NX\" x=\"0\" y=\"8\" width=\"93\" height=\"77\">\n  <path d=\"M53 92v27m115-27v27M44 120h18m97 0h18\" fill=\"none\" stroke=\"#414141\" stroke-width=\"5\"/>\n  <rect x=\"19\" y=\"58\" width=\"182\" height=\"38\" rx=\"19\" :fill=\"tone(outs.M233)\" stroke=\"#414141\" stroke-width=\"3\"/>\n  <g fill=\"none\" stroke=\"#414141\" stroke-width=\"2.5\">\n    <circle cx=\"39\" cy=\"77\" r=\"11\"/><circle cx=\"181\" cy=\"77\" r=\"11\"/>\n    <path d=\"M39 66h142M39 88h142\"/>\n  </g>\n</svg>\n<text x=\"94\" y=\"32\" class=\"bold\">U-233 · Botellas</text>\n<text x=\"94\" y=\"59\">M233 {{bit(outs.M233,'ON','OFF')}}</text>\n<text x=\"94\" y=\"80\" v-if=\"p.receta &amp;&amp; p.linea_bot===true\">Ruta activa</text></g>\n<g transform=\"translate(601 8)\"><rect width=\"220\" height=\"96\" rx=\"4\" fill=\"#dedede\" stroke=\"#515960\" :stroke-width=\"v.delta?.sel===1?3:1\"/>\n <g stroke=\"#41484b\" stroke-width=\"3\" fill=\"none\"><path d=\"M9 18h62l-6 8H16z M18 26l6 20 14 19 M39 26v19l2 20 M61 26l-5 20-12 19 M23 46l10 18 M58 46L48 64 M33 65h16l-3 6h-9z\"/></g>\n <text x=\"78\" y=\"32\" class=\"bold\">Delta 1 · Vasos</text><text x=\"78\" y=\"61\">{{ v.delta?.sel===1?'Seleccionado':v.delta?.sel?'En espera de receta':'Sin selección' }}</text></g><g transform=\"translate(601 124)\"><rect width=\"220\" height=\"96\" rx=\"4\" fill=\"#dedede\" stroke=\"#515960\" :stroke-width=\"v.delta?.sel===2?3:1\"/>\n <g stroke=\"#41484b\" stroke-width=\"3\" fill=\"none\"><path d=\"M9 18h62l-6 8H16z M18 26l6 20 14 19 M39 26v19l2 20 M61 26l-5 20-12 19 M23 46l10 18 M58 46L48 64 M33 65h16l-3 6h-9z\"/></g>\n <text x=\"78\" y=\"32\" class=\"bold\">Delta 2 · Botellas</text><text x=\"78\" y=\"61\">{{ v.delta?.sel===2?'Seleccionado':v.delta?.sel?'En espera de receta':'Sin selección' }}</text></g><rect x=\"872\" y=\"27\" width=\"210\" height=\"174\" fill=\"#dedede\" stroke=\"#515960\"/>\n<text x=\"890\" y=\"55\" class=\"bold\">U-241 · Salida NX</text>\n<svg viewBox=\"0 0 220 146\" role=\"img\" aria-label=\"Banda transportadora NX\" x=\"877\" y=\"72\" width=\"82\" height=\"60\">\n  <path d=\"M53 92v27m115-27v27M44 120h18m97 0h18\" fill=\"none\" stroke=\"#414141\" stroke-width=\"5\"/>\n  <rect x=\"19\" y=\"58\" width=\"182\" height=\"38\" rx=\"19\" :fill=\"tone(outs.M241)\" stroke=\"#414141\" stroke-width=\"3\"/>\n  <g fill=\"none\" stroke=\"#414141\" stroke-width=\"2.5\">\n    <circle cx=\"39\" cy=\"77\" r=\"11\"/><circle cx=\"181\" cy=\"77\" r=\"11\"/>\n    <path d=\"M39 66h142M39 88h142\"/>\n  </g>\n</svg>\n<g role=\"img\" aria-label=\"Robot paletizador ilustrativo\" stroke=\"#454b50\" stroke-width=\"2.6\" stroke-linejoin=\"round\" fill=\"#c9ccce\">\n<path d=\"M961 130h38v-7h-8l-3-8h-14l-4 8h-9z M974 116l9-35 9 2-6 35z M983 81l5-7 34 11-3 7z M1018 85l7-2 10 13-5 4z\"/>\n<circle cx=\"981\" cy=\"115\" r=\"6\"/><circle cx=\"988\" cy=\"80\" r=\"5\"/><circle cx=\"1022\" cy=\"88\" r=\"4\"/>\n<path d=\"M1027 101h14m-13 0v5m12-5v5 M1041 131h27m-24 2v3m21-3v3\" fill=\"none\"/>\n<path d=\"M1044 120h19v10h-19z\" fill=\"none\"/></g>\n<text x=\"977\" y=\"149\" text-anchor=\"middle\" style=\"font-size:13px\">Paletizador · Ilustrativo</text>\n<text x=\"890\" y=\"165\">M241 {{bit(outs.M241,'ON','OFF')}}</text><text x=\"890\" y=\"189\">Pallet {{val(p.cajas_pallet)}} / {{val(p.cajas_por_pallet)}} cajas</text></svg></div>\n<div class=\"row\"><span v-for=\"(t,i) in ['Activo','Inactivo','Sin dato']\" class=\"chip\"><i :style=\"{background:['#f3f3f3','#888','transparent'][i]}\"></i>{{t}}</span><small>U-242 · Selección según receta P2 · Celda ABB: {{v.delta?v.delta.estado:\"Sin dato P2\"}} · Permiso PLC {{bit(r.permiso,\"ON\",\"OFF\")}} · Pick PLC {{bit(hs.pick_ok,\"OK\",\"libre\")}} · M241 según Marcha · Ensayo {{bit(v.trial?.activo,'activo','inactivo')}}</small></div></article>\n<div class=\"grid space\">\n<article><h3>Pulmón · U-226</h3><div class=\"line\"><span>LT226</span><span class=\"value\" :class=\"{unknown:p.nivel_pct==null}\">{{val(p.nivel_pct,'%') }}</span></div>\n<div class=\"line\"><span>TT226</span><span class=\"value\" :class=\"{unknown:p.temperatura_c==null}\">{{val(p.temperatura_c,'°C') }}</span></div></article>\n<article><h3>Inspección · U-234</h3><div class=\"line\"><span>Último peso</span><span class=\"value\" :class=\"{unknown:p.peso_g==null}\">{{val(p.peso_g,'g') }}</span></div>\n<div class=\"line\"><span>Rango</span><span class=\"value\">{{ fmt.min ? fmt.min+'–'+fmt.max+' g':'—' }}</span></div></article>\n<article><h3>Contadores del PLC</h3><div class=\"line\"><span>Buenos</span><span class=\"value\" :class=\"{unknown:p.buenos==null}\">{{val(p.buenos) }}</span></div>\n<div class=\"line\"><span>Rechazos</span><span class=\"value\" :class=\"{unknown:p.rechazos==null}\">{{val(p.rechazos) }}</span></div></article></div></div>\n</template>\n<script>\nexport default {\n data(){return {recipe:1,batch:''}},\n computed:{\n   v(){return this.msg?.payload || {}},\n   p(){return this.v.p || {}}, r(){return this.v.r || {}},\n   outs(){return this.p.salidas || {}},\n   hs(){return this.p.robot || {}},\n   codes(){return {tt_alta:'TT alta',robot:'Falla robot',rechazos:'Rechazos',lt_baja:'LT baja',discrepancia:'Discrepancia'}},\n   flags(){return Object.keys(this.codes).filter(k=>this.p.alarmas?.[k])},\n   fmt(){const f=this.format(this.p.receta),r=this.v.rec;\n     if(r && r.codigo===this.p.receta){\n       for(const [src,dest] of Object.entries({pesoMin:'min',pesoMax:'max',tMax:'tt',vasosLote:'lot'}))\n           if(Number.isFinite(r[src])) f[dest]=r[src];\n     }\n     return f},\n   stage(){return this.p.etapa==null?'Indeterminada':'G1.'+this.p.etapa+' · '+['Espera','Alimentación','Llenado',this.p.linea_bot?'Tapado':'Sellado','Hacia báscula','Pesaje','Rechazo','Hacia ABB','Pedido al ABB','Retiro y conteo','Salida de caja llena','Cierre'][this.p.etapa]},\n   mode(){return this.p.congelada?'Congelada':this.bit(this.p.marcha,'En marcha','En paro')},\n   selected(){return this.format(this.recipe)},\n   last(){return this.v.lots?.[0]||{}},\n   robotTone(){return this.tone(this.r.permiso)}\n },\n methods:{\n   format(n){return [null,\n     {name:'Y1 · Fresa',route:'U-232 · Vasos',qty:6,lot:12,min:150,max:156,tt:22},\n     {name:'Y2 · Griego',route:'U-232 · Vasos',qty:4,lot:8,min:500,max:512,tt:12},\n     {name:'Y3 · Kéfir',route:'U-233 · Botellas',qty:6,lot:12,min:990,max:1015,tt:12}\n   ][n] || {name:this.v.p?'Sin receta':'Sin dato',route:'—'}},\n   bit(x,on='Sí',off='No'){return x===true?on:x===false?off:'Sin dato'},\n   tone(x){return x===true?'#f3f3f3':x===false?'#888':'none'},\n   val(x,u=''){return Number.isFinite(x)?x.toLocaleString('es-CO',{maximumFractionDigits:2})+' '+u:'—'},\n   pct(x){return this.val(x==null?null:x*100,'%')},\n   sec(x){return this.val(x==null?null:x/1000,'s')},\n   date(t){return t?new Date(t).toLocaleString('es-CO',{hour12:false}):'—'},\n   sent(x){return x?x.label+' · '+new Date(x.ts).toLocaleTimeString('es-CO',{hour12:false}):'Sin orden'},\n   why(k){return this.v.permissions?.[k]??'Esperando datos'},\n   act(k){\n     if(this.why(k)) return;\n     if(k==='drain'&&!window.confirm('¿Verificaste físicamente en NX la salida de todas las cajas de '+this.v.drain.id+'?')) return;\n     this.send({topic:k,payload:{ts:Date.now(),receta:this.recipe,lote:this.v.lot?.lote,confirmId:this.v.drain?.id}})\n   },\n   chart(i){\n      const points=this.v.points||[], current=[null,this.p.nivel_pct,this.p.temperatura_c,this.p.peso_g][i];\n      const limits=i===2?[this.fmt.tt]:i===3?[this.fmt.min,this.fmt.max]:[];\n      const refs=limits.filter(Number.isFinite);\n      const values=points.map(a=>a[i]).filter(Number.isFinite).concat(refs);\n      let lo=i===1?Math.min(0,...values):Math.floor(Math.min(...values)-2);\n      let hi=i===1?Math.max(100,...values):Math.ceil(Math.max(...values)+2);\n      if(!values.length){lo=0;hi=100}\n      const y=v=>104-92*(v-lo)/(hi-lo);\n      let d='', previous=0;\n      for(const a of points){\n          if(!Number.isFinite(a[i])) { previous=0; continue }\n          const x=Math.min(295,45+250*(1-(this.v.now-a[0])/120000));\n          d+=(previous && a[0]-previous<=2000?'L':'M')+x.toFixed(2)+','+y(a[i]).toFixed(2);\n          previous=a[0];\n      }\n      return {d,hi,lo,refs:refs.map(y),current};\n   }\n }\n}\n</script>\n<style>\n.k3{font:16px/1.42 Roboto,Arial,sans-serif;color:#282c30;background:#d5d5d5;max-width:1260px;margin:auto;padding:12px;max-height:100%;overflow:auto;text-align:left}\n.k3 *{box-sizing:border-box}\n.k3 nav,.k3 .row,.k3 .links{display:flex;align-items:center;flex-wrap:wrap;gap:10px}\n.k3 nav{border-bottom:2px solid #515960;gap:2px}\n.k3 nav b{margin-right:auto;letter-spacing:.08em;padding:8px}\n.k3 nav a{color:#262c31;text-decoration:none;font-weight:600;padding:10px 16px}\n.k3 nav a.on,.k3 button.primary{color:white;background:#39444e}\n.k3 .links{font-size:14px;padding:10px 0 12px;justify-content:space-between;border-bottom:1px solid #aaa}\n.k3 .grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}\n.k3 article{border:1px solid #a3a6a9;background:#e4e4e4;padding:15px 18px;border-radius:3px;min-width:0}\n.k3 h2{font-size:22px;margin:15px 0 10px;font-weight:650}\n.k3 h3{font-size:16px;margin:0 0 9px}\n.k3 .value,.k3 td strong{color:#183f64;font-weight:700;font-variant-numeric:tabular-nums}\n.k3 .big{font-size:23px}\n.k3 .line{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid #c5c7c9}\n.k3 small,.k3 .hint{font-size:14px;color:#464c51}\n.k3 .hint{margin-top:7px}\n.k3 .warn{color:#772d0b;background:#f5dfc1;padding:3px 7px;font-weight:bold}\n.k3 .alarm{color:#862322;background:#f3d4d0;font-weight:bold;padding:3px 7px}\n.k3 button,.k3 input,.k3 select{font:inherit;padding:9px 12px;border:1px solid #656c72;border-radius:3px;color:#23282b;background:#f3f3f3;max-width:100%}\n.k3 button{font-weight:600;cursor:pointer}\n.k3 button:disabled{background:#d9d9d9;color:#555;border-color:#aaa;cursor:default}\n.k3 button:focus-visible,.k3 nav a:focus-visible{outline:3px solid #224e75}\n.k3 label{display:grid;gap:5px;margin:8px 0}\n.k3 .space{margin-top:12px}\n.k3 .scroll{overflow:auto;max-height:300px}\n.k3 table{width:100%;font-size:14px;border-collapse:collapse;white-space:nowrap}\n.k3 th,.k3 td{padding:8px;border-bottom:1px solid #b9bec0;text-align:left}\n.k3 th{position:sticky;top:0;background:#d8dbdd}\n.k3 .diagram{overflow:auto}.k3 .diagram svg{min-width:790px;width:100%;display:block}\n.k3 svg text{font:16px Roboto,Arial;fill:#222}.k3 svg text.bold{font-weight:700}\n.k3 .chip{display:inline-flex;align-items:center;gap:5px;font-size:14px}\n.k3 .chip i{border:1px solid #3c4145;width:14px;height:14px}\n.k3 svg .limit{stroke:#616970;stroke-dasharray:4 3}\n.k3 .mono{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}\n\n.k3 .unknown{color:#61666a!important}.k3 .line .value{overflow-wrap:anywhere}</style>",
+    "storeOutMessages": false,
+    "passthru": false,
+    "resendOnRefresh": true,
+    "templateScope": "local",
+    "className": "",
+    "x": 700,
+    "y": 1865,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "ca047641d5130089",
+    "type": "ui-template",
+    "z": "bb3c62d9c8d47ba1",
+    "group": "5db05eab27fd311b",
+    "page": "",
+    "ui": "",
+    "name": "Operación",
+    "order": 1,
+    "width": 0,
+    "height": 0,
+    "head": "",
+    "format": "<template>\n<div class=\"k3\">\n<nav><b>KUAJO / L1 · v1</b><a href=\"/dashboard/kuajo\" >Sinóptico</a><a href=\"/dashboard/kuajo-lotes\" class=\"on\" aria-current=\"page\">Operación</a><a href=\"/dashboard/kuajo-robot\" >Robot y salida</a><a href=\"/dashboard/kuajo-alarmas\" >Alarmas</a><a href=\"/dashboard/kuajo-historico\" >Histórico</a></nav>\n<div class=\"links\"><b>MQTT · {{v.net?'Conectado':'Sin enlace'}}</b><span>Línea · {{v.a?.status}} · {{v.a?.age}}</span><span>Lote · {{v.b?.status}} · {{v.b?.age}}</span>\n<span>SQLite · {{v.ok?'Listo':'Revisar'}}</span><span>{{v.operator||'P3'}} · {{v.role}}</span>\n<span :class=\"{alarm:p.alarmas?.activa||flags.length||r.falla}\">{{!v.p?'Alarmas PLC sin dato':flags.length?'▲ '+flags.map(k=>codes[k]).join(' · '):p.alarmas.activa?'▲ Falla activa':p.alarmaIncompleta?'Alarmas sin verificar':'PLC sin alarmas'}} {{r.falla?'▲ Falla ABB':''}}</span></div>\n<div class=\"warn\" v-if=\"v.error\">SQLite · {{v.error}}</div>\n<div class=\"warn\" v-if=\"v.drain\">Salida pendiente en U-241 · {{v.drain.id}}</div>\n<div class=\"warn\" v-if=\"v.notice\">{{v.notice}}</div>\n<h2>Órdenes liberadas del MES</h2>\n<article class=\"scroll\"><p v-if=\"!v.mesDispatch\">Esperando conexión con el MES.</p>\n<p v-else-if=\"v.mesDispatch.error\" class=\"warn\">{{v.mesDispatch.error}}</p>\n<p v-else-if=\"!v.mesDispatch.orders.length\">Sin órdenes liberadas.</p>\n<table v-else><thead><tr><th>Orden MES</th><th>Referencia ERP</th><th>Unidad</th><th>Receta</th><th>Objetivo</th><th>Acción</th></tr></thead>\n<tbody><tr v-for=\"o in v.mesDispatch.orders\" :key=\"o.id\"><td>{{o.id}}</td><td>{{o.external_id || \"—\"}}</td>\n<td>{{o.unit}}</td><td>{{o.recipe}}</td><td>{{o.target}}</td><td>\n<span v-if=\"o.target!==o.plcLotSize\">El PLC requiere {{o.plcLotSize}} unidades por lote</span>\n<span v-else-if=\"!o.first\">En cola</span>\n<button v-else @click=\"recipe=o.plcRecipe\">Seleccionar receta</button></td></tr></tbody></table>\n<p class=\"hint\">El MES asigna la primera orden liberada de la misma receta y unidad. Usa Cargar lote y Start desde los mandos del SCADA.</p></article>\n<h2>Operación de la línea</h2><div class=\"grid\"><article><h3>Solicitar receta</h3>\n<label>Producto<select v-model.number=\"recipe\"><option v-for=\"n in [1,2,3]\" :value=\"n\">{{format(n).name}} · {{format(n).route}}</option></select></label>\n<p>{{selected.qty}} por caja · {{selected.lot}} por lote</p><button :disabled=\"!!why('load')\" :title=\"why('load')\" @click=\"act('load')\">Cargar lote</button><p class=\"hint\">{{why('load') || 'El PLC asigna el consecutivo al cargar.'}}</p></article>\n<article><h3>Confirmación del PLC</h3><div class=\"line\"><span>Lote_Num</span><b class=\"value\">{{val(p.lote_num)}}</b></div><div class=\"line\"><span>Estado</span><b class=\"value\">{{v.lot?.estado||'Sin dato'}}</b></div><div class=\"line\"><span>Receta</span><b class=\"value\">{{fmt.name}}</b></div><div class=\"line\"><span>Etapa</span><b class=\"value\">{{stage}}</b></div><div class=\"line\"><span>Línea</span><b class=\"value\">{{mode}}</b></div><div class=\"line\"><span>Ensayo · lotes</span><b class=\"value\">{{bit(v.trial?.activo)+' · '+val(v.trial?.lotes)}}</b></div></article>\n<article><h3>Mandos al PLC</h3><div class=\"row\"><button :disabled=\"!!why('start')\" :title=\"why('start')\" @click=\"act('start')\">Start línea</button><button :disabled=\"!!why('stop')\" :title=\"why('stop')\" @click=\"act('stop')\">Stop línea</button><button :disabled=\"!!why('reset')\" :title=\"why('reset')\" @click=\"act('reset')\">Reset</button><button :disabled=\"!!why('ack')\" :title=\"why('ack')\" @click=\"act('ack')\">Reconocer alarmas</button><button :disabled=\"!!why('lotack')\" :title=\"why('lotack')\" @click=\"act('lotack')\">Acusar cierre</button></div><p class=\"hint\">{{why('start')}}</p><p class=\"hint\">E11 genera acuse tras verificar SQLite. Acusar cierre permite reintentar.</p></article></div>\n<h2>Última respuesta por acción</h2><article class=\"scroll\"><table><thead><tr><th>Acción</th><th>Usuario</th><th>Solicitud</th><th>Resultado</th><th>Motivo</th><th>ID</th></tr></thead><tbody><tr v-for=\"o in v.responses\"><td>{{o.action}} {{o.receta?'Y'+o.receta:''}}</td><td>{{o.usuario}}</td><td>{{date(o.ts)}}</td><td :class=\"{warn:o.accepted===false}\">{{o.result}}</td><td>{{o.reason||'—'}}</td><td>{{o.id}}</td></tr></tbody></table></article>\n<p class=\"hint\">La respuesta confirma la escritura. Comprueba su efecto en Marcha y etapa.</p></div></template>\n<script>\nexport default {\n data(){return {recipe:1,batch:''}},\n computed:{\n   v(){return this.msg?.payload || {}},\n   p(){return this.v.p || {}}, r(){return this.v.r || {}},\n   outs(){return this.p.salidas || {}},\n   hs(){return this.p.robot || {}},\n   codes(){return {tt_alta:'TT alta',robot:'Falla robot',rechazos:'Rechazos',lt_baja:'LT baja',discrepancia:'Discrepancia'}},\n   flags(){return Object.keys(this.codes).filter(k=>this.p.alarmas?.[k])},\n   fmt(){const f=this.format(this.p.receta),r=this.v.rec;\n     if(r && r.codigo===this.p.receta){\n       for(const [src,dest] of Object.entries({pesoMin:'min',pesoMax:'max',tMax:'tt',vasosLote:'lot'}))\n           if(Number.isFinite(r[src])) f[dest]=r[src];\n     }\n     return f},\n   stage(){return this.p.etapa==null?'Indeterminada':'G1.'+this.p.etapa+' · '+['Espera','Alimentación','Llenado',this.p.linea_bot?'Tapado':'Sellado','Hacia báscula','Pesaje','Rechazo','Hacia ABB','Pedido al ABB','Retiro y conteo','Salida de caja llena','Cierre'][this.p.etapa]},\n   mode(){return this.p.congelada?'Congelada':this.bit(this.p.marcha,'En marcha','En paro')},\n   selected(){return this.format(this.recipe)},\n   last(){return this.v.lots?.[0]||{}},\n   robotTone(){return this.tone(this.r.permiso)}\n },\n methods:{\n   format(n){return [null,\n     {name:'Y1 · Fresa',route:'U-232 · Vasos',qty:6,lot:12,min:150,max:156,tt:22},\n     {name:'Y2 · Griego',route:'U-232 · Vasos',qty:4,lot:8,min:500,max:512,tt:12},\n     {name:'Y3 · Kéfir',route:'U-233 · Botellas',qty:6,lot:12,min:990,max:1015,tt:12}\n   ][n] || {name:this.v.p?'Sin receta':'Sin dato',route:'—'}},\n   bit(x,on='Sí',off='No'){return x===true?on:x===false?off:'Sin dato'},\n   tone(x){return x===true?'#f3f3f3':x===false?'#888':'none'},\n   val(x,u=''){return Number.isFinite(x)?x.toLocaleString('es-CO',{maximumFractionDigits:2})+' '+u:'—'},\n   pct(x){return this.val(x==null?null:x*100,'%')},\n   sec(x){return this.val(x==null?null:x/1000,'s')},\n   date(t){return t?new Date(t).toLocaleString('es-CO',{hour12:false}):'—'},\n   sent(x){return x?x.label+' · '+new Date(x.ts).toLocaleTimeString('es-CO',{hour12:false}):'Sin orden'},\n   why(k){return this.v.permissions?.[k]??'Esperando datos'},\n   act(k){\n     if(this.why(k)) return;\n     if(k==='drain'&&!window.confirm('¿Verificaste físicamente en NX la salida de todas las cajas de '+this.v.drain.id+'?')) return;\n     this.send({topic:k,payload:{ts:Date.now(),receta:this.recipe,lote:this.v.lot?.lote,confirmId:this.v.drain?.id}})\n   },\n   chart(i){\n      const points=this.v.points||[], current=[null,this.p.nivel_pct,this.p.temperatura_c,this.p.peso_g][i];\n      const limits=i===2?[this.fmt.tt]:i===3?[this.fmt.min,this.fmt.max]:[];\n      const refs=limits.filter(Number.isFinite);\n      const values=points.map(a=>a[i]).filter(Number.isFinite).concat(refs);\n      let lo=i===1?Math.min(0,...values):Math.floor(Math.min(...values)-2);\n      let hi=i===1?Math.max(100,...values):Math.ceil(Math.max(...values)+2);\n      if(!values.length){lo=0;hi=100}\n      const y=v=>104-92*(v-lo)/(hi-lo);\n      let d='', previous=0;\n      for(const a of points){\n          if(!Number.isFinite(a[i])) { previous=0; continue }\n          const x=Math.min(295,45+250*(1-(this.v.now-a[0])/120000));\n          d+=(previous && a[0]-previous<=2000?'L':'M')+x.toFixed(2)+','+y(a[i]).toFixed(2);\n          previous=a[0];\n      }\n      return {d,hi,lo,refs:refs.map(y),current};\n   }\n }\n}\n</script>\n<style>\n.k3{font:16px/1.42 Roboto,Arial,sans-serif;color:#282c30;background:#d5d5d5;max-width:1260px;margin:auto;padding:12px;max-height:100%;overflow:auto;text-align:left}\n.k3 *{box-sizing:border-box}\n.k3 nav,.k3 .row,.k3 .links{display:flex;align-items:center;flex-wrap:wrap;gap:10px}\n.k3 nav{border-bottom:2px solid #515960;gap:2px}\n.k3 nav b{margin-right:auto;letter-spacing:.08em;padding:8px}\n.k3 nav a{color:#262c31;text-decoration:none;font-weight:600;padding:10px 16px}\n.k3 nav a.on,.k3 button.primary{color:white;background:#39444e}\n.k3 .links{font-size:14px;padding:10px 0 12px;justify-content:space-between;border-bottom:1px solid #aaa}\n.k3 .grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}\n.k3 article{border:1px solid #a3a6a9;background:#e4e4e4;padding:15px 18px;border-radius:3px;min-width:0}\n.k3 h2{font-size:22px;margin:15px 0 10px;font-weight:650}\n.k3 h3{font-size:16px;margin:0 0 9px}\n.k3 .value,.k3 td strong{color:#183f64;font-weight:700;font-variant-numeric:tabular-nums}\n.k3 .big{font-size:23px}\n.k3 .line{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid #c5c7c9}\n.k3 small,.k3 .hint{font-size:14px;color:#464c51}\n.k3 .hint{margin-top:7px}\n.k3 .warn{color:#772d0b;background:#f5dfc1;padding:3px 7px;font-weight:bold}\n.k3 .alarm{color:#862322;background:#f3d4d0;font-weight:bold;padding:3px 7px}\n.k3 button,.k3 input,.k3 select{font:inherit;padding:9px 12px;border:1px solid #656c72;border-radius:3px;color:#23282b;background:#f3f3f3;max-width:100%}\n.k3 button{font-weight:600;cursor:pointer}\n.k3 button:disabled{background:#d9d9d9;color:#555;border-color:#aaa;cursor:default}\n.k3 button:focus-visible,.k3 nav a:focus-visible{outline:3px solid #224e75}\n.k3 label{display:grid;gap:5px;margin:8px 0}\n.k3 .space{margin-top:12px}\n.k3 .scroll{overflow:auto;max-height:300px}\n.k3 table{width:100%;font-size:14px;border-collapse:collapse;white-space:nowrap}\n.k3 th,.k3 td{padding:8px;border-bottom:1px solid #b9bec0;text-align:left}\n.k3 th{position:sticky;top:0;background:#d8dbdd}\n.k3 .diagram{overflow:auto}.k3 .diagram svg{min-width:790px;width:100%;display:block}\n.k3 svg text{font:16px Roboto,Arial;fill:#222}.k3 svg text.bold{font-weight:700}\n.k3 .chip{display:inline-flex;align-items:center;gap:5px;font-size:14px}\n.k3 .chip i{border:1px solid #3c4145;width:14px;height:14px}\n.k3 svg .limit{stroke:#616970;stroke-dasharray:4 3}\n.k3 .mono{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}\n\n.k3 .unknown{color:#61666a!important}.k3 .line .value{overflow-wrap:anywhere}</style>",
+    "storeOutMessages": false,
+    "passthru": false,
+    "resendOnRefresh": true,
+    "templateScope": "local",
+    "className": "",
+    "x": 700,
+    "y": 1925,
+    "wires": [
+      [
+        "c39420d19b9ab014"
+      ]
+    ]
+  },
+  {
+    "id": "78b09a93312ca0db",
+    "type": "ui-template",
+    "z": "bb3c62d9c8d47ba1",
+    "group": "d5413c967f1251d0",
+    "page": "",
+    "ui": "",
+    "name": "Robot y salida",
+    "order": 1,
+    "width": 0,
+    "height": 0,
+    "head": "",
+    "format": "<template>\n<div class=\"k3\">\n<nav><b>KUAJO / L1 · v1</b><a href=\"/dashboard/kuajo\" >Sinóptico</a><a href=\"/dashboard/kuajo-lotes\" >Operación</a><a href=\"/dashboard/kuajo-robot\" class=\"on\" aria-current=\"page\">Robot y salida</a><a href=\"/dashboard/kuajo-alarmas\" >Alarmas</a><a href=\"/dashboard/kuajo-historico\" >Histórico</a></nav>\n<div class=\"links\"><b>MQTT · {{v.net?'Conectado':'Sin enlace'}}</b><span>Línea · {{v.a?.status}} · {{v.a?.age}}</span><span>Lote · {{v.b?.status}} · {{v.b?.age}}</span>\n<span>SQLite · {{v.ok?'Listo':'Revisar'}}</span><span>{{v.operator||'P3'}} · {{v.role}}</span>\n<span :class=\"{alarm:p.alarmas?.activa||flags.length||r.falla}\">{{!v.p?'Alarmas PLC sin dato':flags.length?'▲ '+flags.map(k=>codes[k]).join(' · '):p.alarmas.activa?'▲ Falla activa':p.alarmaIncompleta?'Alarmas sin verificar':'PLC sin alarmas'}} {{r.falla?'▲ Falla ABB':''}}</span></div>\n<div class=\"warn\" v-if=\"v.error\">SQLite · {{v.error}}</div>\n<div class=\"warn\" v-if=\"v.drain\">Salida pendiente en U-241 · {{v.drain.id}}</div>\n<div class=\"warn\" v-if=\"v.notice\">{{v.notice}}</div>\n<h2>Encajonado y salida de cajas</h2><div class=\"grid\"><article><h3>U-242 · Permiso del PLC</h3><div style=\"text-align:center\"><svg viewBox=\"0 0 220 146\" role=\"img\" aria-label=\"Brazo articulado ABB\" style=\"width:100%;max-width:200px;height:116px\">\n  <g :fill=\"robotTone\" stroke=\"#414141\" stroke-width=\"3\" stroke-linejoin=\"round\">\n    <path d=\"M28 132h76v-10H92l-6-15H48l-6 15H28z\"/>\n    <path d=\"M51 106l28-65 16 7-15 61z\"/>\n    <path d=\"M76 42l10-17 67 27-7 16-57-17z\"/>\n    <path d=\"M146 53l10-4 15 14-5 10-22-9z\"/>\n    <path d=\"M165 69l8-9 11 9-6 8z\"/>\n    <circle cx=\"65\" cy=\"102\" r=\"16\"/><circle cx=\"87\" cy=\"39\" r=\"13\"/>\n    <circle cx=\"150\" cy=\"60\" r=\"9\"/>\n  </g>\n  <path d=\"M179 70l10-2 8 8m-21-1 1 9 9 5\" fill=\"none\" stroke=\"#414141\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n</svg></div><p class=\"value big\">{{bit(r.permiso,'Marcha permitida','Sin permiso')}}</p><p>El brazo representa RB_Marcha. La confirmación de pick se lee por separado.</p></article><article><h3>Intercambio PLC / robot</h3><div class=\"line\"><span>Solicitud</span><b class=\"value\">{{bit(hs.sol_pick)}}</b></div><div class=\"line\"><span>Pick confirmado</span><b class=\"value\">{{bit(hs.pick_ok)}}</b></div><div class=\"line\"><span>Caja llena</span><b class=\"value\">{{bit(hs.caja_llena)}}</b></div><div class=\"line\"><span>Caja en posición</span><b class=\"value\">{{bit(p.caja_en_posicion)}}</b></div><div class=\"line\"><span>Unidades en caja</span><b class=\"value\">{{val(p.n_caja)+\" / \"+val(fmt.qty)}}</b></div></article><article><h3>U-241 · Paletizado</h3><div class=\"line\"><span>Caja lista</span><b class=\"value\">{{bit(p.caja_en_paletizado)}}</b></div><div class=\"line\"><span>Cajas acumuladas</span><b class=\"value\">{{val(p.cajas_total)}}</b></div><div class=\"line\"><span>Pallet actual</span><b class=\"value\">{{val(p.cajas_pallet)+\" / 4\"}}</b></div><div class=\"line\"><span>Pallets completos</span><b class=\"value\">{{val(p.pallets)}}</b></div><div class=\"space\" v-if=\"v.drain\"><b>Salida pendiente · {{v.drain.id}}</b><p>Meta acumulada {{val(v.drain.goal)}} cajas. Conciliar solo tras verificar la salida en NX.</p><button  :disabled=\"!!why('drain')\" :title=\"why('drain')\" @click=\"act('drain')\">Conciliar salida</button></div>\n</article></div>\n<h2>Sensores y actuadores publicados</h2><article class=\"row\"><span>LV226 · {{bit(outs.LV226,'Abierta','Cerrada')}}</span><span v-for=\"d in v.details\">{{d.source}} · {{d.name}} {{bit(d.value,'ON','OFF')}}</span></article></div></template>\n<script>\nexport default {\n data(){return {recipe:1,batch:''}},\n computed:{\n   v(){return this.msg?.payload || {}},\n   p(){return this.v.p || {}}, r(){return this.v.r || {}},\n   outs(){return this.p.salidas || {}},\n   hs(){return this.p.robot || {}},\n   codes(){return {tt_alta:'TT alta',robot:'Falla robot',rechazos:'Rechazos',lt_baja:'LT baja',discrepancia:'Discrepancia'}},\n   flags(){return Object.keys(this.codes).filter(k=>this.p.alarmas?.[k])},\n   fmt(){const f=this.format(this.p.receta),r=this.v.rec;\n     if(r && r.codigo===this.p.receta){\n       for(const [src,dest] of Object.entries({pesoMin:'min',pesoMax:'max',tMax:'tt',vasosLote:'lot'}))\n           if(Number.isFinite(r[src])) f[dest]=r[src];\n     }\n     return f},\n   stage(){return this.p.etapa==null?'Indeterminada':'G1.'+this.p.etapa+' · '+['Espera','Alimentación','Llenado',this.p.linea_bot?'Tapado':'Sellado','Hacia báscula','Pesaje','Rechazo','Hacia ABB','Pedido al ABB','Retiro y conteo','Salida de caja llena','Cierre'][this.p.etapa]},\n   mode(){return this.p.congelada?'Congelada':this.bit(this.p.marcha,'En marcha','En paro')},\n   selected(){return this.format(this.recipe)},\n   last(){return this.v.lots?.[0]||{}},\n   robotTone(){return this.tone(this.r.permiso)}\n },\n methods:{\n   format(n){return [null,\n     {name:'Y1 · Fresa',route:'U-232 · Vasos',qty:6,lot:12,min:150,max:156,tt:22},\n     {name:'Y2 · Griego',route:'U-232 · Vasos',qty:4,lot:8,min:500,max:512,tt:12},\n     {name:'Y3 · Kéfir',route:'U-233 · Botellas',qty:6,lot:12,min:990,max:1015,tt:12}\n   ][n] || {name:this.v.p?'Sin receta':'Sin dato',route:'—'}},\n   bit(x,on='Sí',off='No'){return x===true?on:x===false?off:'Sin dato'},\n   tone(x){return x===true?'#f3f3f3':x===false?'#888':'none'},\n   val(x,u=''){return Number.isFinite(x)?x.toLocaleString('es-CO',{maximumFractionDigits:2})+' '+u:'—'},\n   pct(x){return this.val(x==null?null:x*100,'%')},\n   sec(x){return this.val(x==null?null:x/1000,'s')},\n   date(t){return t?new Date(t).toLocaleString('es-CO',{hour12:false}):'—'},\n   sent(x){return x?x.label+' · '+new Date(x.ts).toLocaleTimeString('es-CO',{hour12:false}):'Sin orden'},\n   why(k){return this.v.permissions?.[k]??'Esperando datos'},\n   act(k){\n     if(this.why(k)) return;\n     if(k==='drain'&&!window.confirm('¿Verificaste físicamente en NX la salida de todas las cajas de '+this.v.drain.id+'?')) return;\n     this.send({topic:k,payload:{ts:Date.now(),receta:this.recipe,lote:this.v.lot?.lote,confirmId:this.v.drain?.id}})\n   },\n   chart(i){\n      const points=this.v.points||[], current=[null,this.p.nivel_pct,this.p.temperatura_c,this.p.peso_g][i];\n      const limits=i===2?[this.fmt.tt]:i===3?[this.fmt.min,this.fmt.max]:[];\n      const refs=limits.filter(Number.isFinite);\n      const values=points.map(a=>a[i]).filter(Number.isFinite).concat(refs);\n      let lo=i===1?Math.min(0,...values):Math.floor(Math.min(...values)-2);\n      let hi=i===1?Math.max(100,...values):Math.ceil(Math.max(...values)+2);\n      if(!values.length){lo=0;hi=100}\n      const y=v=>104-92*(v-lo)/(hi-lo);\n      let d='', previous=0;\n      for(const a of points){\n          if(!Number.isFinite(a[i])) { previous=0; continue }\n          const x=Math.min(295,45+250*(1-(this.v.now-a[0])/120000));\n          d+=(previous && a[0]-previous<=2000?'L':'M')+x.toFixed(2)+','+y(a[i]).toFixed(2);\n          previous=a[0];\n      }\n      return {d,hi,lo,refs:refs.map(y),current};\n   }\n }\n}\n</script>\n<style>\n.k3{font:16px/1.42 Roboto,Arial,sans-serif;color:#282c30;background:#d5d5d5;max-width:1260px;margin:auto;padding:12px;max-height:100%;overflow:auto;text-align:left}\n.k3 *{box-sizing:border-box}\n.k3 nav,.k3 .row,.k3 .links{display:flex;align-items:center;flex-wrap:wrap;gap:10px}\n.k3 nav{border-bottom:2px solid #515960;gap:2px}\n.k3 nav b{margin-right:auto;letter-spacing:.08em;padding:8px}\n.k3 nav a{color:#262c31;text-decoration:none;font-weight:600;padding:10px 16px}\n.k3 nav a.on,.k3 button.primary{color:white;background:#39444e}\n.k3 .links{font-size:14px;padding:10px 0 12px;justify-content:space-between;border-bottom:1px solid #aaa}\n.k3 .grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}\n.k3 article{border:1px solid #a3a6a9;background:#e4e4e4;padding:15px 18px;border-radius:3px;min-width:0}\n.k3 h2{font-size:22px;margin:15px 0 10px;font-weight:650}\n.k3 h3{font-size:16px;margin:0 0 9px}\n.k3 .value,.k3 td strong{color:#183f64;font-weight:700;font-variant-numeric:tabular-nums}\n.k3 .big{font-size:23px}\n.k3 .line{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid #c5c7c9}\n.k3 small,.k3 .hint{font-size:14px;color:#464c51}\n.k3 .hint{margin-top:7px}\n.k3 .warn{color:#772d0b;background:#f5dfc1;padding:3px 7px;font-weight:bold}\n.k3 .alarm{color:#862322;background:#f3d4d0;font-weight:bold;padding:3px 7px}\n.k3 button,.k3 input,.k3 select{font:inherit;padding:9px 12px;border:1px solid #656c72;border-radius:3px;color:#23282b;background:#f3f3f3;max-width:100%}\n.k3 button{font-weight:600;cursor:pointer}\n.k3 button:disabled{background:#d9d9d9;color:#555;border-color:#aaa;cursor:default}\n.k3 button:focus-visible,.k3 nav a:focus-visible{outline:3px solid #224e75}\n.k3 label{display:grid;gap:5px;margin:8px 0}\n.k3 .space{margin-top:12px}\n.k3 .scroll{overflow:auto;max-height:300px}\n.k3 table{width:100%;font-size:14px;border-collapse:collapse;white-space:nowrap}\n.k3 th,.k3 td{padding:8px;border-bottom:1px solid #b9bec0;text-align:left}\n.k3 th{position:sticky;top:0;background:#d8dbdd}\n.k3 .diagram{overflow:auto}.k3 .diagram svg{min-width:790px;width:100%;display:block}\n.k3 svg text{font:16px Roboto,Arial;fill:#222}.k3 svg text.bold{font-weight:700}\n.k3 .chip{display:inline-flex;align-items:center;gap:5px;font-size:14px}\n.k3 .chip i{border:1px solid #3c4145;width:14px;height:14px}\n.k3 svg .limit{stroke:#616970;stroke-dasharray:4 3}\n.k3 .mono{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}\n\n.k3 .unknown{color:#61666a!important}.k3 .line .value{overflow-wrap:anywhere}</style>",
+    "storeOutMessages": false,
+    "passthru": false,
+    "resendOnRefresh": true,
+    "templateScope": "local",
+    "className": "",
+    "x": 700,
+    "y": 1985,
+    "wires": [
+      [
+        "c39420d19b9ab014"
+      ]
+    ]
+  },
+  {
+    "id": "28dcc931e107871a",
+    "type": "ui-template",
+    "z": "bb3c62d9c8d47ba1",
+    "group": "85d3ef5049476f1c",
+    "page": "",
+    "ui": "",
+    "name": "Alarmas",
+    "order": 1,
+    "width": 0,
+    "height": 0,
+    "head": "",
+    "format": "<template>\n<div class=\"k3\">\n<nav><b>KUAJO / L1 · v1</b><a href=\"/dashboard/kuajo\" >Sinóptico</a><a href=\"/dashboard/kuajo-lotes\" >Operación</a><a href=\"/dashboard/kuajo-robot\" >Robot y salida</a><a href=\"/dashboard/kuajo-alarmas\" class=\"on\" aria-current=\"page\">Alarmas</a><a href=\"/dashboard/kuajo-historico\" >Histórico</a></nav>\n<div class=\"links\"><b>MQTT · {{v.net?'Conectado':'Sin enlace'}}</b><span>Línea · {{v.a?.status}} · {{v.a?.age}}</span><span>Lote · {{v.b?.status}} · {{v.b?.age}}</span>\n<span>SQLite · {{v.ok?'Listo':'Revisar'}}</span><span>{{v.operator||'P3'}} · {{v.role}}</span>\n<span :class=\"{alarm:p.alarmas?.activa||flags.length||r.falla}\">{{!v.p?'Alarmas PLC sin dato':flags.length?'▲ '+flags.map(k=>codes[k]).join(' · '):p.alarmas.activa?'▲ Falla activa':p.alarmaIncompleta?'Alarmas sin verificar':'PLC sin alarmas'}} {{r.falla?'▲ Falla ABB':''}}</span></div>\n<div class=\"warn\" v-if=\"v.error\">SQLite · {{v.error}}</div>\n<div class=\"warn\" v-if=\"v.drain\">Salida pendiente en U-241 · {{v.drain.id}}</div>\n<div class=\"warn\" v-if=\"v.notice\">{{v.notice}}</div>\n<h2>Tendencias · {{fmt.name}}</h2><div class=\"grid\">\n<article v-for=\"(c,k) in [chart(1),chart(2),chart(3)]\"><div class=\"line\"><b>{{['LT226 · Nivel','TT226 · Temperatura','W_Medido · Peso'][k]}}</b><span class=\"value\" :class=\"{unknown:c.current==null}\">{{val(c.current,['%','°C','g'][k])}}</span></div>\n<svg viewBox=\"0 0 300 130\" style=\"width:100%;height:148px\"><path d=\"M45 12V104H295\" fill=\"none\" stroke=\"#555\"/>\n<path v-for=\"y in c.refs\" :d=\"'M45 '+y+'H295'\" class=\"limit\"/>\n<path :d=\"c.d\" fill=\"none\" stroke=\"#17446a\" stroke-width=\"2\"/>\n<g style=\"text-anchor:end\"><text x=\"42\" y=\"18\">{{c.hi}}</text><text x=\"42\" y=\"104\">{{c.lo}}</text><text x=\"295\" y=\"126\">Ahora</text></g><text x=\"45\" y=\"126\">−120 s</text></svg>\n<div class=\"hint\">{{k===0?'Escala nominal 0–100 %':k===1?'Máxima '+val(fmt.tt,'°C'):'Aceptación '+val(fmt.min)+'–'+val(fmt.max,'g')}}</div></article></div>\n<div class=\"hint\">Líneas discontinuas = límites de receta · Huecos = datos sin calidad · Peso mantenido desde {{date(v.weightAt)}} · Peso OK {{bit(v.weightOK)}} · Último rechazo {{date(v.rejectAt)}}</div>\n<div class=\"row space\"><h3>Alarmas PLC · 40 eventos recientes</h3><button  :disabled=\"!!why('ack')\" :title=\"why('ack')\" @click=\"act('ack')\">ACK alarmas</button><small>El ACK se registra tras respuesta aceptada.</small></div>\n<div class=\"row space\"><span v-for=\"a in v.alarmText\" :class=\"a.s?.activa?'alarm':!a.s?'unknown':''\">{{codes[a.key]}} · {{a.s?.activa?(a.s.texto||'Activa'):bit(a.s?.activa,'Activa','Normal')}}</span></div><article class=\"space scroll\"><table><thead><tr><th>Condición</th><th>Lote</th><th>Inicio</th><th>ACK aceptado</th><th>Operador</th><th>Cierre</th></tr></thead>\n<tbody><tr v-for=\"e in v.alarms\"><td><span :class=\"!e.cierre?'alarm':''\">{{codes[e.codigo]}}</span></td><td>{{e.lote_id||'—'}}</td><td>{{date(e.inicio)}}</td><td>{{date(e.ack)}}</td><td>{{e.operador||'—'}}</td><td>{{e.cierre?date(e.cierre):p.alarmas?.[e.codigo]===true?'Activa':'Sin verificar'}}</td></tr></tbody></table>\n<div v-if=\"!v.alarms?.length\" class=\"hint\">Sin eventos registrados</div></article></div>\n</template>\n<script>\nexport default {\n data(){return {recipe:1,batch:''}},\n computed:{\n   v(){return this.msg?.payload || {}},\n   p(){return this.v.p || {}}, r(){return this.v.r || {}},\n   outs(){return this.p.salidas || {}},\n   hs(){return this.p.robot || {}},\n   codes(){return {tt_alta:'TT alta',robot:'Falla robot',rechazos:'Rechazos',lt_baja:'LT baja',discrepancia:'Discrepancia'}},\n   flags(){return Object.keys(this.codes).filter(k=>this.p.alarmas?.[k])},\n   fmt(){const f=this.format(this.p.receta),r=this.v.rec;\n     if(r && r.codigo===this.p.receta){\n       for(const [src,dest] of Object.entries({pesoMin:'min',pesoMax:'max',tMax:'tt',vasosLote:'lot'}))\n           if(Number.isFinite(r[src])) f[dest]=r[src];\n     }\n     return f},\n   stage(){return this.p.etapa==null?'Indeterminada':'G1.'+this.p.etapa+' · '+['Espera','Alimentación','Llenado',this.p.linea_bot?'Tapado':'Sellado','Hacia báscula','Pesaje','Rechazo','Hacia ABB','Pedido al ABB','Retiro y conteo','Salida de caja llena','Cierre'][this.p.etapa]},\n   mode(){return this.p.congelada?'Congelada':this.bit(this.p.marcha,'En marcha','En paro')},\n   selected(){return this.format(this.recipe)},\n   last(){return this.v.lots?.[0]||{}},\n   robotTone(){return this.tone(this.r.permiso)}\n },\n methods:{\n   format(n){return [null,\n     {name:'Y1 · Fresa',route:'U-232 · Vasos',qty:6,lot:12,min:150,max:156,tt:22},\n     {name:'Y2 · Griego',route:'U-232 · Vasos',qty:4,lot:8,min:500,max:512,tt:12},\n     {name:'Y3 · Kéfir',route:'U-233 · Botellas',qty:6,lot:12,min:990,max:1015,tt:12}\n   ][n] || {name:this.v.p?'Sin receta':'Sin dato',route:'—'}},\n   bit(x,on='Sí',off='No'){return x===true?on:x===false?off:'Sin dato'},\n   tone(x){return x===true?'#f3f3f3':x===false?'#888':'none'},\n   val(x,u=''){return Number.isFinite(x)?x.toLocaleString('es-CO',{maximumFractionDigits:2})+' '+u:'—'},\n   pct(x){return this.val(x==null?null:x*100,'%')},\n   sec(x){return this.val(x==null?null:x/1000,'s')},\n   date(t){return t?new Date(t).toLocaleString('es-CO',{hour12:false}):'—'},\n   sent(x){return x?x.label+' · '+new Date(x.ts).toLocaleTimeString('es-CO',{hour12:false}):'Sin orden'},\n   why(k){return this.v.permissions?.[k]??'Esperando datos'},\n   act(k){\n     if(this.why(k)) return;\n     if(k==='drain'&&!window.confirm('¿Verificaste físicamente en NX la salida de todas las cajas de '+this.v.drain.id+'?')) return;\n     this.send({topic:k,payload:{ts:Date.now(),receta:this.recipe,lote:this.v.lot?.lote,confirmId:this.v.drain?.id}})\n   },\n   chart(i){\n      const points=this.v.points||[], current=[null,this.p.nivel_pct,this.p.temperatura_c,this.p.peso_g][i];\n      const limits=i===2?[this.fmt.tt]:i===3?[this.fmt.min,this.fmt.max]:[];\n      const refs=limits.filter(Number.isFinite);\n      const values=points.map(a=>a[i]).filter(Number.isFinite).concat(refs);\n      let lo=i===1?Math.min(0,...values):Math.floor(Math.min(...values)-2);\n      let hi=i===1?Math.max(100,...values):Math.ceil(Math.max(...values)+2);\n      if(!values.length){lo=0;hi=100}\n      const y=v=>104-92*(v-lo)/(hi-lo);\n      let d='', previous=0;\n      for(const a of points){\n          if(!Number.isFinite(a[i])) { previous=0; continue }\n          const x=Math.min(295,45+250*(1-(this.v.now-a[0])/120000));\n          d+=(previous && a[0]-previous<=2000?'L':'M')+x.toFixed(2)+','+y(a[i]).toFixed(2);\n          previous=a[0];\n      }\n      return {d,hi,lo,refs:refs.map(y),current};\n   }\n }\n}\n</script>\n<style>\n.k3{font:16px/1.42 Roboto,Arial,sans-serif;color:#282c30;background:#d5d5d5;max-width:1260px;margin:auto;padding:12px;max-height:100%;overflow:auto;text-align:left}\n.k3 *{box-sizing:border-box}\n.k3 nav,.k3 .row,.k3 .links{display:flex;align-items:center;flex-wrap:wrap;gap:10px}\n.k3 nav{border-bottom:2px solid #515960;gap:2px}\n.k3 nav b{margin-right:auto;letter-spacing:.08em;padding:8px}\n.k3 nav a{color:#262c31;text-decoration:none;font-weight:600;padding:10px 16px}\n.k3 nav a.on,.k3 button.primary{color:white;background:#39444e}\n.k3 .links{font-size:14px;padding:10px 0 12px;justify-content:space-between;border-bottom:1px solid #aaa}\n.k3 .grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}\n.k3 article{border:1px solid #a3a6a9;background:#e4e4e4;padding:15px 18px;border-radius:3px;min-width:0}\n.k3 h2{font-size:22px;margin:15px 0 10px;font-weight:650}\n.k3 h3{font-size:16px;margin:0 0 9px}\n.k3 .value,.k3 td strong{color:#183f64;font-weight:700;font-variant-numeric:tabular-nums}\n.k3 .big{font-size:23px}\n.k3 .line{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid #c5c7c9}\n.k3 small,.k3 .hint{font-size:14px;color:#464c51}\n.k3 .hint{margin-top:7px}\n.k3 .warn{color:#772d0b;background:#f5dfc1;padding:3px 7px;font-weight:bold}\n.k3 .alarm{color:#862322;background:#f3d4d0;font-weight:bold;padding:3px 7px}\n.k3 button,.k3 input,.k3 select{font:inherit;padding:9px 12px;border:1px solid #656c72;border-radius:3px;color:#23282b;background:#f3f3f3;max-width:100%}\n.k3 button{font-weight:600;cursor:pointer}\n.k3 button:disabled{background:#d9d9d9;color:#555;border-color:#aaa;cursor:default}\n.k3 button:focus-visible,.k3 nav a:focus-visible{outline:3px solid #224e75}\n.k3 label{display:grid;gap:5px;margin:8px 0}\n.k3 .space{margin-top:12px}\n.k3 .scroll{overflow:auto;max-height:300px}\n.k3 table{width:100%;font-size:14px;border-collapse:collapse;white-space:nowrap}\n.k3 th,.k3 td{padding:8px;border-bottom:1px solid #b9bec0;text-align:left}\n.k3 th{position:sticky;top:0;background:#d8dbdd}\n.k3 .diagram{overflow:auto}.k3 .diagram svg{min-width:790px;width:100%;display:block}\n.k3 svg text{font:16px Roboto,Arial;fill:#222}.k3 svg text.bold{font-weight:700}\n.k3 .chip{display:inline-flex;align-items:center;gap:5px;font-size:14px}\n.k3 .chip i{border:1px solid #3c4145;width:14px;height:14px}\n.k3 svg .limit{stroke:#616970;stroke-dasharray:4 3}\n.k3 .mono{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}\n\n.k3 .unknown{color:#61666a!important}.k3 .line .value{overflow-wrap:anywhere}</style>",
+    "storeOutMessages": false,
+    "passthru": false,
+    "resendOnRefresh": true,
+    "templateScope": "local",
+    "className": "",
+    "x": 700,
+    "y": 2045,
+    "wires": [
+      [
+        "c39420d19b9ab014"
+      ]
+    ]
+  },
+  {
+    "id": "e62533b087f16cbf",
+    "type": "ui-template",
+    "z": "bb3c62d9c8d47ba1",
+    "group": "756fac9292f869ee",
+    "page": "",
+    "ui": "",
+    "name": "Histórico",
+    "order": 1,
+    "width": 0,
+    "height": 0,
+    "head": "",
+    "format": "<template>\n<div class=\"k3\">\n<nav><b>KUAJO / L1 · v1</b><a href=\"/dashboard/kuajo\" >Sinóptico</a><a href=\"/dashboard/kuajo-lotes\" >Operación</a><a href=\"/dashboard/kuajo-robot\" >Robot y salida</a><a href=\"/dashboard/kuajo-alarmas\" >Alarmas</a><a href=\"/dashboard/kuajo-historico\" class=\"on\" aria-current=\"page\">Histórico</a></nav>\n<div class=\"links\"><b>MQTT · {{v.net?'Conectado':'Sin enlace'}}</b><span>Línea · {{v.a?.status}} · {{v.a?.age}}</span><span>Lote · {{v.b?.status}} · {{v.b?.age}}</span>\n<span>SQLite · {{v.ok?'Listo':'Revisar'}}</span><span>{{v.operator||'P3'}} · {{v.role}}</span>\n<span :class=\"{alarm:p.alarmas?.activa||flags.length||r.falla}\">{{!v.p?'Alarmas PLC sin dato':flags.length?'▲ '+flags.map(k=>codes[k]).join(' · '):p.alarmas.activa?'▲ Falla activa':p.alarmaIncompleta?'Alarmas sin verificar':'PLC sin alarmas'}} {{r.falla?'▲ Falla ABB':''}}</span></div>\n<div class=\"warn\" v-if=\"v.error\">SQLite · {{v.error}}</div>\n<div class=\"warn\" v-if=\"v.drain\">Salida pendiente en U-241 · {{v.drain.id}}</div>\n<div class=\"warn\" v-if=\"v.notice\">{{v.notice}}</div>\n<h2>Indicadores del último lote cerrado</h2>\n<div class=\"grid\" style=\"grid-template-columns:repeat(auto-fit,minmax(180px,1fr))\"><article v-for=\"(title,k) in ['Disponibilidad','Rendimiento','Calidad','OEE']\"><h3>{{title}}</h3><span class=\"value big\">{{pct(last[title.toLowerCase()])}}</span></article></div>\n<div class=\"line\"><b>{{last.lote_id||'Sin lote cerrado'}} · {{last.cobertura}}</b><span v-if=\"last.rendimiento>1\" class=\"warn\">Rendimiento &gt; 100 % · Revisar estándar</span><small>Ciclo ideal {{val(last.ciclo_s,'s/envase')}}</small></div>\n<div class=\"row space\"><span>Lote en curso · {{v.active?.id||'—'}}</span><span>Última solicitud de acuse · {{sent(v.lastAck)}}</span></div>\n<article v-if=\"v.shift\"><h2>Rendimiento del turno · PLC</h2>\n<b>{{ v.shift.ratio==null?'Datos incompletos':pct(v.shift.ratio) }}</b>\n<p>{{date(v.shift.start)}} — {{date(v.shift.end)}} · {{v.active?'Incluye lote en ejecución '+v.active.id:'Sin lote en ejecución registrado'}}</p>\n<p>Ciclos Y1 / Y2 / Y3 · {{v.shift.cycles}} s/unidad · Tiempo ideal {{val(v.shift.ideal,'s')}} · Marcha PLC {{val(v.shift.run,'s')}}</p>\n<p>MES · intervalo de ejecución menos paradas registradas. Segundos MES y diferencia: Datos incompletos sin lectura de la orden MES.</p></article>\n<h2>Últimos 20 lotes · SQLite</h2>\n<article class=\"scroll\"><table><thead><tr><th v-for=\"t in ['ID / PLC','Receta','Buenos','Rechazos','D','R','Q','OEE','Operador','Inicio','Fin','Plan','Marcha','Pausas','Ciclo','Cobertura']\">{{t}}</th></tr></thead>\n<tbody><tr v-for=\"x in v.lots\"><td>{{x.lote_id}} / {{x.lote_num}}</td><td>{{x.receta?'Y'+x.receta:'—'}}</td><td>{{x.buenos}}</td><td>{{x.rechazos}}</td>\n<td>{{pct(x.disponibilidad)}}</td><td :class=\"{warn:x.rendimiento>1}\">{{pct(x.rendimiento)}}</td><td>{{pct(x.calidad)}}</td><td><strong>{{pct(x.oee)}}</strong></td>\n<td>{{x.operador||'—'}}</td><td>{{date(x.inicio)}}</td><td>{{date(x.fin)}}</td><td>{{sec(x.plan_ms)}}</td><td>{{sec(x.marcha_ms)}}</td><td>{{sec(x.pausa_ms)}}</td><td>{{val(x.ciclo_s,'s')}}</td><td>{{x.cobertura}}</td></tr></tbody></table></article>\n<h2>Contadores acumulados · U-241</h2><article class=\"scroll\"><table><thead><tr><th>Lote</th><th>Cajas al inicio</th><th>Al cierre</th><th>Tras salida</th><th>Pallets al inicio</th><th>Al cierre</th><th>Tras salida</th></tr></thead>\n<tbody><tr v-for=\"x in v.lots\"><td>{{x.lote_id}}</td><td v-for=\"k in ['cajas_inicio','cajas_cierre','cajas_salida','pallets_inicio','pallets_cierre','pallets_salida']\">{{val(x[k])}}</td></tr></tbody></table></article></div>\n</template>\n<script>\nexport default {\n data(){return {recipe:1,batch:''}},\n computed:{\n   v(){return this.msg?.payload || {}},\n   p(){return this.v.p || {}}, r(){return this.v.r || {}},\n   outs(){return this.p.salidas || {}},\n   hs(){return this.p.robot || {}},\n   codes(){return {tt_alta:'TT alta',robot:'Falla robot',rechazos:'Rechazos',lt_baja:'LT baja',discrepancia:'Discrepancia'}},\n   flags(){return Object.keys(this.codes).filter(k=>this.p.alarmas?.[k])},\n   fmt(){const f=this.format(this.p.receta),r=this.v.rec;\n     if(r && r.codigo===this.p.receta){\n       for(const [src,dest] of Object.entries({pesoMin:'min',pesoMax:'max',tMax:'tt',vasosLote:'lot'}))\n           if(Number.isFinite(r[src])) f[dest]=r[src];\n     }\n     return f},\n   stage(){return this.p.etapa==null?'Indeterminada':'G1.'+this.p.etapa+' · '+['Espera','Alimentación','Llenado',this.p.linea_bot?'Tapado':'Sellado','Hacia báscula','Pesaje','Rechazo','Hacia ABB','Pedido al ABB','Retiro y conteo','Salida de caja llena','Cierre'][this.p.etapa]},\n   mode(){return this.p.congelada?'Congelada':this.bit(this.p.marcha,'En marcha','En paro')},\n   selected(){return this.format(this.recipe)},\n   last(){return this.v.lots?.[0]||{}},\n   robotTone(){return this.tone(this.r.permiso)}\n },\n methods:{\n   format(n){return [null,\n     {name:'Y1 · Fresa',route:'U-232 · Vasos',qty:6,lot:12,min:150,max:156,tt:22},\n     {name:'Y2 · Griego',route:'U-232 · Vasos',qty:4,lot:8,min:500,max:512,tt:12},\n     {name:'Y3 · Kéfir',route:'U-233 · Botellas',qty:6,lot:12,min:990,max:1015,tt:12}\n   ][n] || {name:this.v.p?'Sin receta':'Sin dato',route:'—'}},\n   bit(x,on='Sí',off='No'){return x===true?on:x===false?off:'Sin dato'},\n   tone(x){return x===true?'#f3f3f3':x===false?'#888':'none'},\n   val(x,u=''){return Number.isFinite(x)?x.toLocaleString('es-CO',{maximumFractionDigits:2})+' '+u:'—'},\n   pct(x){return this.val(x==null?null:x*100,'%')},\n   sec(x){return this.val(x==null?null:x/1000,'s')},\n   date(t){return t?new Date(t).toLocaleString('es-CO',{hour12:false}):'—'},\n   sent(x){return x?x.label+' · '+new Date(x.ts).toLocaleTimeString('es-CO',{hour12:false}):'Sin orden'},\n   why(k){return this.v.permissions?.[k]??'Esperando datos'},\n   act(k){\n     if(this.why(k)) return;\n     if(k==='drain'&&!window.confirm('¿Verificaste físicamente en NX la salida de todas las cajas de '+this.v.drain.id+'?')) return;\n     this.send({topic:k,payload:{ts:Date.now(),receta:this.recipe,lote:this.v.lot?.lote,confirmId:this.v.drain?.id}})\n   },\n   chart(i){\n      const points=this.v.points||[], current=[null,this.p.nivel_pct,this.p.temperatura_c,this.p.peso_g][i];\n      const limits=i===2?[this.fmt.tt]:i===3?[this.fmt.min,this.fmt.max]:[];\n      const refs=limits.filter(Number.isFinite);\n      const values=points.map(a=>a[i]).filter(Number.isFinite).concat(refs);\n      let lo=i===1?Math.min(0,...values):Math.floor(Math.min(...values)-2);\n      let hi=i===1?Math.max(100,...values):Math.ceil(Math.max(...values)+2);\n      if(!values.length){lo=0;hi=100}\n      const y=v=>104-92*(v-lo)/(hi-lo);\n      let d='', previous=0;\n      for(const a of points){\n          if(!Number.isFinite(a[i])) { previous=0; continue }\n          const x=Math.min(295,45+250*(1-(this.v.now-a[0])/120000));\n          d+=(previous && a[0]-previous<=2000?'L':'M')+x.toFixed(2)+','+y(a[i]).toFixed(2);\n          previous=a[0];\n      }\n      return {d,hi,lo,refs:refs.map(y),current};\n   }\n }\n}\n</script>\n<style>\n.k3{font:16px/1.42 Roboto,Arial,sans-serif;color:#282c30;background:#d5d5d5;max-width:1260px;margin:auto;padding:12px;max-height:100%;overflow:auto;text-align:left}\n.k3 *{box-sizing:border-box}\n.k3 nav,.k3 .row,.k3 .links{display:flex;align-items:center;flex-wrap:wrap;gap:10px}\n.k3 nav{border-bottom:2px solid #515960;gap:2px}\n.k3 nav b{margin-right:auto;letter-spacing:.08em;padding:8px}\n.k3 nav a{color:#262c31;text-decoration:none;font-weight:600;padding:10px 16px}\n.k3 nav a.on,.k3 button.primary{color:white;background:#39444e}\n.k3 .links{font-size:14px;padding:10px 0 12px;justify-content:space-between;border-bottom:1px solid #aaa}\n.k3 .grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}\n.k3 article{border:1px solid #a3a6a9;background:#e4e4e4;padding:15px 18px;border-radius:3px;min-width:0}\n.k3 h2{font-size:22px;margin:15px 0 10px;font-weight:650}\n.k3 h3{font-size:16px;margin:0 0 9px}\n.k3 .value,.k3 td strong{color:#183f64;font-weight:700;font-variant-numeric:tabular-nums}\n.k3 .big{font-size:23px}\n.k3 .line{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid #c5c7c9}\n.k3 small,.k3 .hint{font-size:14px;color:#464c51}\n.k3 .hint{margin-top:7px}\n.k3 .warn{color:#772d0b;background:#f5dfc1;padding:3px 7px;font-weight:bold}\n.k3 .alarm{color:#862322;background:#f3d4d0;font-weight:bold;padding:3px 7px}\n.k3 button,.k3 input,.k3 select{font:inherit;padding:9px 12px;border:1px solid #656c72;border-radius:3px;color:#23282b;background:#f3f3f3;max-width:100%}\n.k3 button{font-weight:600;cursor:pointer}\n.k3 button:disabled{background:#d9d9d9;color:#555;border-color:#aaa;cursor:default}\n.k3 button:focus-visible,.k3 nav a:focus-visible{outline:3px solid #224e75}\n.k3 label{display:grid;gap:5px;margin:8px 0}\n.k3 .space{margin-top:12px}\n.k3 .scroll{overflow:auto;max-height:300px}\n.k3 table{width:100%;font-size:14px;border-collapse:collapse;white-space:nowrap}\n.k3 th,.k3 td{padding:8px;border-bottom:1px solid #b9bec0;text-align:left}\n.k3 th{position:sticky;top:0;background:#d8dbdd}\n.k3 .diagram{overflow:auto}.k3 .diagram svg{min-width:790px;width:100%;display:block}\n.k3 svg text{font:16px Roboto,Arial;fill:#222}.k3 svg text.bold{font-weight:700}\n.k3 .chip{display:inline-flex;align-items:center;gap:5px;font-size:14px}\n.k3 .chip i{border:1px solid #3c4145;width:14px;height:14px}\n.k3 svg .limit{stroke:#616970;stroke-dasharray:4 3}\n.k3 .mono{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}\n\n.k3 .unknown{color:#61666a!important}.k3 .line .value{overflow-wrap:anywhere}</style>",
+    "storeOutMessages": false,
+    "passthru": false,
+    "resendOnRefresh": true,
+    "templateScope": "local",
+    "className": "",
+    "x": 700,
+    "y": 2105,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "aa77003c918abb31",
+    "type": "ui-template",
+    "z": "bb3c62d9c8d47ba1",
+    "group": "",
+    "page": "",
+    "ui": "9d4ff2e01b905f27",
+    "name": "Kuajo · Ajuste automático",
+    "order": 0,
+    "width": 0,
+    "height": 0,
+    "format": ".k3.k3 {width:100%!important;max-width:none!important;min-width:0;box-sizing:border-box;margin:0;max-height:none;overflow:visible;padding:clamp(4px,0.7vw,12px);container-type:inline-size}\n.v-main div:has(.k3):not(.v-overlay):not(.v-navigation-drawer){min-width:0;max-width:none!important;width:100%!important;box-sizing:border-box;grid-column:1 / -1!important}\n.k3.k3 .diagram > svg {width:100%;min-width:850px;max-height:clamp(210px,32vh,400px)}\n.k3.k3 .diagram svg svg {min-width:0;width:attr(width px, 93px)}\n.k3 .line {flex-wrap:wrap;overflow-wrap:anywhere}\n.k3 .scroll,.k3 .diagram {max-width:100%;overflow:auto}\n.k3 .grid > * {overflow-wrap:anywhere}\n@container (max-width:700px){.k3 nav a{padding:7px 9px}.k3 article{padding:12px}.k3 nav b{width:100%}}\n@media(max-height:850px){.k3.k3 article{padding:9px 12px}.k3.k3 h2{margin:8px 0}.k3.k3 .space{margin-top:8px}}",
+    "passthru": false,
+    "templateScope": "site:style",
+    "x": 180,
+    "y": 2100,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "7847d82317063225",
+    "type": "comment",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "1 · Planta, alarmas y respuestas",
+    "info": "Un tópico por entrada. Los estados por cambio se mantienen mientras el enlace de planta sea vigente. Un evento retenido se descarta.",
+    "x": 215,
+    "y": 40,
+    "wires": []
+  },
+  {
+    "id": "91f00f6fc153c3cd",
+    "type": "mqtt in",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "estado",
+    "topic": "kuajo/pomar/cajica/linea1/estado",
+    "qos": "0",
+    "datatype": "utf8",
+    "broker": "4fadb8f5037e229d",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 190,
+    "y": 95,
+    "wires": [
+      [
+        "4932584d613c6c82"
+      ]
+    ]
+  },
+  {
+    "id": "c51a70c9265f8366",
+    "type": "mqtt in",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "receta/activa",
+    "topic": "kuajo/pomar/cajica/linea1/receta/activa",
+    "qos": "0",
+    "datatype": "utf8",
+    "broker": "4fadb8f5037e229d",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 190,
+    "y": 145,
+    "wires": [
+      [
+        "4932584d613c6c82"
+      ]
+    ]
+  },
+  {
+    "id": "10cd948562283b77",
+    "type": "mqtt in",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "lote/actual",
+    "topic": "kuajo/pomar/cajica/linea1/lote/actual",
+    "qos": "0",
+    "datatype": "utf8",
+    "broker": "4fadb8f5037e229d",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 190,
+    "y": 195,
+    "wires": [
+      [
+        "4932584d613c6c82"
+      ]
+    ]
+  },
+  {
+    "id": "e91d04fdc9f790d0",
+    "type": "mqtt in",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "lote/iniciado",
+    "topic": "kuajo/pomar/cajica/linea1/lote/iniciado",
+    "qos": "0",
+    "datatype": "utf8",
+    "broker": "4fadb8f5037e229d",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 190,
+    "y": 245,
+    "wires": [
+      [
+        "4932584d613c6c82"
+      ]
+    ]
+  },
+  {
+    "id": "8c474cf2ffc8e9b6",
+    "type": "mqtt in",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "lote/cerrado",
+    "topic": "kuajo/pomar/cajica/linea1/lote/cerrado",
+    "qos": "0",
+    "datatype": "utf8",
+    "broker": "4fadb8f5037e229d",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 190,
+    "y": 295,
+    "wires": [
+      [
+        "4932584d613c6c82"
+      ]
+    ]
+  },
+  {
+    "id": "cb7e3f3437c3a6f5",
+    "type": "mqtt in",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "lote/abortado",
+    "topic": "kuajo/pomar/cajica/linea1/lote/abortado",
+    "qos": "0",
+    "datatype": "utf8",
+    "broker": "4fadb8f5037e229d",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 190,
+    "y": 345,
+    "wires": [
+      [
+        "4932584d613c6c82"
+      ]
+    ]
+  },
+  {
+    "id": "337f017970d30ef1",
+    "type": "mqtt in",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "ensayo",
+    "topic": "kuajo/pomar/cajica/linea1/ensayo",
+    "qos": "0",
+    "datatype": "utf8",
+    "broker": "4fadb8f5037e229d",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 190,
+    "y": 395,
+    "wires": [
+      [
+        "4932584d613c6c82"
+      ]
+    ]
+  },
+  {
+    "id": "4932584d613c6c82",
+    "type": "function",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "Validar · Producción",
+    "func": "const key=msg.topic.slice('kuajo/pomar/cajica/linea1/'.length);\nconst all=flow.get('samples')||{};\nconst now=Date.now();\nconst event=/^lote\\/(iniciado|cerrado|abortado)$|^cmd\\/|^u234-inspeccion\\/(peso|rechazo)$/.test(key);\nlet s;\ntry { s=JSON.parse(msg.payload); } catch { s=null; }\nif(event && msg.retain) return null;\nif(s?.v!==1 || !Number.isSafeInteger(s.ts) || s.ts<=0 || s.ts>now+2000){\n    delete all[key]; flow.set('samples',all);\n    node.status({fill:'red',shape:'ring',text:'v / ts / JSON · '+key});\n    return null;\n}\nif(key.startsWith('cmd/')){\n    const action=key.split('/')[1], orders=flow.get('orders')||{}, o=orders[action];\n    if(!o || s.id!==o.id || typeof s.aceptado!=='boolean' || o.done || s.ts<o.ts-2000 || s.calidad==='bad')return null;\n    o.done=true; o.accepted=s.aceptado; o.reason=typeof s.motivo==='string'?s.motivo:'';\n    flow.set('orders',orders);\n    if(action==='ack' && s.aceptado)return {kind:'ack',at:o.ts,operator:o.usuario};\n    return null;\n}\nif(all[key]?.ts>=s.ts || (event && now-s.ts>30000))return null;\nconst bool=v=>typeof v==='boolean';\nconst count=v=>Number.isSafeInteger(v)&&v>=0&&v<=2147483647;\nconst recipe=v=>[1,2,3,'Y1','Y2','Y3'].includes(v);\nlet good=s.calidad===undefined||s.calidad==='good';\nif(key==='estado')good &&= bool(s.marcha)&&bool(s.falla)&&['vasos','botellas'].includes(s.linea);\nif(key==='receta/activa')good &&= [0,1,2,3].includes(s.codigo);\nif(key==='lote/actual')good &&= count(s.lote)&&typeof s.estado==='string'&&\n    ['buenos','rechazos','procesadas','objetivo'].every(k=>count(s[k]));\nif(/^lote\\/(iniciado|cerrado|abortado)$/.test(key))good &&= count(s.lote)&&\n    (key.endsWith('abortado')||recipe(s.receta))&&\n    (key.endsWith('iniciado')||count(s.buenos)&&count(s.rechazos));\nif(key.startsWith('alarmas/'))good &&= bool(s.activa);\nif(key==='ensayo')good &&= bool(s.activo)&&count(s.lotes);\nconst unit={'u226-pulmon/nivel':'%','u226-pulmon/temperatura':'°C','u234-inspeccion/peso':'g'}[key];\nif(unit)good &&= s.calidad==='good'&&s.unidad===unit&&Number.isFinite(s.valor);\nif(key==='u241-paletizado/cajas')good &&= count(s.total)&&count(s.pallet);\nif(key==='u241-paletizado/pallets')good &&= count(s.total);\nall[key]=good?s:{ts:s.ts,calidad:'bad'};\nflow.set('samples',all);\nnode.status({fill:good?'green':'grey',shape:'dot',text:key+(good?'':' · inválido')});\nreturn good?{kind:key,s}:null;\n",
+    "outputs": 1,
+    "timeout": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 550,
+    "y": 245,
+    "wires": [
+      [
+        "a8ed21df9873a155",
+        "ea2c6a36eb2fc2e6",
+        "214d3589af1bdbda"
+      ]
+    ]
+  },
+  {
+    "id": "a8ed21df9873a155",
+    "type": "debug",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "RX Producción",
+    "active": false,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "true",
+    "targetType": "full",
+    "x": 820,
+    "y": 300,
+    "wires": []
+  },
+  {
+    "id": "ea2c6a36eb2fc2e6",
+    "type": "link out",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "DB Producción",
+    "mode": "link",
+    "links": [
+      "1e9a3b6d7aa923a1"
+    ],
+    "x": 810,
+    "y": 223,
+    "wires": []
+  },
+  {
+    "id": "e5b2156f896fd9bb",
+    "type": "mqtt in",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "u226-pulmon/nivel",
+    "topic": "kuajo/pomar/cajica/linea1/u226-pulmon/nivel",
+    "qos": "0",
+    "datatype": "utf8",
+    "broker": "4fadb8f5037e229d",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 190,
+    "y": 480,
+    "wires": [
+      [
+        "515b49965ff5440a"
+      ]
+    ]
+  },
+  {
+    "id": "5161dcedeff35018",
+    "type": "mqtt in",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "u226-pulmon/temperatura",
+    "topic": "kuajo/pomar/cajica/linea1/u226-pulmon/temperatura",
+    "qos": "0",
+    "datatype": "utf8",
+    "broker": "4fadb8f5037e229d",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 190,
+    "y": 530,
+    "wires": [
+      [
+        "515b49965ff5440a"
+      ]
+    ]
+  },
+  {
+    "id": "3bcdc0a7d7f1e9f6",
+    "type": "mqtt in",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "u226-pulmon/valvula-lv226",
+    "topic": "kuajo/pomar/cajica/linea1/u226-pulmon/valvula-lv226",
+    "qos": "0",
+    "datatype": "utf8",
+    "broker": "4fadb8f5037e229d",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 190,
+    "y": 580,
+    "wires": [
+      [
+        "515b49965ff5440a"
+      ]
+    ]
+  },
+  {
+    "id": "1b0507e4a9b64fce",
+    "type": "mqtt in",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "u232-llenado-vasos/estado",
+    "topic": "kuajo/pomar/cajica/linea1/u232-llenado-vasos/estado",
+    "qos": "0",
+    "datatype": "utf8",
+    "broker": "4fadb8f5037e229d",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 190,
+    "y": 630,
+    "wires": [
+      [
+        "515b49965ff5440a"
+      ]
+    ]
+  },
+  {
+    "id": "a3ae2a82a050bc19",
+    "type": "mqtt in",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "u232-llenado-vasos/sensores",
+    "topic": "kuajo/pomar/cajica/linea1/u232-llenado-vasos/sensores",
+    "qos": "0",
+    "datatype": "utf8",
+    "broker": "4fadb8f5037e229d",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 190,
+    "y": 680,
+    "wires": [
+      [
+        "515b49965ff5440a"
+      ]
+    ]
+  },
+  {
+    "id": "fcfb0a1137cea90f",
+    "type": "mqtt in",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "u233-llenado-botellas/estado",
+    "topic": "kuajo/pomar/cajica/linea1/u233-llenado-botellas/estado",
+    "qos": "0",
+    "datatype": "utf8",
+    "broker": "4fadb8f5037e229d",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 190,
+    "y": 730,
+    "wires": [
+      [
+        "515b49965ff5440a"
+      ]
+    ]
+  },
+  {
+    "id": "cd4b31a6cf61ee50",
+    "type": "mqtt in",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "u233-llenado-botellas/sensores",
+    "topic": "kuajo/pomar/cajica/linea1/u233-llenado-botellas/sensores",
+    "qos": "0",
+    "datatype": "utf8",
+    "broker": "4fadb8f5037e229d",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 190,
+    "y": 780,
+    "wires": [
+      [
+        "515b49965ff5440a"
+      ]
+    ]
+  },
+  {
+    "id": "b60a9883da074fec",
+    "type": "mqtt in",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "u234-inspeccion/peso",
+    "topic": "kuajo/pomar/cajica/linea1/u234-inspeccion/peso",
+    "qos": "0",
+    "datatype": "utf8",
+    "broker": "4fadb8f5037e229d",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 190,
+    "y": 830,
+    "wires": [
+      [
+        "515b49965ff5440a"
+      ]
+    ]
+  },
+  {
+    "id": "83f64e7e46d12600",
+    "type": "mqtt in",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "u234-inspeccion/peso-ok",
+    "topic": "kuajo/pomar/cajica/linea1/u234-inspeccion/peso-ok",
+    "qos": "0",
+    "datatype": "utf8",
+    "broker": "4fadb8f5037e229d",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 190,
+    "y": 880,
+    "wires": [
+      [
+        "515b49965ff5440a"
+      ]
+    ]
+  },
+  {
+    "id": "974d5287b7e2cf82",
+    "type": "mqtt in",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "u234-inspeccion/rechazo",
+    "topic": "kuajo/pomar/cajica/linea1/u234-inspeccion/rechazo",
+    "qos": "0",
+    "datatype": "utf8",
+    "broker": "4fadb8f5037e229d",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 190,
+    "y": 930,
+    "wires": [
+      [
+        "515b49965ff5440a"
+      ]
+    ]
+  },
+  {
+    "id": "515b49965ff5440a",
+    "type": "function",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "Validar · Unidades",
+    "func": "const key=msg.topic.slice('kuajo/pomar/cajica/linea1/'.length);\nconst all=flow.get('samples')||{};\nconst now=Date.now();\nconst event=/^lote\\/(iniciado|cerrado|abortado)$|^cmd\\/|^u234-inspeccion\\/(peso|rechazo)$/.test(key);\nlet s;\ntry { s=JSON.parse(msg.payload); } catch { s=null; }\nif(event && msg.retain) return null;\nif(s?.v!==1 || !Number.isSafeInteger(s.ts) || s.ts<=0 || s.ts>now+2000){\n    delete all[key]; flow.set('samples',all);\n    node.status({fill:'red',shape:'ring',text:'v / ts / JSON · '+key});\n    return null;\n}\nif(key.startsWith('cmd/')){\n    const action=key.split('/')[1], orders=flow.get('orders')||{}, o=orders[action];\n    if(!o || s.id!==o.id || typeof s.aceptado!=='boolean' || o.done || s.ts<o.ts-2000 || s.calidad==='bad')return null;\n    o.done=true; o.accepted=s.aceptado; o.reason=typeof s.motivo==='string'?s.motivo:'';\n    flow.set('orders',orders);\n    if(action==='ack' && s.aceptado)return {kind:'ack',at:o.ts,operator:o.usuario};\n    return null;\n}\nif(all[key]?.ts>=s.ts || (event && now-s.ts>30000))return null;\nconst bool=v=>typeof v==='boolean';\nconst count=v=>Number.isSafeInteger(v)&&v>=0&&v<=2147483647;\nconst recipe=v=>[1,2,3,'Y1','Y2','Y3'].includes(v);\nlet good=s.calidad===undefined||s.calidad==='good';\nif(key==='estado')good &&= bool(s.marcha)&&bool(s.falla)&&['vasos','botellas'].includes(s.linea);\nif(key==='receta/activa')good &&= [0,1,2,3].includes(s.codigo);\nif(key==='lote/actual')good &&= count(s.lote)&&typeof s.estado==='string'&&\n    ['buenos','rechazos','procesadas','objetivo'].every(k=>count(s[k]));\nif(/^lote\\/(iniciado|cerrado|abortado)$/.test(key))good &&= count(s.lote)&&\n    (key.endsWith('abortado')||recipe(s.receta))&&\n    (key.endsWith('iniciado')||count(s.buenos)&&count(s.rechazos));\nif(key.startsWith('alarmas/'))good &&= bool(s.activa);\nif(key==='ensayo')good &&= bool(s.activo)&&count(s.lotes);\nconst unit={'u226-pulmon/nivel':'%','u226-pulmon/temperatura':'°C','u234-inspeccion/peso':'g'}[key];\nif(unit)good &&= s.calidad==='good'&&s.unidad===unit&&Number.isFinite(s.valor);\nif(key==='u241-paletizado/cajas')good &&= count(s.total)&&count(s.pallet);\nif(key==='u241-paletizado/pallets')good &&= count(s.total);\nall[key]=good?s:{ts:s.ts,calidad:'bad'};\nflow.set('samples',all);\nnode.status({fill:good?'green':'grey',shape:'dot',text:key+(good?'':' · inválido')});\nreturn good?{kind:key,s}:null;\n",
+    "outputs": 1,
+    "timeout": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 550,
+    "y": 705,
+    "wires": [
+      [
+        "803b2f5fa8f1c41f",
+        "d163b5fd3c2da3c8"
+      ]
+    ]
+  },
+  {
+    "id": "803b2f5fa8f1c41f",
+    "type": "debug",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "RX Unidades",
+    "active": false,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "true",
+    "targetType": "full",
+    "x": 835,
+    "y": 735,
+    "wires": []
+  },
+  {
+    "id": "d163b5fd3c2da3c8",
+    "type": "link out",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "DB Unidades",
+    "mode": "link",
+    "links": [
+      "1e9a3b6d7aa923a1"
+    ],
+    "x": 810,
+    "y": 683,
+    "wires": []
+  },
+  {
+    "id": "6347c6c0218d4132",
+    "type": "mqtt in",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "u242-celda/caja",
+    "topic": "kuajo/pomar/cajica/linea1/u242-celda/caja",
+    "qos": "0",
+    "datatype": "utf8",
+    "broker": "4fadb8f5037e229d",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 190,
+    "y": 1015,
+    "wires": [
+      [
+        "4600a99db7e9d83f"
+      ]
+    ]
+  },
+  {
+    "id": "b38ed6b6b2b72781",
+    "type": "mqtt in",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "u242-celda/robot",
+    "topic": "kuajo/pomar/cajica/linea1/u242-celda/robot",
+    "qos": "0",
+    "datatype": "utf8",
+    "broker": "4fadb8f5037e229d",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 190,
+    "y": 1065,
+    "wires": [
+      [
+        "4600a99db7e9d83f"
+      ]
+    ]
+  },
+  {
+    "id": "f7e92a3454e974f2",
+    "type": "mqtt in",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "u241-paletizado/cajas",
+    "topic": "kuajo/pomar/cajica/linea1/u241-paletizado/cajas",
+    "qos": "0",
+    "datatype": "utf8",
+    "broker": "4fadb8f5037e229d",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 190,
+    "y": 1115,
+    "wires": [
+      [
+        "4600a99db7e9d83f"
+      ]
+    ]
+  },
+  {
+    "id": "7efa9d7d75849807",
+    "type": "mqtt in",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "u241-paletizado/pallets",
+    "topic": "kuajo/pomar/cajica/linea1/u241-paletizado/pallets",
+    "qos": "0",
+    "datatype": "utf8",
+    "broker": "4fadb8f5037e229d",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 190,
+    "y": 1165,
+    "wires": [
+      [
+        "4600a99db7e9d83f"
+      ]
+    ]
+  },
+  {
+    "id": "9a5a69a9c57830bb",
+    "type": "mqtt in",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "u241-paletizado/caja-lista",
+    "topic": "kuajo/pomar/cajica/linea1/u241-paletizado/caja-lista",
+    "qos": "0",
+    "datatype": "utf8",
+    "broker": "4fadb8f5037e229d",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 190,
+    "y": 1215,
+    "wires": [
+      [
+        "4600a99db7e9d83f"
+      ]
+    ]
+  },
+  {
+    "id": "4600a99db7e9d83f",
+    "type": "function",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "Validar · Encajonado",
+    "func": "const key=msg.topic.slice('kuajo/pomar/cajica/linea1/'.length);\nconst all=flow.get('samples')||{};\nconst now=Date.now();\nconst event=/^lote\\/(iniciado|cerrado|abortado)$|^cmd\\/|^u234-inspeccion\\/(peso|rechazo)$/.test(key);\nlet s;\ntry { s=JSON.parse(msg.payload); } catch { s=null; }\nif(event && msg.retain) return null;\nif(s?.v!==1 || !Number.isSafeInteger(s.ts) || s.ts<=0 || s.ts>now+2000){\n    delete all[key]; flow.set('samples',all);\n    node.status({fill:'red',shape:'ring',text:'v / ts / JSON · '+key});\n    return null;\n}\nif(key.startsWith('cmd/')){\n    const action=key.split('/')[1], orders=flow.get('orders')||{}, o=orders[action];\n    if(!o || s.id!==o.id || typeof s.aceptado!=='boolean' || o.done || s.ts<o.ts-2000 || s.calidad==='bad')return null;\n    o.done=true; o.accepted=s.aceptado; o.reason=typeof s.motivo==='string'?s.motivo:'';\n    flow.set('orders',orders);\n    if(action==='ack' && s.aceptado)return {kind:'ack',at:o.ts,operator:o.usuario};\n    return null;\n}\nif(all[key]?.ts>=s.ts || (event && now-s.ts>30000))return null;\nconst bool=v=>typeof v==='boolean';\nconst count=v=>Number.isSafeInteger(v)&&v>=0&&v<=2147483647;\nconst recipe=v=>[1,2,3,'Y1','Y2','Y3'].includes(v);\nlet good=s.calidad===undefined||s.calidad==='good';\nif(key==='estado')good &&= bool(s.marcha)&&bool(s.falla)&&['vasos','botellas'].includes(s.linea);\nif(key==='receta/activa')good &&= [0,1,2,3].includes(s.codigo);\nif(key==='lote/actual')good &&= count(s.lote)&&typeof s.estado==='string'&&\n    ['buenos','rechazos','procesadas','objetivo'].every(k=>count(s[k]));\nif(/^lote\\/(iniciado|cerrado|abortado)$/.test(key))good &&= count(s.lote)&&\n    (key.endsWith('abortado')||recipe(s.receta))&&\n    (key.endsWith('iniciado')||count(s.buenos)&&count(s.rechazos));\nif(key.startsWith('alarmas/'))good &&= bool(s.activa);\nif(key==='ensayo')good &&= bool(s.activo)&&count(s.lotes);\nconst unit={'u226-pulmon/nivel':'%','u226-pulmon/temperatura':'°C','u234-inspeccion/peso':'g'}[key];\nif(unit)good &&= s.calidad==='good'&&s.unidad===unit&&Number.isFinite(s.valor);\nif(key==='u241-paletizado/cajas')good &&= count(s.total)&&count(s.pallet);\nif(key==='u241-paletizado/pallets')good &&= count(s.total);\nall[key]=good?s:{ts:s.ts,calidad:'bad'};\nflow.set('samples',all);\nnode.status({fill:good?'green':'grey',shape:'dot',text:key+(good?'':' · inválido')});\nreturn good?{kind:key,s}:null;\n",
+    "outputs": 1,
+    "timeout": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 550,
+    "y": 1115,
+    "wires": [
+      [
+        "c89b3db3b3d47e26",
+        "970bdc75b096fa85"
+      ]
+    ]
+  },
+  {
+    "id": "c89b3db3b3d47e26",
+    "type": "debug",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "RX Encajonado",
+    "active": false,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "true",
+    "targetType": "full",
+    "x": 835,
+    "y": 1145,
+    "wires": []
+  },
+  {
+    "id": "970bdc75b096fa85",
+    "type": "link out",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "DB Encajonado",
+    "mode": "link",
+    "links": [
+      "1e9a3b6d7aa923a1"
+    ],
+    "x": 810,
+    "y": 1093,
+    "wires": []
+  },
+  {
+    "id": "c011c0798881a4d2",
+    "type": "mqtt in",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "alarmas/falla-tt",
+    "topic": "kuajo/pomar/cajica/linea1/alarmas/falla-tt",
+    "qos": "0",
+    "datatype": "utf8",
+    "broker": "4fadb8f5037e229d",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 190,
+    "y": 1300,
+    "wires": [
+      [
+        "18d201ef4446db34"
+      ]
+    ]
+  },
+  {
+    "id": "922dd88da12c2c4a",
+    "type": "mqtt in",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "alarmas/falla-robot",
+    "topic": "kuajo/pomar/cajica/linea1/alarmas/falla-robot",
+    "qos": "0",
+    "datatype": "utf8",
+    "broker": "4fadb8f5037e229d",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 190,
+    "y": 1350,
+    "wires": [
+      [
+        "18d201ef4446db34"
+      ]
+    ]
+  },
+  {
+    "id": "8b2b7dc2df5abbe5",
+    "type": "mqtt in",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "alarmas/rechazos",
+    "topic": "kuajo/pomar/cajica/linea1/alarmas/rechazos",
+    "qos": "0",
+    "datatype": "utf8",
+    "broker": "4fadb8f5037e229d",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 190,
+    "y": 1400,
+    "wires": [
+      [
+        "18d201ef4446db34"
+      ]
+    ]
+  },
+  {
+    "id": "a9e9a1f130e13bf9",
+    "type": "mqtt in",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "alarmas/lt-baja",
+    "topic": "kuajo/pomar/cajica/linea1/alarmas/lt-baja",
+    "qos": "0",
+    "datatype": "utf8",
+    "broker": "4fadb8f5037e229d",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 190,
+    "y": 1450,
+    "wires": [
+      [
+        "18d201ef4446db34"
+      ]
+    ]
+  },
+  {
+    "id": "d1d01c85544c4b5d",
+    "type": "mqtt in",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "alarmas/discrepancia",
+    "topic": "kuajo/pomar/cajica/linea1/alarmas/discrepancia",
+    "qos": "0",
+    "datatype": "utf8",
+    "broker": "4fadb8f5037e229d",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 190,
+    "y": 1500,
+    "wires": [
+      [
+        "18d201ef4446db34"
+      ]
+    ]
+  },
+  {
+    "id": "18d201ef4446db34",
+    "type": "function",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "Validar · Alarmas",
+    "func": "const key=msg.topic.slice('kuajo/pomar/cajica/linea1/'.length);\nconst all=flow.get('samples')||{};\nconst now=Date.now();\nconst event=/^lote\\/(iniciado|cerrado|abortado)$|^cmd\\/|^u234-inspeccion\\/(peso|rechazo)$/.test(key);\nlet s;\ntry { s=JSON.parse(msg.payload); } catch { s=null; }\nif(event && msg.retain) return null;\nif(s?.v!==1 || !Number.isSafeInteger(s.ts) || s.ts<=0 || s.ts>now+2000){\n    delete all[key]; flow.set('samples',all);\n    node.status({fill:'red',shape:'ring',text:'v / ts / JSON · '+key});\n    return null;\n}\nif(key.startsWith('cmd/')){\n    const action=key.split('/')[1], orders=flow.get('orders')||{}, o=orders[action];\n    if(!o || s.id!==o.id || typeof s.aceptado!=='boolean' || o.done || s.ts<o.ts-2000 || s.calidad==='bad')return null;\n    o.done=true; o.accepted=s.aceptado; o.reason=typeof s.motivo==='string'?s.motivo:'';\n    flow.set('orders',orders);\n    if(action==='ack' && s.aceptado)return {kind:'ack',at:o.ts,operator:o.usuario};\n    return null;\n}\nif(all[key]?.ts>=s.ts || (event && now-s.ts>30000))return null;\nconst bool=v=>typeof v==='boolean';\nconst count=v=>Number.isSafeInteger(v)&&v>=0&&v<=2147483647;\nconst recipe=v=>[1,2,3,'Y1','Y2','Y3'].includes(v);\nlet good=s.calidad===undefined||s.calidad==='good';\nif(key==='estado')good &&= bool(s.marcha)&&bool(s.falla)&&['vasos','botellas'].includes(s.linea);\nif(key==='receta/activa')good &&= [0,1,2,3].includes(s.codigo);\nif(key==='lote/actual')good &&= count(s.lote)&&typeof s.estado==='string'&&\n    ['buenos','rechazos','procesadas','objetivo'].every(k=>count(s[k]));\nif(/^lote\\/(iniciado|cerrado|abortado)$/.test(key))good &&= count(s.lote)&&\n    (key.endsWith('abortado')||recipe(s.receta))&&\n    (key.endsWith('iniciado')||count(s.buenos)&&count(s.rechazos));\nif(key.startsWith('alarmas/'))good &&= bool(s.activa);\nif(key==='ensayo')good &&= bool(s.activo)&&count(s.lotes);\nconst unit={'u226-pulmon/nivel':'%','u226-pulmon/temperatura':'°C','u234-inspeccion/peso':'g'}[key];\nif(unit)good &&= s.calidad==='good'&&s.unidad===unit&&Number.isFinite(s.valor);\nif(key==='u241-paletizado/cajas')good &&= count(s.total)&&count(s.pallet);\nif(key==='u241-paletizado/pallets')good &&= count(s.total);\nall[key]=good?s:{ts:s.ts,calidad:'bad'};\nflow.set('samples',all);\nnode.status({fill:good?'green':'grey',shape:'dot',text:key+(good?'':' · inválido')});\nreturn good?{kind:key,s}:null;\n",
+    "outputs": 1,
+    "timeout": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 550,
+    "y": 1400,
+    "wires": [
+      [
+        "73fd0ed12a7d01a1",
+        "9cc5b8cf5927dda1"
+      ]
+    ]
+  },
+  {
+    "id": "73fd0ed12a7d01a1",
+    "type": "debug",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "RX Alarmas",
+    "active": false,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "true",
+    "targetType": "full",
+    "x": 835,
+    "y": 1430,
+    "wires": []
+  },
+  {
+    "id": "9cc5b8cf5927dda1",
+    "type": "link out",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "DB Alarmas",
+    "mode": "link",
+    "links": [
+      "1e9a3b6d7aa923a1"
+    ],
+    "x": 810,
+    "y": 1378,
+    "wires": []
+  },
+  {
+    "id": "7233f2cca8654b04",
+    "type": "mqtt in",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "cmd/+/resp",
+    "topic": "kuajo/pomar/cajica/linea1/cmd/+/resp",
+    "qos": "0",
+    "datatype": "utf8",
+    "broker": "4fadb8f5037e229d",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 190,
+    "y": 1585,
+    "wires": [
+      [
+        "754a55bbf299ed07",
+        "1b996a9f450c62f8"
+      ]
+    ]
+  },
+  {
+    "id": "754a55bbf299ed07",
+    "type": "function",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "Validar · Respuestas",
+    "func": "const key=msg.topic.slice('kuajo/pomar/cajica/linea1/'.length);\nconst all=flow.get('samples')||{};\nconst now=Date.now();\nconst event=/^lote\\/(iniciado|cerrado|abortado)$|^cmd\\/|^u234-inspeccion\\/(peso|rechazo)$/.test(key);\nlet s;\ntry { s=JSON.parse(msg.payload); } catch { s=null; }\nif(event && msg.retain) return null;\nif(s?.v!==1 || !Number.isSafeInteger(s.ts) || s.ts<=0 || s.ts>now+2000){\n    delete all[key]; flow.set('samples',all);\n    node.status({fill:'red',shape:'ring',text:'v / ts / JSON · '+key});\n    return null;\n}\nif(key.startsWith('cmd/')){\n    const action=key.split('/')[1], orders=flow.get('orders')||{}, o=orders[action];\n    if(!o || s.id!==o.id || typeof s.aceptado!=='boolean' || o.done || s.ts<o.ts-2000 || s.calidad==='bad')return null;\n    o.done=true; o.accepted=s.aceptado; o.reason=typeof s.motivo==='string'?s.motivo:'';\n    flow.set('orders',orders);\n    if(action==='ack' && s.aceptado)return {kind:'ack',at:o.ts,operator:o.usuario};\n    return null;\n}\nif(all[key]?.ts>=s.ts || (event && now-s.ts>30000))return null;\nconst bool=v=>typeof v==='boolean';\nconst count=v=>Number.isSafeInteger(v)&&v>=0&&v<=2147483647;\nconst recipe=v=>[1,2,3,'Y1','Y2','Y3'].includes(v);\nlet good=s.calidad===undefined||s.calidad==='good';\nif(key==='estado')good &&= bool(s.marcha)&&bool(s.falla)&&['vasos','botellas'].includes(s.linea);\nif(key==='receta/activa')good &&= [0,1,2,3].includes(s.codigo);\nif(key==='lote/actual')good &&= count(s.lote)&&typeof s.estado==='string'&&\n    ['buenos','rechazos','procesadas','objetivo'].every(k=>count(s[k]));\nif(/^lote\\/(iniciado|cerrado|abortado)$/.test(key))good &&= count(s.lote)&&\n    (key.endsWith('abortado')||recipe(s.receta))&&\n    (key.endsWith('iniciado')||count(s.buenos)&&count(s.rechazos));\nif(key.startsWith('alarmas/'))good &&= bool(s.activa);\nif(key==='ensayo')good &&= bool(s.activo)&&count(s.lotes);\nconst unit={'u226-pulmon/nivel':'%','u226-pulmon/temperatura':'°C','u234-inspeccion/peso':'g'}[key];\nif(unit)good &&= s.calidad==='good'&&s.unidad===unit&&Number.isFinite(s.valor);\nif(key==='u241-paletizado/cajas')good &&= count(s.total)&&count(s.pallet);\nif(key==='u241-paletizado/pallets')good &&= count(s.total);\nall[key]=good?s:{ts:s.ts,calidad:'bad'};\nflow.set('samples',all);\nnode.status({fill:good?'green':'grey',shape:'dot',text:key+(good?'':' · inválido')});\nreturn good?{kind:key,s}:null;\n",
+    "outputs": 1,
+    "timeout": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 550,
+    "y": 1585,
+    "wires": [
+      [
+        "d7988f8a5cf49dad",
+        "2ba9c96eb1cb2526"
+      ]
+    ]
+  },
+  {
+    "id": "d7988f8a5cf49dad",
+    "type": "debug",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "RX Respuestas",
+    "active": false,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "true",
+    "targetType": "full",
+    "x": 835,
+    "y": 1615,
+    "wires": []
+  },
+  {
+    "id": "2ba9c96eb1cb2526",
+    "type": "link out",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "DB Respuestas",
+    "mode": "link",
+    "links": [
+      "1e9a3b6d7aa923a1"
+    ],
+    "x": 810,
+    "y": 1563,
+    "wires": []
+  },
+  {
+    "id": "1b996a9f450c62f8",
+    "type": "debug",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "Ver respuesta",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "true",
+    "targetType": "full",
+    "x": 520,
+    "y": 1645,
+    "wires": []
+  },
+  {
+    "id": "d354a986038337f1",
+    "type": "status",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "Estado del broker",
+    "scope": [
+      "91f00f6fc153c3cd"
+    ],
+    "x": 170,
+    "y": 1715,
+    "wires": [
+      [
+        "828a5ef0d848795f"
+      ]
+    ]
+  },
+  {
+    "id": "828a5ef0d848795f",
+    "type": "function",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "Enlace local",
+    "func": "const up=msg.status.fill==='green' && msg.status.shape==='dot'; flow.set('net',up); if(!up)flow.set('samples',{}); return null;",
+    "outputs": 1,
+    "timeout": 0,
+    "initialize": "flow.set('samples',{});flow.set('net',false);flow.set('orders',{});",
+    "finalize": "",
+    "libs": [],
+    "x": 485,
+    "y": 1715,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "6ce3084cf1a946f7",
+    "type": "comment",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "2 · Pantallas y calidad",
+    "info": "El reloj revisa la vigencia por tipo de señal, cada 500 ms. Cada pantalla conserva su ruta.",
+    "x": 215,
+    "y": 1810,
+    "wires": []
+  },
+  {
+    "id": "f925e2b00e57c105",
+    "type": "inject",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "Reloj 500 ms",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "0.5",
+    "crontab": "",
+    "once": true,
+    "onceDelay": 0.25,
+    "topic": "",
+    "payload": "",
+    "payloadType": "date",
+    "x": 135,
+    "y": 1985,
+    "wires": [
+      [
+        "7446588414ca7e88"
+      ]
+    ]
+  },
+  {
+    "id": "7446588414ca7e88",
+    "type": "function",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "Vigencia y tendencias",
+    "func": "function shiftPerformance(now, rows, active, lot, live, cycles) {\n    const period=8*3600000, epoch=Date.UTC(2026,0,1,11);\n    const start=epoch+Math.floor((now-epoch)/period)*period;\n    let ideal=0, run=0, complete=Array.isArray(rows);\n    function add(recipe, count, seconds) {\n        const cycle=cycles[recipe-1];\n        if (!(cycle>0 && seconds>=0 && Number.isFinite(seconds) && Number.isInteger(count) && count>=0)) complete=false;\n        else {ideal+=count*cycle; run+=seconds;}\n    }\n    for(const row of rows||[]) {\n        if(row.fin<=start) continue;\n        if(row.inicio==null || row.inicio<start || row.marcha_ms==null){complete=false;continue;}\n        add(row.receta,row.buenos+row.rechazos,row.marcha_ms/1000);\n    }\n    if(active){\n        if(active.start<start || !active.valid || !live || lot?.lote!==active.num || now-active.ts>25000 || now<active.ts) complete=false;\n        else add(active.recipe,lot.buenos+lot.rechazos,(active.run+(active.running?now-active.ts:0))/1000);\n    }\n    return {start,end:start+period,cycles:cycles.join(' / '),run:complete?run:null,ideal:complete?ideal:null,\n        ratio:complete && ideal>0 && run>0?ideal/run:null};\n}\nconst now=Date.now(), net=flow.get('net')===true;\nconst all=flow.get('samples')||{}, orders=flow.get('orders')||{};\nfunction get(k,ttl=Infinity){\n    const s=all[k];\n    return net && s && s.calidad!=='bad' && now-s.ts<=ttl ? s:null;\n}\nconst state=get('estado',25000), lot=get('lote/actual',6000);\nconst change=k=>state?get(k):null;\nconst rec=change('receta/activa'), trial=change('ensayo');\nconst asRecipe=x=>[1,2,3,'Y1','Y2','Y3'].includes(x)? Number(String(x).replace('Y','')):null;\nconst recipe=asRecipe(lot?.receta);\nconst stage=/^E([0-9]|10|11)$/.test(state?.etapa)?Number(state.etapa.slice(1)):null;\nconst status=lot?.estado?.toLowerCase().trim();\nconst free=['libre','sin-lote','inactivo','reposo','disponible','abortado','finalizado','cerrado','completado','idle'].includes(status);\nconst open=['en-curso','abierto','listo','cargado','pausado','detenido','en-pausa','iniciado'].includes(status);\nconst closed=['cerrado','completado','finalizado'].includes(status);\nconst role=env.get('ROL'),operator=env.get('OPERADOR')?.trim();\nconst dbs=flow.get('dbState')||{};\nconst map={'falla-tt':'tt_alta','falla-robot':'robot',rechazos:'rechazos','lt-baja':'lt_baja',discrepancia:'discrepancia'};\nconst base=!net?'Sin enlace MQTT':!operator||!['Operador','Pruebas'].includes(role)?'Banco en lectura':'';\nconst ready=base||(!state?'Esperando estado vigente':trial?.activo?'Ensayo automático en curso':'');\nconst usable=ready||(!lot?'Esperando lote/actual vigente':!dbs.ok?'Revisar SQLite':'');\nconst idLot=n=>'L1-'+n;\nconst same=lot && dbs.verified===lot.lote;\nconst permissions={\n    load:usable||(stage!==0||state.marcha||!free||dbs.drain?'Requiere E0, paro, lote libre y salida verificada':''),\n    start:usable||(!open||!recipe||stage===null||stage===11||state.falla||state.marcha||!rec||rec.codigo!==recipe||same?'Verificar lote abierto, receta, etapa, paro y ausencia de falla':''),\n    stop:base,\n    reset:ready||(state.marcha?'Requiere paro':''),\n    ack:base||(!state?'Esperando estado':''),\n    lotack:usable||(!same||stage!==11?'Requiere E11 y cierre verificado':''),\n    drain:usable||(!dbs.drain||state.marcha?'Verificar salida en paro':'')\n};\nconst routes={start:'start',stop:'stop',reset:'reset',ack:'ack',load:'cargar-lote',lotack:'lote-ack'};\nfor(const [action,key] of Object.entries(routes)){\n    const o=orders[key];\n    if(o && !o.done && now-o.ts<5000)permissions[action]||='Esperando respuesta';\n}\n\nconst bool=x=>typeof x==='boolean'?x:null;\nconst unit=k=>change(k)?.valor;\nconst cell=change('u242-celda/caja'), robot=change('u242-celda/robot');\nconst cups=change('u232-llenado-vasos/estado'), bottles=change('u233-llenado-botellas/estado');\nconst boxes=change('u241-paletizado/cajas');\nconst alarms=Object.fromEntries(Object.entries(map).map(([topic,key])=>[key,bool(change('alarmas/'+topic)?.activa)]));\nconst unknown=Object.values(alarms).some(x=>x===null);\nalarms.activa=state?.falla;\nconst weight=change('u234-inspeccion/peso');\nconst start=dbs.active?.start;\nconst usableWeight=weight && (!start || weight.ts>=start) && (!rec || weight.ts>=rec.ts);\nconst p=state?{\n    etapa:stage,marcha:state.marcha,linea_bot:state.linea==='botellas',receta:rec?.codigo??recipe,\n    lote_num:lot?.lote,lote_id:lot?idLot(lot.lote):null,n_lote:lot?.procesadas,\n    buenos:lot?.buenos,rechazos:lot?.rechazos,n_caja:cell?.unidades,\n    caja_en_posicion:bool(cell?.posicion),caja_en_paletizado:bool(unit('u241-paletizado/caja-lista')),\n    cajas_total:boxes?.total,cajas_pallet:boxes?.pallet,pallets:change('u241-paletizado/pallets')?.total,cajas_por_pallet:4,\n    nivel_pct:get('u226-pulmon/nivel',3500)?.valor,temperatura_c:get('u226-pulmon/temperatura',3500)?.valor,\n    peso_g:usableWeight?weight.valor:null,alarmaIncompleta:unknown,alarmas:alarms,\n    salidas:{M232:bool(cups?.marcha),M233:bool(bottles?.marcha),M241:state.marcha,\n             LV226:bool(unit('u226-pulmon/valvula-lv226'))},\n    robot:{sol_pick:bool(robot?.solicitud),pick_ok:bool(robot?.['pick-ok']),caja_llena:bool(robot?.['caja-llena'])}\n}:null;\nfunction link(k,s){\n    const item=all[k];\n    return {age:item?Math.max(0,(now-item.ts)/1000).toFixed(1)+' s':'—',\n        status:!net?'Sin enlace':s?'Vigente':!item?'Sin dato':item.calidad==='bad'?'Calidad mala':'Vencido'};\n}\nconst details=[];\nfor(const [source,values] of Object.entries({\n    'Vasos':cups?.actuadores,'Botellas':bottles?.actuadores,\n    'U-232':change('u232-llenado-vasos/sensores'),'U-233':change('u233-llenado-botellas/sensores')\n})){\n    if(values && typeof values==='object')for(const [name,value] of Object.entries(values))\n        if(typeof value==='boolean')details.push({source,name,value});\n}\nconst responses=Object.values(orders).sort((a,b)=>b.ts-a.ts).map(o=>({...o,\n    result:o.done?(o.accepted?'Aceptado':'Rechazado'):now-o.ts>5000?'Sin respuesta':'Pendiente'}));\nconst deltaP2=flow.get('deltaP2');\nconst delta=deltaP2 && now-deltaP2.at<3000 ? deltaP2 : null;\nconst bridge=flow.get('mesDispatch');\nconst mesDispatch=bridge && now-bridge.at<=15000 ? bridge : null;\nconst view={mesDispatch,delta,net,role,operator,p,r:{permiso:bool(robot?.marcha)},a:link('estado',state),b:link('lote/actual',lot),\n    permissions,responses,rec,lot,trial,details,weightAt:usableWeight?weight.ts:null,\n    weightOK:bool(unit('u234-inspeccion/peso-ok')),rejectAt:change('u234-inspeccion/rechazo')?.ts,\n    drain:dbs.drain,ok:dbs.ok,error:dbs.error,\n    alarmText:Object.keys(map).map(k=>({key:map[k],s:change('alarmas/'+k)})),\n    lastAck:orders['lote-ack']?{label:idLot(orders['lote-ack'].num),ts:orders['lote-ack'].ts}:null};\nconst points=context.get('points')||[];\nconst serial=lot?lot.lote+'/'+recipe:null;\nif(serial && serial!==context.get('serial')){\n    points.length=0;\n    context.set('serial',serial);\n}\npoints.push([now,p?.nivel_pct??null,p?.temperatura_c??null,p?.peso_g??null]);\nwhile(points.length && points[0][0]<now-120000)points.shift();\ncontext.set('points',points);\nreturn [view, view, view,{...view,now,points,alarms:dbs.alarms||[]},\n    {...view,shift:shiftPerformance(now,dbs.ok?dbs.shiftRows:null,dbs.active,lot,state,[1,2,3].map(r=>Number(env.get('CICLO_Y'+r+'_S')))),active:dbs.active,lots:dbs.lots||[]}].map(payload=>({payload}));\n",
+    "outputs": 5,
+    "timeout": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 410,
+    "y": 1985,
+    "wires": [
+      [
+        "2503b0f2beba0708"
+      ],
+      [
+        "ca047641d5130089"
+      ],
+      [
+        "78b09a93312ca0db"
+      ],
+      [
+        "28dcc931e107871a"
+      ],
+      [
+        "e62533b087f16cbf"
+      ]
+    ]
+  },
+  {
+    "id": "c39420d19b9ab014",
+    "type": "link out",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "Paneles",
+    "mode": "link",
+    "links": [
+      "241572b5259d49fa"
+    ],
+    "x": 915,
+    "y": 1985,
+    "wires": []
+  },
+  {
+    "id": "04b37f11b6553345",
+    "type": "comment",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "3 · Mandos del operador",
+    "info": "Seis acciones MQTT y una conciliación local. Cada orden lleva versión, usuario, UUID y hora UTC. El resultado se correlaciona por acción e ID.",
+    "x": 215,
+    "y": 2195,
+    "wires": []
+  },
+  {
+    "id": "241572b5259d49fa",
+    "type": "link in",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "Clic",
+    "links": [
+      "c39420d19b9ab014"
+    ],
+    "x": 70,
+    "y": 2410,
+    "wires": [
+      [
+        "2c367bf1c64c59c1"
+      ]
+    ]
+  },
+  {
+    "id": "2c367bf1c64c59c1",
+    "type": "switch",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "Acción",
+    "property": "topic",
+    "propertyType": "msg",
+    "rules": [
+      {
+        "t": "eq",
+        "v": "load",
+        "vt": "str"
+      },
+      {
+        "t": "eq",
+        "v": "start",
+        "vt": "str"
+      },
+      {
+        "t": "eq",
+        "v": "stop",
+        "vt": "str"
+      },
+      {
+        "t": "eq",
+        "v": "reset",
+        "vt": "str"
+      },
+      {
+        "t": "eq",
+        "v": "ack",
+        "vt": "str"
+      },
+      {
+        "t": "eq",
+        "v": "lotack",
+        "vt": "str"
+      },
+      {
+        "t": "eq",
+        "v": "drain",
+        "vt": "str"
+      }
+    ],
+    "checkall": "false",
+    "repair": false,
+    "outputs": 7,
+    "x": 200,
+    "y": 2410,
+    "wires": [
+      [
+        "9f0237d3aa918333"
+      ],
+      [
+        "aab01d72c6b0dec4"
+      ],
+      [
+        "bcb5102edd1b128e"
+      ],
+      [
+        "cd532982f5fe5931"
+      ],
+      [
+        "5d52e88e95cfe9a6"
+      ],
+      [
+        "0f03beaccfc5c4d7"
+      ],
+      [
+        "1388f4a011c5c8ae"
+      ]
+    ]
+  },
+  {
+    "id": "9f0237d3aa918333",
+    "type": "change",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "Cargar lote",
+    "rules": [
+      {
+        "t": "set",
+        "p": "action",
+        "pt": "msg",
+        "to": "load",
+        "tot": "str"
+      }
+    ],
+    "x": 450,
+    "y": 2257,
+    "wires": [
+      [
+        "8ad4bf7dfa39c794"
+      ]
+    ]
+  },
+  {
+    "id": "aab01d72c6b0dec4",
+    "type": "change",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "Start línea",
+    "rules": [
+      {
+        "t": "set",
+        "p": "action",
+        "pt": "msg",
+        "to": "start",
+        "tot": "str"
+      }
+    ],
+    "x": 450,
+    "y": 2309,
+    "wires": [
+      [
+        "8ad4bf7dfa39c794"
+      ]
+    ]
+  },
+  {
+    "id": "bcb5102edd1b128e",
+    "type": "change",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "Stop línea",
+    "rules": [
+      {
+        "t": "set",
+        "p": "action",
+        "pt": "msg",
+        "to": "stop",
+        "tot": "str"
+      }
+    ],
+    "x": 450,
+    "y": 2361,
+    "wires": [
+      [
+        "8ad4bf7dfa39c794"
+      ]
+    ]
+  },
+  {
+    "id": "cd532982f5fe5931",
+    "type": "change",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "Reset",
+    "rules": [
+      {
+        "t": "set",
+        "p": "action",
+        "pt": "msg",
+        "to": "reset",
+        "tot": "str"
+      }
+    ],
+    "x": 450,
+    "y": 2413,
+    "wires": [
+      [
+        "8ad4bf7dfa39c794"
+      ]
+    ]
+  },
+  {
+    "id": "5d52e88e95cfe9a6",
+    "type": "change",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "Reconocer alarmas",
+    "rules": [
+      {
+        "t": "set",
+        "p": "action",
+        "pt": "msg",
+        "to": "ack",
+        "tot": "str"
+      }
+    ],
+    "x": 450,
+    "y": 2465,
+    "wires": [
+      [
+        "8ad4bf7dfa39c794"
+      ]
+    ]
+  },
+  {
+    "id": "0f03beaccfc5c4d7",
+    "type": "change",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "Acusar cierre",
+    "rules": [
+      {
+        "t": "set",
+        "p": "action",
+        "pt": "msg",
+        "to": "lotack",
+        "tot": "str"
+      }
+    ],
+    "x": 450,
+    "y": 2517,
+    "wires": [
+      [
+        "8ad4bf7dfa39c794"
+      ]
+    ]
+  },
+  {
+    "id": "1388f4a011c5c8ae",
+    "type": "change",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "Conciliar salida",
+    "rules": [
+      {
+        "t": "set",
+        "p": "action",
+        "pt": "msg",
+        "to": "drain",
+        "tot": "str"
+      }
+    ],
+    "x": 450,
+    "y": 2569,
+    "wires": [
+      [
+        "8ad4bf7dfa39c794"
+      ]
+    ]
+  },
+  {
+    "id": "59b4f654099e18b1",
+    "type": "link in",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "Cierre OK",
+    "links": [
+      "eea916194b94562a"
+    ],
+    "x": 610,
+    "y": 2605,
+    "wires": [
+      [
+        "8ad4bf7dfa39c794"
+      ]
+    ]
+  },
+  {
+    "id": "8ad4bf7dfa39c794",
+    "type": "function",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "Validar mando y usuario",
+    "func": "const now=Date.now(), net=flow.get('net')===true;\nconst all=flow.get('samples')||{}, orders=flow.get('orders')||{};\nfunction get(k,ttl=Infinity){\n    const s=all[k];\n    return net && s && s.calidad!=='bad' && now-s.ts<=ttl ? s:null;\n}\nconst state=get('estado',25000), lot=get('lote/actual',6000);\nconst change=k=>state?get(k):null;\nconst rec=change('receta/activa'), trial=change('ensayo');\nconst asRecipe=x=>[1,2,3,'Y1','Y2','Y3'].includes(x)? Number(String(x).replace('Y','')):null;\nconst recipe=asRecipe(lot?.receta);\nconst stage=/^E([0-9]|10|11)$/.test(state?.etapa)?Number(state.etapa.slice(1)):null;\nconst status=lot?.estado?.toLowerCase().trim();\nconst free=['libre','sin-lote','inactivo','reposo','disponible','abortado','finalizado','cerrado','completado','idle'].includes(status);\nconst open=['en-curso','abierto','listo','cargado','pausado','detenido','en-pausa','iniciado'].includes(status);\nconst closed=['cerrado','completado','finalizado'].includes(status);\nconst role=env.get('ROL'),operator=env.get('OPERADOR')?.trim();\nconst dbs=flow.get('dbState')||{};\nconst map={'falla-tt':'tt_alta','falla-robot':'robot',rechazos:'rechazos','lt-baja':'lt_baja',discrepancia:'discrepancia'};\nconst base=!net?'Sin enlace MQTT':!operator||!['Operador','Pruebas'].includes(role)?'Banco en lectura':'';\nconst ready=base||(!state?'Esperando estado vigente':trial?.activo?'Ensayo automático en curso':'');\nconst usable=ready||(!lot?'Esperando lote/actual vigente':!dbs.ok?'Revisar SQLite':'');\nconst idLot=n=>'L1-'+n;\nconst same=lot && dbs.verified===lot.lote;\nconst permissions={\n    load:usable||(stage!==0||state.marcha||!free||dbs.drain?'Requiere E0, paro, lote libre y salida verificada':''),\n    start:usable||(!open||!recipe||stage===null||stage===11||state.falla||state.marcha||!rec||rec.codigo!==recipe||same?'Verificar lote abierto, receta, etapa, paro y ausencia de falla':''),\n    stop:base,\n    reset:ready||(state.marcha?'Requiere paro':''),\n    ack:base||(!state?'Esperando estado':''),\n    lotack:usable||(!same||stage!==11?'Requiere E11 y cierre verificado':''),\n    drain:usable||(!dbs.drain||state.marcha?'Verificar salida en paro':'')\n};\nconst routes={start:'start',stop:'stop',reset:'reset',ack:'ack',load:'cargar-lote',lotack:'lote-ack'};\nfor(const [action,key] of Object.entries(routes)){\n    const o=orders[key];\n    if(o && !o.done && now-o.ts<5000)permissions[action]||='Esperando respuesta';\n}\n\nconst a=msg.action, data=msg.payload;\nif(!Object.hasOwn(permissions,a)||permissions[a]||!Number.isSafeInteger(data?.ts)||now-data.ts>3000||data.ts>now+1000)return null;\nif(a==='drain')return [null,{kind:'drain',confirmId:data.confirmId}];\nif(a==='load' && ![1,2,3].includes(data.receta))return null;\nif(a==='lotack' && data.lote!==lot.lote)return null;\nconst key=routes[a];\nconst payload={v:1,id:msg.autoId||crypto.randomUUID(),ts:now,usuario:operator};\nif(a==='load')payload.receta=data.receta;\norders[key]={...payload,action:key,num:lot?.lote};\nflow.set('orders',orders);\nreturn [{topic:'kuajo/pomar/cajica/linea1/cmd/'+key,payload:JSON.stringify(payload)},null];\n",
+    "outputs": 2,
+    "timeout": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [
+      {
+        "var": "crypto",
+        "module": "node:crypto"
+      }
+    ],
+    "x": 740,
+    "y": 2413,
+    "wires": [
+      [
+        "34245a30136b917c"
+      ],
+      [
+        "b5d16b7d0f15387f"
+      ]
+    ]
+  },
+  {
+    "id": "34245a30136b917c",
+    "type": "link out",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "Publicar",
+    "mode": "link",
+    "links": [
+      "cf952b8a846b718b"
+    ],
+    "x": 956,
+    "y": 2366,
+    "wires": []
+  },
+  {
+    "id": "b5d16b7d0f15387f",
+    "type": "link out",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "Conciliar",
+    "mode": "link",
+    "links": [
+      "1e9a3b6d7aa923a1"
+    ],
+    "x": 956,
+    "y": 2458,
+    "wires": []
+  },
+  {
+    "id": "7c1d62be9552bdd2",
+    "type": "comment",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "4 · Registro persistente",
+    "info": "Clave derivada de Lote_Num. Acuse automático solo en E11 tras COMMIT, relectura y cotejo del registro. Conciliar salida es un registro interno.",
+    "x": 215,
+    "y": 2685,
+    "wires": []
+  },
+  {
+    "id": "0010d293e968c75f",
+    "type": "inject",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "Leer histórico",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": true,
+    "onceDelay": 0.25,
+    "topic": "",
+    "payload": "",
+    "payloadType": "date",
+    "x": 170,
+    "y": 2760,
+    "wires": [
+      [
+        "4193d4775fdac290"
+      ]
+    ]
+  },
+  {
+    "id": "1e9a3b6d7aa923a1",
+    "type": "link in",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "Eventos",
+    "links": [
+      "ea2c6a36eb2fc2e6",
+      "d163b5fd3c2da3c8",
+      "970bdc75b096fa85",
+      "9cc5b8cf5927dda1",
+      "2ba9c96eb1cb2526",
+      "b5d16b7d0f15387f"
+    ],
+    "x": 202,
+    "y": 2830,
+    "wires": [
+      [
+        "4193d4775fdac290"
+      ]
+    ]
+  },
+  {
+    "id": "4193d4775fdac290",
+    "type": "function",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "SQLite · eventos y cierre",
+    "func": "const now=Date.now(), net=flow.get('net')===true;\nconst all=flow.get('samples')||{}, orders=flow.get('orders')||{};\nfunction get(k,ttl=Infinity){\n    const s=all[k];\n    return net && s && s.calidad!=='bad' && now-s.ts<=ttl ? s:null;\n}\nconst state=get('estado',25000), lot=get('lote/actual',6000);\nconst change=k=>state?get(k):null;\nconst rec=change('receta/activa'), trial=change('ensayo');\nconst asRecipe=x=>[1,2,3,'Y1','Y2','Y3'].includes(x)? Number(String(x).replace('Y','')):null;\nconst recipe=asRecipe(lot?.receta);\nconst stage=/^E([0-9]|10|11)$/.test(state?.etapa)?Number(state.etapa.slice(1)):null;\nconst status=lot?.estado?.toLowerCase().trim();\nconst free=['libre','sin-lote','inactivo','reposo','disponible','abortado','finalizado','cerrado','completado','idle'].includes(status);\nconst open=['en-curso','abierto','listo','cargado','pausado','detenido','en-pausa','iniciado'].includes(status);\nconst closed=['cerrado','completado','finalizado'].includes(status);\nconst role=env.get('ROL'),operator=env.get('OPERADOR')?.trim();\nconst dbs=flow.get('dbState')||{};\nconst map={'falla-tt':'tt_alta','falla-robot':'robot',rechazos:'rechazos','lt-baja':'lt_baja',discrepancia:'discrepancia'};\nconst base=!net?'Sin enlace MQTT':!operator||!['Operador','Pruebas'].includes(role)?'Banco en lectura':'';\nconst ready=base||(!state?'Esperando estado vigente':trial?.activo?'Ensayo automático en curso':'');\nconst usable=ready||(!lot?'Esperando lote/actual vigente':!dbs.ok?'Revisar SQLite':'');\nconst idLot=n=>'L1-'+n;\nconst same=lot && dbs.verified===lot.lote;\nconst permissions={\n    load:usable||(stage!==0||state.marcha||!free||dbs.drain?'Requiere E0, paro, lote libre y salida verificada':''),\n    start:usable||(!open||!recipe||stage===null||stage===11||state.falla||state.marcha||!rec||rec.codigo!==recipe||same?'Verificar lote abierto, receta, etapa, paro y ausencia de falla':''),\n    stop:base,\n    reset:ready||(state.marcha?'Requiere paro':''),\n    ack:base||(!state?'Esperando estado':''),\n    lotack:usable||(!same||stage!==11?'Requiere E11 y cierre verificado':''),\n    drain:usable||(!dbs.drain||state.marcha?'Verificar salida en paro':'')\n};\nconst routes={start:'start',stop:'stop',reset:'reset',ack:'ack',load:'cargar-lote',lotack:'lote-ack'};\nfor(const [action,key] of Object.entries(routes)){\n    const o=orders[key];\n    if(o && !o.done && now-o.ts<5000)permissions[action]||='Esperando respuesta';\n}\n\nconst k=msg.kind||'', s=msg.s;\nif(k && !/^(lote\\/|estado|alarmas\\/|u241-paletizado\\/|ack|drain)/.test(k))return null;\nlet db;\ntry{\n    db=new sqlite.DatabaseSync(env.get('DB_FILE'));\n    db.exec(\"CREATE TABLE IF NOT EXISTS lotes (\\n  lote_id TEXT PRIMARY KEY, lote_num INTEGER NOT NULL, receta INTEGER NOT NULL,\\n  operador TEXT, inicio INTEGER, fin INTEGER NOT NULL, buenos INTEGER NOT NULL,\\n  rechazos INTEGER NOT NULL, plan_ms INTEGER, marcha_ms INTEGER, pausa_ms INTEGER,\\n  ciclo_s REAL, disponibilidad REAL, rendimiento REAL, calidad REAL, oee REAL,\\n  cajas_inicio INTEGER, pallets_inicio INTEGER, cajas_cierre INTEGER, pallets_cierre INTEGER,\\n  cajas_salida INTEGER, pallets_salida INTEGER, ack_id TEXT NOT NULL, cobertura TEXT NOT NULL\\n);\\nCREATE TABLE IF NOT EXISTS alarmas (\\n  id INTEGER PRIMARY KEY, codigo TEXT NOT NULL, inicio INTEGER NOT NULL,\\n  lote_id TEXT, ack INTEGER, operador TEXT, cierre INTEGER\\n);\\nCREATE UNIQUE INDEX IF NOT EXISTS activa_unica ON alarmas(codigo) WHERE cierre IS NULL;\\nCREATE TABLE IF NOT EXISTS sesion (id INTEGER PRIMARY KEY CHECK(id=1), datos TEXT NOT NULL);\\n\");\n    db.exec('PRAGMA synchronous=FULL; BEGIN IMMEDIATE');\n    const read=(q,...p)=>db.prepare(q).get(...p);\n    const run=(q,...p)=>db.prepare(q).run(...p);\n    const cache=JSON.parse(read('SELECT datos FROM sesion WHERE id=1')?.datos||'{}');\n    const b=cache.contrato1||{};\n    const boxes=change('u241-paletizado/cajas')?.total??null, pallets=change('u241-paletizado/pallets')?.total??null;\n    if(k.startsWith('alarmas/')){\n        const code=map[k.split('/')[1]];\n        const at=Number.isSafeInteger(s.desde)&&s.desde>0&&s.desde<=s.ts?s.desde:s.ts;\n        if(s.activa) run('INSERT OR IGNORE INTO alarmas(codigo,inicio,lote_id) VALUES(?,?,?)',code,at,lot?idLot(lot.lote):null);\n        else run('UPDATE alarmas SET cierre=? WHERE codigo=? AND cierre IS NULL AND inicio<=?',s.ts,code,s.ts);\n    }\n    if(k==='ack')run('UPDATE alarmas SET ack=?,operador=? WHERE ack IS NULL AND inicio<=?',msg.at,msg.operator,msg.at);\n    const saved=n=>read('SELECT * FROM lotes WHERE lote_id=?',idLot(n));\n    if(k==='lote/iniciado' && !saved(s.lote) && b.active?.num!==s.lote){\n        const rc=asRecipe(s.receta), request=orders['cargar-lote'];\n        const mine=request && request.receta===rc && request.num+1===s.lote && request.accepted!==false && Math.abs(s.ts-request.ts)<30000;\n        b.active={id:idLot(s.lote),num:s.lote,recipe:rc,start:s.ts,ts:s.ts,run:0,\n            valid:!!state,running:state?.marcha===true,boxes,pallets,operator:mine?request.usuario:null,\n            ideal:Number(env.get('CICLO_Y'+rc+'_S'))||null};\n    }\n    const a=b.active;\n    const dt=s?.ts-a?.ts;\n    if(a && k==='estado' && dt>=0){\n        if(dt>25000)a.valid=false;\n        if(a.running)a.run+=dt;\n        a.ts=s.ts; a.running=s.marcha;\n    }\n    if(a && !state)a.valid=false;\n    const abort=k==='lote/abortado';\n    const recover=lot && recipe && (closed || stage===11 && lot.objetivo>0 && lot.procesadas>=lot.objetivo)\n        && lot.procesadas===lot.buenos+lot.rechazos && !saved(lot.lote);\n    const end=abort||k==='lote/cerrado'?s:recover?lot:null;\n    if(end){\n        const n=end.lote, record=saved(n);\n        const active=a?.num===n?a:null;\n        const rc=asRecipe(end.receta)||active?.recipe||(lot?.lote===n?recipe:0)||0;\n        if(record && (record.buenos!==end.buenos||record.rechazos!==end.rechazos||record.receta!==rc))\n            throw Error('Cierre incompatible · revisar Lote_Num '+n);\n        if(!record){\n            const plan=active && end.ts>=active.start ? end.ts-active.start:null;\n            const span=end.ts-active?.ts;\n            const ms=active?.valid && plan!==null && span>=0 && span<=25000 ? active.run+(active.running?span:0):null;\n            const ideal=active?.ideal>0?active.ideal:null,total=end.buenos+end.rechazos;\n            const D=plan>0&&ms!==null?ms/plan:null,R=ms>0&&ideal?total*ideal*1000/ms:null,Q=total?end.buenos/total:null;\n            const O=!abort&&D!==null&&R!==null&&Q!==null?D*R*Q:null;\n            const coverage=abort?'Abortado · '+(end.motivo||''):ms===null?'Tiempo incompleto':!ideal?'Falta ciclo ideal':R>1?'Revisar estándar':'Observado';\n            const args=[idLot(n),n,rc,active?.operator??null,active?.start??null,end.ts,end.buenos,end.rechazos,\n                plan,ms,ms===null?null:plan-ms,ideal,D,R,Q,O,active?.boxes??null,active?.pallets??null,\n                boxes,pallets,null,null,crypto.randomUUID(),coverage];\n            run('INSERT INTO lotes VALUES('+args.map(()=>'?').join(',')+')',...args);\n            if(active)b.active=null;\n            if(!abort && !trial?.activo){\n                const qty=rc===2?4:6;\n                const goal=active?.boxes!=null && end.buenos%qty===0 ? active.boxes+end.buenos/qty:null;\n                b.drain={id:idLot(n),goal};\n            }\n        }\n    }\n    const manual=k==='drain'&&!permissions.drain&&b.drain?.id===msg.confirmId;\n    if(b.drain && (manual||boxes!==null && b.drain.goal===boxes)){\n        run('UPDATE lotes SET cajas_salida=?,pallets_salida=?,cobertura=cobertura||? WHERE lote_id=?',\n            boxes,pallets,manual?' · Salida conciliada por '+operator:'',b.drain.id);\n        b.drain=null;\n    }\n    cache.contrato1=b;\n    run('INSERT OR REPLACE INTO sesion VALUES(1,?)',JSON.stringify(cache));\n    db.exec('COMMIT');\n    const row=lot?saved(lot.lote):null;\n    const verified=row && !row.cobertura.startsWith('Abortado') && row.receta===recipe &&\n        row.buenos===lot.buenos && row.rechazos===lot.rechazos && lot.procesadas===lot.buenos+lot.rechazos ? lot.lote:null;\n    flow.set('dbState',{...b,verified,ok:true,\n        shiftRows:db.prepare('SELECT inicio,fin,receta,buenos,rechazos,marcha_ms FROM lotes WHERE fin>=?').all(now-8*3600000),\n        lots:db.prepare('SELECT * FROM lotes ORDER BY fin DESC LIMIT 20').all(),\n        alarms:db.prepare('SELECT * FROM alarmas ORDER BY cierre IS NULL DESC,inicio DESC LIMIT 40').all()});\n    node.status({fill:'green',shape:'dot',text:'SQLite listo'});\n    if(verified!=null && stage===11 && !ready && orders['lote-ack']?.num!==verified)\n        return {action:'lotack',autoId:row.ack_id,payload:{ts:now,lote:verified}};\n}catch(e){\n    flow.set('dbState',{...dbs,ok:false,error:e.message});\n    node.status({fill:'red',shape:'ring',text:e.message});\n}finally{db?.close()}\nreturn null;\n",
+    "outputs": 1,
+    "timeout": 0,
+    "initialize": "flow.set('dbState',{});",
+    "finalize": "",
+    "libs": [
+      {
+        "var": "sqlite",
+        "module": "node:sqlite"
+      },
+      {
+        "var": "crypto",
+        "module": "node:crypto"
+      }
+    ],
+    "x": 465,
+    "y": 2795,
+    "wires": [
+      [
+        "eea916194b94562a"
+      ]
+    ]
+  },
+  {
+    "id": "eea916194b94562a",
+    "type": "link out",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "Verificado",
+    "mode": "link",
+    "links": [
+      "59b4f654099e18b1"
+    ],
+    "x": 700,
+    "y": 2795,
+    "wires": []
+  },
+  {
+    "id": "7c6ac3961130c2c2",
+    "type": "comment",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "5 · Comandos QoS 1 sin retención",
+    "info": "El puente Node-RED escribe el pulso a 1. El PLC lo borra. La respuesta de escritura se recibe en cmd/+/resp.",
+    "x": 215,
+    "y": 2915,
+    "wires": []
+  },
+  {
+    "id": "cf952b8a846b718b",
+    "type": "link in",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "TX",
+    "links": [
+      "34245a30136b917c"
+    ],
+    "x": 90,
+    "y": 3120,
+    "wires": [
+      [
+        "fbc5abb40c405449"
+      ]
+    ]
+  },
+  {
+    "id": "fbc5abb40c405449",
+    "type": "switch",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "Destino",
+    "property": "topic",
+    "propertyType": "msg",
+    "rules": [
+      {
+        "t": "eq",
+        "v": "kuajo/pomar/cajica/linea1/cmd/start",
+        "vt": "str"
+      },
+      {
+        "t": "eq",
+        "v": "kuajo/pomar/cajica/linea1/cmd/stop",
+        "vt": "str"
+      },
+      {
+        "t": "eq",
+        "v": "kuajo/pomar/cajica/linea1/cmd/reset",
+        "vt": "str"
+      },
+      {
+        "t": "eq",
+        "v": "kuajo/pomar/cajica/linea1/cmd/ack",
+        "vt": "str"
+      },
+      {
+        "t": "eq",
+        "v": "kuajo/pomar/cajica/linea1/cmd/cargar-lote",
+        "vt": "str"
+      },
+      {
+        "t": "eq",
+        "v": "kuajo/pomar/cajica/linea1/cmd/lote-ack",
+        "vt": "str"
+      }
+    ],
+    "checkall": "false",
+    "repair": false,
+    "outputs": 6,
+    "x": 270,
+    "y": 3120,
+    "wires": [
+      [
+        "44d7c193071432a3",
+        "812aab6095d861c1"
+      ],
+      [
+        "a658f98b601f69eb",
+        "812aab6095d861c1"
+      ],
+      [
+        "29027e553d44db6b",
+        "812aab6095d861c1"
+      ],
+      [
+        "26683036b4f1783e",
+        "812aab6095d861c1"
+      ],
+      [
+        "ca1d5606b1421339",
+        "812aab6095d861c1"
+      ],
+      [
+        "9b08d7afdeac9859",
+        "812aab6095d861c1"
+      ]
+    ]
+  },
+  {
+    "id": "44d7c193071432a3",
+    "type": "mqtt out",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "cmd/start",
+    "topic": "kuajo/pomar/cajica/linea1/cmd/start",
+    "qos": "0",
+    "retain": "false",
+    "broker": "4fadb8f5037e229d",
+    "x": 580,
+    "y": 2975,
+    "wires": []
+  },
+  {
+    "id": "a658f98b601f69eb",
+    "type": "mqtt out",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "cmd/stop",
+    "topic": "kuajo/pomar/cajica/linea1/cmd/stop",
+    "qos": "0",
+    "retain": "false",
+    "broker": "4fadb8f5037e229d",
+    "x": 580,
+    "y": 3037,
+    "wires": []
+  },
+  {
+    "id": "29027e553d44db6b",
+    "type": "mqtt out",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "cmd/reset",
+    "topic": "kuajo/pomar/cajica/linea1/cmd/reset",
+    "qos": "0",
+    "retain": "false",
+    "broker": "4fadb8f5037e229d",
+    "x": 580,
+    "y": 3099,
+    "wires": []
+  },
+  {
+    "id": "26683036b4f1783e",
+    "type": "mqtt out",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "cmd/ack",
+    "topic": "kuajo/pomar/cajica/linea1/cmd/ack",
+    "qos": "0",
+    "retain": "false",
+    "broker": "4fadb8f5037e229d",
+    "x": 580,
+    "y": 3161,
+    "wires": []
+  },
+  {
+    "id": "ca1d5606b1421339",
+    "type": "mqtt out",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "cmd/cargar-lote",
+    "topic": "kuajo/pomar/cajica/linea1/cmd/cargar-lote",
+    "qos": "0",
+    "retain": "false",
+    "broker": "4fadb8f5037e229d",
+    "x": 580,
+    "y": 3223,
+    "wires": []
+  },
+  {
+    "id": "9b08d7afdeac9859",
+    "type": "mqtt out",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "cmd/lote-ack",
+    "topic": "kuajo/pomar/cajica/linea1/cmd/lote-ack",
+    "qos": "0",
+    "retain": "false",
+    "broker": "4fadb8f5037e229d",
+    "x": 580,
+    "y": 3285,
+    "wires": []
+  },
+  {
+    "id": "812aab6095d861c1",
+    "type": "debug",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "debugTX",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "true",
+    "targetType": "full",
+    "x": 565,
+    "y": 3360,
+    "wires": []
+  },
+  {
+    "id": "214d3589af1bdbda",
+    "type": "link out",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "Produccion validada al MES",
+    "mode": "link",
+    "links": [
+      "5d4eab35a7285bd0"
+    ],
+    "x": 810,
+    "y": 220,
+    "wires": []
+  },
+  {
+    "id": "5d4eab35a7285bd0",
+    "type": "link in",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "Estado P1 validado",
+    "links": [
+      "214d3589af1bdbda"
+    ],
+    "x": 85,
+    "y": 3640,
+    "wires": [
+      [
+        "0960672847a1ab15"
+      ]
+    ]
+  },
+  {
+    "id": "2dca3c5d4f8f2c48",
+    "type": "comment",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "6 · P3 → Kuajo MES por HTTPS",
+    "info": "Eventos del contrato 1. MES_BRIDGE_URL y MES_BRIDGE_TOKEN en el entorno. Cola en DB_FILE + .contrato1.mes.sqlite.",
+    "x": 150,
+    "y": 3460,
+    "wires": []
+  },
+  {
+    "id": "0960672847a1ab15",
+    "type": "function",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "Traducir estado → telemetry / batch",
+    "func": "function openQueue() {\n    const file = env.get('DB_FILE');\n    if (!file) throw Error('Falta DB_FILE');\n    const db = new sqlite.DatabaseSync(file+'.contrato1.mes.sqlite');\n    db.exec(`PRAGMA busy_timeout=1000;\n        CREATE TABLE IF NOT EXISTS mes_tracker (id INTEGER PRIMARY KEY, data TEXT NOT NULL);\n        CREATE TABLE IF NOT EXISTS mes_finished (identity TEXT PRIMARY KEY);\n        CREATE TABLE IF NOT EXISTS mes_queue (\n            seq INTEGER PRIMARY KEY AUTOINCREMENT, id TEXT UNIQUE NOT NULL,\n            body TEXT NOT NULL, kind TEXT NOT NULL, at INTEGER NOT NULL,\n            attempts INTEGER NOT NULL DEFAULT 0, due INTEGER NOT NULL DEFAULT 0,\n            blocked TEXT);\n    `);\n    return db;\n}\n\n\nconst {kind, s} = msg;\nif (!['estado','lote/iniciado','lote/cerrado','lote/abortado'].includes(kind) ||\n    !s || Math.abs(Date.now()-s.ts)>30000) return null;\nlet db;\ntry {\n    db=openQueue();\n    db.exec('BEGIN IMMEDIATE');\n    const row=db.prepare('SELECT data FROM mes_tracker WHERE id=1').get();\n    const state=JSON.parse(row?.data || '{\"lot\":null,\"lastTel\":0}');\n    const append=(type,unit,fields)=>{\n        const body={v:1,id:'p3-'+crypto.randomUUID(),at:s.ts,type,unit,...fields};\n        db.prepare('INSERT INTO mes_queue(id,body,kind,at) VALUES(?,?,?,?)')\n          .run(body.id,JSON.stringify(body),type,s.ts);\n    };\n    let lot=state.lot;\n    if(kind==='lote/iniciado'){\n        if(db.prepare('SELECT 1 FROM mes_finished WHERE identity=?').get(String(s.lote)))return null;\n        if(lot && lot.num!==s.lote)throw Error('Falta cierre del lote '+lot.num);\n        if(lot)return null;\n        const recipe='Y'+String(s.receta).replace(/^Y/,'');\n        state.lot={num:s.lote,at:s.ts,unit:recipe==='Y3'?'U-233':'U-232',held:false};\n        append('batch',state.lot.unit,{event:'started',recipe,...(Number.isInteger(s.objetivo)&&s.objetivo>0?{target:s.objetivo}:{})});\n    }else if(kind==='estado'){\n        if(s.ts<=state.lastState)return null;\n        state.lastState=s.ts;\n        if(lot && s.ts>=lot.at){\n            const running=s.marcha&&!s.falla;\n            lot.stopSince=running?null:(lot.stopSince??s.ts);\n            if(!running && !lot.held && s.ts-lot.stopSince>=3000){\n                append('batch',lot.unit,{event:'held',reason:s.falla?'Falla del PLC':'Linea detenida'});\n                lot.held=true;\n            }else if(running && lot.held){\n                append('batch',lot.unit,{event:'resumed'}); lot.held=false;\n            }\n        }\n        if(s.ts-state.lastTel>=2000){\n            const samples=flow.get('samples')||{};\n            const actual=samples['lote/actual'];\n            const fresh=(x,ms)=>x && x.calidad!=='bad' && Math.abs(x.ts-s.ts)<=ms;\n            const fields={status:s.falla?'down':s.marcha?'running':'available'};\n            if(lot && fresh(actual,6000) && actual.lote===lot.num)\n                Object.assign(fields,{good:actual.buenos,scrap:actual.rechazos});\n            const temp=samples['u226-pulmon/temperatura'],weight=samples['u234-inspeccion/peso'];\n            if(fresh(temp,6000)&&temp.valor>=-100&&temp.valor<=300) fields.temperature=temp.valor;\n            if(fresh(weight,2000)&&weight.valor>0&&weight.valor<=1000000) fields.weight=weight.valor;\n            append('telemetry',lot?.unit||(s.linea==='botellas'?'U-233':'U-232'),fields);\n            state.lastTel=s.ts;\n        }\n    }else{\n        if(db.prepare('SELECT 1 FROM mes_finished WHERE identity=?').get(String(s.lote)))return null;\n        if(!lot || lot.num!==s.lote || s.ts<lot.at)throw Error('Cierre sin inicio correspondiente: '+s.lote);\n        const aborted=kind==='lote/abortado';\n        append('batch',lot.unit,{event:aborted?'aborted':'completed',good:s.buenos,scrap:s.rechazos,\n            ...(aborted?{reason:String(s.motivo||'Abortado por PLC').slice(0,160)}:{})});\n        db.prepare('INSERT INTO mes_finished VALUES(?)').run(String(s.lote));\n        state.lot=null;\n    }\n    db.prepare('INSERT OR REPLACE INTO mes_tracker VALUES(1,?)').run(JSON.stringify(state));\n    db.exec('COMMIT');\n    return {topic:'next'};\n}catch(e){\n    node.status({fill:'red',shape:'ring',text:'Revisar secuencia MES'});\n    node.error(e.message,{payload:kind});return null;\n}finally{db?.close();}\n",
+    "outputs": 1,
+    "timeout": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [
+      {
+        "var": "sqlite",
+        "module": "node:sqlite"
+      },
+      {
+        "var": "crypto",
+        "module": "node:crypto"
+      }
+    ],
+    "x": 320,
+    "y": 3640,
+    "wires": [
+      [
+        "2c8fc85d14818991"
+      ]
+    ]
+  },
+  {
+    "id": "f698a6f0a24cc2ed",
+    "type": "inject",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "Revisar cola · 1 s",
+    "props": [
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "1",
+    "crontab": "",
+    "once": true,
+    "onceDelay": 1,
+    "topic": "tick",
+    "x": 250,
+    "y": 3820,
+    "wires": [
+      [
+        "2c8fc85d14818991"
+      ]
+    ]
+  },
+  {
+    "id": "a4c29fedc7184579",
+    "type": "inject",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "Reintentar pendiente",
+    "props": [
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 1,
+    "topic": "retry",
+    "x": 250,
+    "y": 3900,
+    "wires": [
+      [
+        "2c8fc85d14818991"
+      ]
+    ]
+  },
+  {
+    "id": "2c8fc85d14818991",
+    "type": "function",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "SQLite · cola ordenada",
+    "func": "function openQueue() {\n    const file = env.get('DB_FILE');\n    if (!file) throw Error('Falta DB_FILE');\n    const db = new sqlite.DatabaseSync(file+'.contrato1.mes.sqlite');\n    db.exec(`PRAGMA busy_timeout=1000;\n        CREATE TABLE IF NOT EXISTS mes_tracker (id INTEGER PRIMARY KEY, data TEXT NOT NULL);\n        CREATE TABLE IF NOT EXISTS mes_finished (identity TEXT PRIMARY KEY);\n        CREATE TABLE IF NOT EXISTS mes_queue (\n            seq INTEGER PRIMARY KEY AUTOINCREMENT, id TEXT UNIQUE NOT NULL,\n            body TEXT NOT NULL, kind TEXT NOT NULL, at INTEGER NOT NULL,\n            attempts INTEGER NOT NULL DEFAULT 0, due INTEGER NOT NULL DEFAULT 0,\n            blocked TEXT);\n    `);\n    return db;\n}\n\n\nlet db;\ntry {\n    db=openQueue();\n    db.exec('BEGIN IMMEDIATE');\n    const first=()=>db.prepare('SELECT * FROM mes_queue ORDER BY seq LIMIT 1').get();\n    const now=Date.now();\n    let row=first(), status=msg.delivery;\n    const flight=context.get('flight');\n    if(status && row?.id===status.id && flight?.attempt===status.attempt){\n        if(status.ok){\n            db.prepare('DELETE FROM mes_queue WHERE seq=?').run(row.seq);\n        }else{\n            const blocked=status.permanent || (row.kind==='batch' && now-row.at>=30000);\n            const wait=Math.min(4000,1000*2**Math.min(2,row.attempts-1));\n            db.prepare('UPDATE mes_queue SET blocked=?, due=? WHERE seq=?')\n                .run(blocked?status.info:null,now+wait,row.seq);\n        }\n        context.set('flight',null);\n        row=first();\n    }else if(flight && now<flight.until)return null;\n    // Los eventos batch nunca se purgan. Solo se retira telemetría fuera de ventana.\n    const stale=db.prepare(\"DELETE FROM mes_queue WHERE kind='telemetry' AND at<?\").run(now-30000).changes;\n    if(stale)node.warn('MES · telemetría vencida: '+stale);\n    row=first();\n    let outgoing=null;\n    const configured=env.get('MES_BRIDGE_URL') && env.get('MES_BRIDGE_TOKEN');\n    const retry=msg.topic==='retry';\n    if(!configured){\n        node.status({fill:'red',shape:'ring',text:'Configurar MES_BRIDGE_URL y MES_BRIDGE_TOKEN'});\n    }else if(!row){\n        node.status({fill:'green',shape:'dot',text:'Cola al día'});\n    }else if(row.blocked&&!retry){\n        node.status({fill:'red',shape:'ring',text:'Conciliar '+row.kind+' · '+row.blocked});\n    }else if(now>=row.due||retry){\n        const attempt=row.attempts+1;\n        db.prepare(\"UPDATE mes_queue SET blocked=NULL, attempts=? WHERE seq=?\").run(attempt,row.seq);\n        outgoing={payload:JSON.parse(row.body),attempt};\n        node.status({fill:'blue',shape:'dot',text:row.kind+' · intento '+attempt});\n    }else node.status({fill:'yellow',shape:'ring',text:'Esperando reintento'});\n    db.exec('COMMIT');\n    if(outgoing)context.set('flight',{attempt:outgoing.attempt,until:now+9000});\n    return outgoing;\n}catch(e){\n    node.status({fill:'red',shape:'ring',text:'Fallo SQLite MES'});\n    node.error('MES · '+e.message,{payload:'Comprobar DB_FILE'});\n    return null;\n}finally{db?.close();}\n",
+    "outputs": 1,
+    "timeout": 0,
+    "initialize": "context.set('flight',null);",
+    "finalize": "",
+    "libs": [
+      {
+        "var": "sqlite",
+        "module": "node:sqlite"
+      }
+    ],
+    "x": 690,
+    "y": 3680,
+    "wires": [
+      [
+        "54b251852c27e0e1",
+        "6e1396bc7cb97313"
+      ]
+    ]
+  },
+  {
+    "id": "54b251852c27e0e1",
+    "type": "function",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "POST HTTPS · MES",
+    "func": "const event=msg.payload, endpoint='/mes/api/v1/integrations/node-red/events';\nlet completed=false,timer,request;\nfunction finish(ok,info,permanent=false){\n    if(completed)return;\n    completed=true;clearTimeout(timer);\n    const delivery={id:event.id,attempt:msg.attempt,ok,info,permanent};\n    node.status({fill:ok?'green':'red',shape:ok?'dot':'ring',text:info+' · '+(event.event||event.type)});\n    node.send([{delivery},ok?null:{payload:{...delivery,type:event.type,event:event.event,at:event.at}}]);\n    node.done();\n}\ntry{\n    const url=new urlTools.URL(env.get('MES_BRIDGE_URL'));\n    const token=env.get('MES_BRIDGE_TOKEN');\n    if(url.protocol!=='https:' || url.username || url.password || url.hash || url.search ||\n        !['/',endpoint,endpoint+'/'].includes(url.pathname) || !token){\n        finish(false,'Revisar URL HTTPS o token',true);\n        return;\n    }\n    url.pathname=endpoint;\n    const body=JSON.stringify(event);\n    request=https.request(url,{method:'POST',rejectUnauthorized:true,headers:{\n        'Authorization':'Bearer '+token,'Content-Type':'application/json','Content-Length':Buffer.byteLength(body)\n    }},res=>{\n        const code=res.statusCode;\n        let result='';\n        res.setEncoding('utf8');\n        res.on('data',part=>{if(result.length<8192)result+=part});\n        res.on('error',()=>finish(false,'Respuesta interrumpida'));\n        res.on('end',()=>{\n            if(code<200||code>=300){\n                finish(false,'HTTP '+code,code<500 && ![408,425,429].includes(code));\n                return;\n            }\n            let reply;\n            try{reply=JSON.parse(result)}catch{}\n            if(reply?.duplicate===true)finish(true,'Duplicado confirmado');\n            else if(reply?.accepted===true){\n                if(reply.counts)node.warn('MES aceptó telemetría pero no imputó el conteo · '+event.id);\n                finish(true,'Aceptado');\n            }else if(event.type==='telemetry' && reply?.stale===true){\n                node.warn('MES · telemetría antigua '+event.id);\n                finish(true,'Telemetría superada');\n            }else finish(false,'Respuesta sin confirmación');\n        });\n    });\n    timer=setTimeout(()=>{request.destroy();finish(false,'Tiempo agotado')},5000);\n    request.on('error',e=>finish(false,e.code||'Error de red'));\n    request.end(body);\n}catch{\n    finish(false,'Configuración HTTPS inválida',true);\n}\nreturn;\n",
+    "outputs": 2,
+    "timeout": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [
+      {
+        "var": "https",
+        "module": "node:https"
+      },
+      {
+        "var": "urlTools",
+        "module": "node:url"
+      }
+    ],
+    "x": 1080,
+    "y": 3680,
+    "wires": [
+      [
+        "185cfe4c203af80e"
+      ],
+      [
+        "396735f221aab6d1"
+      ]
+    ]
+  },
+  {
+    "id": "185cfe4c203af80e",
+    "type": "link out",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "Resultado → cola",
+    "mode": "link",
+    "links": [
+      "7105a521347cd530"
+    ],
+    "x": 1280,
+    "y": 3640,
+    "wires": []
+  },
+  {
+    "id": "7105a521347cd530",
+    "type": "link in",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "Resultado HTTPS",
+    "links": [
+      "185cfe4c203af80e"
+    ],
+    "x": 435,
+    "y": 3940,
+    "wires": [
+      [
+        "2c8fc85d14818991"
+      ]
+    ]
+  },
+  {
+    "id": "6e1396bc7cb97313",
+    "type": "debug",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "MES · envío",
+    "active": false,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 1075,
+    "y": 3590,
+    "wires": []
+  },
+  {
+    "id": "396735f221aab6d1",
+    "type": "debug",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "MES · error de entrega",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 1370,
+    "y": 3730,
+    "wires": []
+  },
+  {
+    "id": "e7d3a3da715ab512",
+    "type": "mqtt in",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "P2 · Deltas U-242",
+    "topic": "kuajo/l1/v3/robot/estado",
+    "qos": "0",
+    "datatype": "utf8",
+    "broker": "4fadb8f5037e229d",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 190,
+    "y": 3600,
+    "wires": [
+      [
+        "998deabecf12ac52"
+      ]
+    ]
+  },
+  {
+    "id": "998deabecf12ac52",
+    "z": "bb3c62d9c8d47ba1",
+    "type": "function",
+    "name": "Estado de celda y selección de delta",
+    "x": 520,
+    "y": 3600,
+    "outputs": 0,
+    "wires": [],
+    "libs": [],
+    "func": "let p;\ntry {p=JSON.parse(msg.payload)} catch {return null}\nif(msg.retain || !Number.isSafeInteger(p?.ts) || Math.abs(Date.now()-p.ts)>3000)return null;\nconst prior=flow.get('deltaP2');\nif(prior && prior.at>=p.ts)return null;\nflow.set('deltaP2',{at:p.ts,sel:p.disponible===true && p.p1_al_dia===true && [1,2].includes(p.delta_activo)?p.delta_activo:null,\n estado:p.disponible!==true?'Sin enlace ABB':p.falla===true?'Falla':p.en_ciclo===true?'En ciclo':p.en_ciclo===false?'Fuera de ciclo':'Sin dato'});\nreturn null;"
+  },
+  {
+    "id": "61c821311162db10",
+    "type": "inject",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "Consultar órdenes MES cada 5 s",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "5",
+    "crontab": "",
+    "once": true,
+    "onceDelay": 1,
+    "topic": "",
+    "payload": "",
+    "payloadType": "date",
+    "x": 235,
+    "y": 4140,
+    "wires": [
+      [
+        "61c821311162db11"
+      ]
+    ]
+  },
+  {
+    "id": "61c821311162db11",
+    "type": "function",
+    "z": "bb3c62d9c8d47ba1",
+    "name": "GET HTTPS · cola de órdenes MES",
+    "func": "if (context.get('busy')) return null;\nconst finish=(face,error,orders=[])=>{\n    flow.set('mesDispatch',{at:Date.now(),error,orders});\n    node.status({fill:face,shape:'dot',text:error || orders.length+' órdenes liberadas'});\n};\nlet url;\nconst token=env.get('MES_BRIDGE_TOKEN');\ntry {\n    url = new urlTools.URL(env.get('MES_BRIDGE_URL'));\n    const match=/^(\\/mes)?(?:\\/api\\/v1\\/integrations\\/node-red\\/(?:events|orders))?\\/?$/.exec(url.pathname);\n    if (!match || url.protocol!=='https:' || url.username || url.password || url.search || url.hash || !token)\n        throw Error('Configuración del puente MES inválida');\n    url.pathname=(match[1] || (url.hostname.endsWith('.alwaysdata.net') ? '/mes' : ''))+'/api/v1/integrations/node-red/orders';\n} catch { finish('red','Revisar MES_BRIDGE_URL y MES_BRIDGE_TOKEN'); return null; }\ncontext.set('busy',true);\nlet done=false;\nconst complete=(error,orders)=>{\n    if(done)return;\n    done=true; context.set('busy',false);\n    finish(error?'red':'green',error,orders); node.done();\n};\ntry {\n    const req=https.get(url,{rejectUnauthorized:true,headers:{Authorization:'Bearer '+token,Accept:'application/json'}},res=>{\n        let body='';\n        res.setEncoding('utf8');\n        res.on('data',chunk=>{\n            body+=chunk;\n            if(body.length>1048576){complete('Respuesta de despacho demasiado grande');req.destroy();}\n        });\n        res.on('error',()=>complete('Respuesta MES interrumpida'));\n        res.on('end',()=>{\n            if(res.statusCode!==200){complete('Consulta MES · HTTP '+res.statusCode);return;}\n            try {\n                const data=JSON.parse(body);\n                if(!Array.isArray(data)) throw Error('Respuesta inválida');\n                const seen=new Set();\n                const orders=data.filter(row=>row.status==='released').map(row=>{\n                    const sizes={1:12,2:8,3:12};\n                    if(!Object.hasOwn(sizes,row.plcRecipe)) throw Error('Receta inválida');\n                    const key=row.unit+'|'+row.recipe, first=!seen.has(key);\n                    seen.add(key);\n                    return {id:row.id,external_id:row.external_id,unit:row.unit,recipe:row.recipe,\n                        plcRecipe:row.plcRecipe,target:row.target,plcLotSize:row.plcLotSize ?? sizes[row.plcRecipe],first};\n                });\n                complete(null,orders);\n            } catch {complete('Respuesta de despacho MES inválida');}\n        });\n    });\n    req.setTimeout(4500,()=>{complete('Tiempo de espera agotado');req.destroy();});\n    req.on('error',()=>complete('Sin conexión con el MES'));\n} catch {complete('No se pudo consultar el MES');}\nreturn;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [
+      {
+        "var": "https",
+        "module": "node:https"
+      },
+      {
+        "var": "urlTools",
+        "module": "node:url"
+      }
+    ],
+    "x": 520,
+    "y": 4140,
+    "wires": [
+      []
+    ]
+  }
+]

@@ -24,3 +24,9 @@ NODEJS_VERSION=26 node --env-file=/home/TU-CUENTA/.kuajo/alwaysdata.env deploy/a
 Verifica `/mes/api/v1/health`, `/erp/api/v1/health` y el inicio de sesión en `/mes/` y `/erp/`. El proxy de alwaysdata termina TLS y establece la cabecera de protocolo. El proceso Node está destinado al servidor de sitios administrado por alwaysdata.
 
 Para P3 configura `MES_BRIDGE_URL=https://TU-CUENTA.alwaysdata.net/mes/api/v1/integrations/node-red/events` y el `MES_BRIDGE_TOKEN` generado en el servidor. Comparte el token solo con P3. El token ERP–MES se conserva en el servidor y su API de integración queda interna.
+
+## Despacho al SCADA P3
+
+Importa mes/integrations/Kuajo_P3_Deltas_Enlace_MES.json en Node-RED de P3 como sustituto del flujo Deltas. Activa una sola copia para evitar duplicar suscripciones y eventos. Conserva el broker del banco y las dos variables de entorno de P3. El flujo consulta cada 5 segundos el endpoint autenticado /mes/api/v1/integrations/node-red/orders.
+
+En **Operación → Órdenes liberadas del MES**, confirma la referencia del ERP y selecciona la receta de la primera orden de esa receta y unidad. Comprueba que el objetivo coincida con un lote del PLC (Y1/Y3: 12, Y2: 8). La carga y el arranque se solicitan desde los mandos existentes del SCADA. El MES atribuye el evento de inicio a la primera orden compatible que esté liberada. El estado de la cola queda visible en P3 si la consulta falla.
