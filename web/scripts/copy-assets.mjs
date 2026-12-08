@@ -22,7 +22,6 @@ const descargas = [
   'Planeacion_PM4R_Kuajo_Pomar.xlsx',
   'Planeacion_PM4R_Kuajo_Pomar_Final.xlsx',
   'Seleccion_Robots_Kuajo.xlsx',
-  'Guion_Sustentacion_Kuajo_APM_2026-2.pdf',
   'Sustentacion_Final_Kuajo_APM_2026-2.html',
   'Informe_Tecnico_Simulacion_Kuajo_Tecnomatix.pdf',
   'Kuajo_Analisis_Tecnomatix_Detallado.xlsx',

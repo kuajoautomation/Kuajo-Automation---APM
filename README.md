@@ -724,7 +724,7 @@ Ejemplos de instrucciones usadas con IA están en [`11_aprendizaje/prompts`](11_
 | **Anexo B · Figuras en A3** | [PDF](13_informes/Anexo_B_Figuras_A3.pdf) | 12 figuras técnicas vectoriales |
 | **Anexo C · Líneas 2 y 3** | [Word](13_informes/Anexo_C_Lineas_2_y_3.docx) | Quesos y UHT |
 | **Anexo D · Simulador en Python** | [`sim.py`](04_produccion/simulacion/sim.py) | Antecedente de la simulación |
-| **Presentación final** | [HTML](14_presentacion/Sustentacion_Final_Kuajo_APM_2026-2.html) · [Guion (PDF)](14_presentacion/Guion_Sustentacion_Kuajo_APM_2026-2.pdf) | 59 diapositivas con medios (descarga la carpeta `14_presentacion/` y abre el HTML) |
+| **Presentación final** | [HTML](14_presentacion/Sustentacion_Final_Kuajo_APM_2026-2.html) | 59 diapositivas con medios (descarga la carpeta `14_presentacion/` y abre el HTML) |
 | **Presentación intermedia** | [HTML](14_presentacion/Sustentacion_Kuajo_APM_2026-2.html) | Entrega del 12 de octubre |
 | **Guías técnicas** | [Arranque NX–PLC](GUIA_ARRANQUE_NX_PLC.md) · [`15_guias/`](15_guias) | Implementación V3, línea digital y NX paso a paso |
 | **Contrato de señales y tópicos** | [PDF](mes/integrations/Contrato_Senales_Topicos_Kuajo_L1.pdf) | Intercambio de datos del demostrador |
@@ -755,7 +755,7 @@ Kuajo-Automation---APM/
 ├── 11_aprendizaje/    Análisis y reflexión del aprendizaje, uso de IA y prompts
 ├── 12_tecnomatix/     Modelos de Plant Simulation, informe técnico y análisis de corridas
 ├── 13_informes/       Informe final, informe de avance y anexos B y C
-├── 14_presentacion/   Presentación final e intermedia, guion, intro, outro y media/
+├── 14_presentacion/   Presentación final e intermedia, intro, outro y media/
 ├── 15_guias/          Guías de implementación, línea digital y NX paso a paso
 ├── 16_gestion/        Auditoría interna y fotos del equipo
 │

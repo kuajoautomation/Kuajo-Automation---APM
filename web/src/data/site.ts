@@ -599,7 +599,6 @@ export const downloads = [
   { k: 'Resultados corregidos de las réplicas', f: 'descargas/Analisis_replicas_Tecnomatix_OEE_CORREGIDO.xlsx', n: 'Estadísticas y metodología del OEE' },
   { k: 'Selección y dimensionamiento de robots', f: 'descargas/Seleccion_Robots_Kuajo.xlsx', n: 'Alternativas, cargas, alcance y fichas técnicas' },
   { k: 'Análisis y reflexión sobre el proceso de aprendizaje (PDF)', f: 'descargas/Reflexiones_Kuajo_APM_2026-2.pdf', n: 'Reflexión grupal, reflexiones individuales y uso de IA generativa' },
-  { k: 'Guion de referencia de la sustentación', f: 'descargas/Guion_Sustentacion_Kuajo_APM_2026-2.pdf', n: 'Secuencia de exposición' },
   { k: 'Guía de implementación V3', f: 'descargas/Guia_Implementacion_Kuajo_V3.pdf', n: 'Configuración e integración del banco' },
   { k: 'Guía de la línea digital', f: 'descargas/Guia_Linea_Digital_Kuajo_APM_2026-2.pdf', n: 'Gemelo digital y prueba de la línea' },
   { k: 'Contrato de señales y tópicos', f: 'descargas/Contrato_Senales_Topicos_Kuajo_L1.pdf', n: 'Intercambio de datos del demostrador' },

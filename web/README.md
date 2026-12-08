@@ -2,7 +2,7 @@
 
 # Kuajo Automation · sitio web
 
-Propuesta de transformación digital industrial (proceso → PLC → SCADA → MES → SAP, ISA-95 e ISA-88) para la línea de yogures de Lácteos Pomar en Cajicá. Proyecto integrador del curso Automatización de Procesos de Manufactura 2026-2, Universidad Nacional de Colombia. Contenido del informe versión B (11/10/2026) y de sus anexos A a D, alineado con la presentación y el guion del video de la entrega intermedia (12/10/2026).
+Propuesta de transformación digital industrial (proceso → PLC → SCADA → MES → SAP, ISA-95 e ISA-88) para la línea de yogures de Lácteos Pomar en Cajicá. Proyecto integrador del curso Automatización de Procesos de Manufactura 2026-2, Universidad Nacional de Colombia. Contenido del informe versión B (11/10/2026) y de sus anexos A a D, alineado con la presentación y el video de la entrega intermedia (12/10/2026).
 
 > Caso académico. Lácteos Pomar es una empresa real usada como referencia de escala y portafolio; los problemas, indicadores y datos operativos son supuestos del curso.
 >
@@ -35,8 +35,8 @@ Propuesta de transformación digital industrial (proceso → PLC → SCADA → M
 | 13 | KA-EVA | Indicadores de Pomar, crédito rotativo y detalle plegable (sensibilidad, PyG y flujo mensual de Kuajo) · cifras preliminares | §13.9–13.11, Resumen_Estimaciones_Kuajo.xlsx |
 | 14 | KA-OFE | Oferta comercial KA-OF-2026-001 · precio estimado | §14 |
 | 15 | KA-LIN | Líneas 2 y 3 y planta completa · referencia preliminar ±30 % | §8–9, anexo C |
-| 16 | KA-CON | Conclusiones · cálculos preliminares | Guion del video |
-| 17 | KA-APR | Trabajo en equipo: forma de trabajo, hitos y compromisos | §15, guion del video |
+| 16 | KA-CON | Conclusiones · cálculos preliminares | Video |
+| 17 | KA-APR | Trabajo en equipo: forma de trabajo, hitos y compromisos | §15, video |
 | 18 | KA-DES | Descargas y 44 fuentes | Anexos |
 
 ## Estructura
