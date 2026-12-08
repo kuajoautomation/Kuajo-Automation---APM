@@ -1,0 +1,625 @@
+[
+    {
+        "id": "a7cd4d9db26d21a2",
+        "type": "tab",
+        "label": "P2 · Celda ABB",
+        "disabled": false,
+        "info": "Node-RED P2 (RobotStudio). Contrato de señales v1.0 y Guía V3. Prefijo kuajo/l1/v3."
+    },
+    {
+        "id": "409d1e64b60062e4",
+        "type": "inject",
+        "z": "a7cd4d9db26d21a2",
+        "name": "Al iniciar",
+        "props": [],
+        "repeat": "",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "0.1",
+        "topic": "",
+        "x": 130,
+        "y": 60,
+        "wires": [
+            [
+                "26695fd909091fac"
+            ]
+        ]
+    },
+    {
+        "id": "26695fd909091fac",
+        "type": "function",
+        "z": "a7cd4d9db26d21a2",
+        "name": "Configuración P2",
+        "func": "\n// ===== Configuración de P2 (ajustar aquí) =====\nflow.set('cfg', {\n    prefijo: 'kuajo/l1/v3/',                // prefijo común de la guía V3\n    ns: 'ns=3;s=',                          // espacio de nombres del IoT Gateway\n    alias: {                                // alias de cada controlador en el IoT Gateway\n        1: 'PC-DAVID_U242_Delta1',          // delta de vasos (Y1, Y2)\n        2: 'PC-DAVID_U242_Delta2'           // delta de botellas (Y3)\n    },\n    modo: 'rapid',                          // 'rapid' = variables PERS (ruta probada) · 'io' = señales de E/S\n    rutaRapid: '/RAPID/T_ROB1/Kuajo_P2/',   // ruta de las variables PERS del módulo\n    ruta: '/IO_System/IO_Signals/',         // ruta de las señales (solo modo 'io')\n    tipoNum: 'Float',                       // tipo OPC UA de un num de RAPID (verificar con browse)\n    maxEdadMs: 3000,                        // descartar pedidos y comandos más viejos (0 = no revisar)\n    retardoSolMs: 150,                      // espera entre escribir receta/marcha y subir di_SolPick\n    snapshotMs: 200,                        // espera tras el flanco de PickOk para leer CajaLlena\n    pulsoMs: 300,                           // duración de los pulsos de sistema\n    usarSeg: false,                         // true = puerta y cortina llegan por robot/seg\n    requiereStart:false                     // true = el ABB solo acepta pedidos después de START (robot/cmd)\n});\nflow.set('st', null);\nnode.status({fill:'green', shape:'dot', text:'configurado'});\nreturn null;\n",
+        "outputs": 0,
+        "x": 340,
+        "y": 60,
+        "wires": []
+    },
+    {
+        "id": "ca6b81a64f10552c",
+        "type": "inject",
+        "z": "a7cd4d9db26d21a2",
+        "name": "Suscribir (3 s)",
+        "props": [],
+        "repeat": "",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "3",
+        "topic": "",
+        "x": 140,
+        "y": 120,
+        "wires": [
+            [
+                "a1ae7162702d882f"
+            ]
+        ]
+    },
+    {
+        "id": "a1ae7162702d882f",
+        "type": "function",
+        "z": "a7cd4d9db26d21a2",
+        "name": "Señales del ABB",
+        "func": "\n// Crea una suscripción por señal de salida de cada delta\nconst C = flow.get('cfg');\nconst sigs = ['do_PickOk', 'do_CajaLlena', 'do_EnCiclo', 'do_Falla'];\nconst RAP = { do_PickOk: 'bNR_PickOk', do_CajaLlena: 'bNR_CajaLlena', do_EnCiclo: 'bNR_EnCiclo', do_Falla: 'bNR_Falla' };\nconst nid = (d, s) => C.modo === 'rapid' ? C.ns + C.alias[d] + C.rutaRapid + RAP[s] : C.ns + C.alias[d] + C.ruta + s;\nconst msgs = [];\nfor (const d of [1, 2]) {\n    for (const s of sigs) {\n        msgs.push({ topic: nid(d, s), datatype: 'Boolean' });\n    }\n    if (C.modo === 'rapid') msgs.push({ topic: C.ns + C.alias[d] + C.rutaRapid + 'nPicks', datatype: C.tipoNum });\n}\nnode.status({fill:'blue', shape:'dot', text: msgs.length + ' señales'});\nreturn [msgs];\n",
+        "outputs": 1,
+        "x": 340,
+        "y": 120,
+        "wires": [
+            [
+                "72efa6dc272fd1a9"
+            ]
+        ]
+    },
+    {
+        "id": "72efa6dc272fd1a9",
+        "type": "OpcUa-Client",
+        "z": "a7cd4d9db26d21a2",
+        "endpoint": "opcep",
+        "action": "subscribe",
+        "deadbandtype": "a",
+        "deadbandvalue": 1,
+        "time": 100,
+        "timeUnit": "ms",
+        "certificate": "n",
+        "localfile": "",
+        "localkeyfile": "",
+        "name": "Suscripción salidas ABB",
+        "x": 580,
+        "y": 120,
+        "wires": [
+            [
+                "3036fc4afdb000ea"
+            ],
+            [],
+            []
+        ]
+    },
+    {
+        "id": "446032962ac638b2",
+        "type": "mqtt in",
+        "z": "a7cd4d9db26d21a2",
+        "name": "plc/robot",
+        "topic": "kuajo/l1/v3/plc/robot",
+        "qos": "1",
+        "datatype": "json",
+        "broker": "d6661ea99806e0f2",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 140,
+        "y": 220,
+        "wires": [
+            [
+                "3036fc4afdb000ea",
+                "0fa63061b5f579ae"
+            ]
+        ]
+    },
+    {
+        "id": "72193b6797bc4b08",
+        "type": "mqtt in",
+        "z": "a7cd4d9db26d21a2",
+        "name": "robot/cmd",
+        "topic": "kuajo/l1/v3/robot/cmd",
+        "qos": "1",
+        "datatype": "json",
+        "broker": "d6661ea99806e0f2",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 140,
+        "y": 270,
+        "wires": [
+            [
+                "3036fc4afdb000ea",
+                "e3c90b65d967b64d"
+            ]
+        ]
+    },
+    {
+        "id": "e7026f04b99bd4e4",
+        "type": "mqtt in",
+        "z": "a7cd4d9db26d21a2",
+        "name": "robot/seg",
+        "topic": "kuajo/l1/v3/robot/seg",
+        "qos": "1",
+        "datatype": "json",
+        "broker": "d6661ea99806e0f2",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 140,
+        "y": 320,
+        "wires": [
+            [
+                "3036fc4afdb000ea",
+                "a654f5d7be8191f6"
+            ]
+        ]
+    },
+    {
+        "id": "7f313a3e076c4af4",
+        "type": "mqtt in",
+        "z": "a7cd4d9db26d21a2",
+        "name": "plc/estado",
+        "topic": "kuajo/l1/v3/plc/estado",
+        "qos": "1",
+        "datatype": "json",
+        "broker": "d6661ea99806e0f2",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 140,
+        "y": 460,
+        "wires": [
+            [
+                "3036fc4afdb000ea",
+                "6e96d88f7e81fef0"
+            ]
+        ]
+    },
+    {
+        "id": "3f12d54232b683a1",
+        "type": "inject",
+        "z": "a7cd4d9db26d21a2",
+        "name": "cada 500 ms",
+        "props": [
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "0.5",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "2",
+        "topic": "tick",
+        "x": 140,
+        "y": 370,
+        "wires": [
+            [
+                "3036fc4afdb000ea"
+            ]
+        ]
+    },
+    {
+        "id": "ec07eb2e59cd3331",
+        "type": "status",
+        "z": "a7cd4d9db26d21a2",
+        "name": "Estado OPC UA",
+        "scope": [
+            "72efa6dc272fd1a9",
+            "c4450d8855903cf5"
+        ],
+        "x": 140,
+        "y": 420,
+        "wires": [
+            [
+                "ce5c7c53f6d41475"
+            ]
+        ]
+    },
+    {
+        "id": "ce5c7c53f6d41475",
+        "type": "change",
+        "z": "a7cd4d9db26d21a2",
+        "name": "topic = opc-status",
+        "rules": [
+            {
+                "t": "set",
+                "p": "topic",
+                "pt": "msg",
+                "to": "opc-status",
+                "tot": "str"
+            }
+        ],
+        "x": 340,
+        "y": 420,
+        "wires": [
+            [
+                "3036fc4afdb000ea"
+            ]
+        ]
+    },
+    {
+        "id": "3036fc4afdb000ea",
+        "type": "function",
+        "z": "a7cd4d9db26d21a2",
+        "name": "Coordinador P2",
+        "func": "\n// ===== Coordinador P2 · Celda ABB =====\n// Entradas (por msg.topic):\n//   .../plc/robot   pedido de P1 {ts, epoch, pick_id, marcha, receta, sol_pick}\n//   .../robot/cmd   orden de P3  {id, ts, cmd: START|STOP}\n//   .../robot/seg   simulación   {id, ts, puerta, cortina}\n//   ns=...          cambio de una salida del ABB (suscripción OPC UA)\n//   opc-status      estado de los nodos OPC UA\n//   tick            cada 500 ms: publica robot/estado\n// Salidas: 1 = escrituras OPC UA · 2 = publicaciones MQTT\nconst C = flow.get('cfg');\nif (!C) { node.warn('Falta la configuración'); return null; }\nconst now = Date.now();\nlet st = flow.get('st') || {\n    d: {1: {}, 2: {}}, activo: null, opcOk: false, pickOkComb: false,\n    marchaEscrita: null, recetaEscrita: null, seg: {puerta: null, cortina: null},\n    ultCmd: null, idsCmd: [], ultP1: 0, habilitado: false, conteo: {1: null, 2: null}\n};\n// En modo 'rapid' cada señal se cambia por su variable PERS espejo del módulo Kuajo_P2\nconst RAP = { di_Marcha: 'bNR_Marcha', di_SolPick: 'bNR_SolPick',\n              do_PickOk: 'bNR_PickOk', do_CajaLlena: 'bNR_CajaLlena', do_EnCiclo: 'bNR_EnCiclo', do_Falla: 'bNR_Falla' };\nconst nid = (d, sig) => (C.modo === 'rapid' && RAP[sig]) ? C.ns + C.alias[d] + C.rutaRapid + RAP[sig] : C.ns + C.alias[d] + C.ruta + sig;\nconst w = (sig, val) => {\n    if (C.modo === 'rapid' && !RAP[sig]) return [];   // sin variable espejo (sistema, puerta, cortina)\n    return [1, 2].map(d => ({ topic: nid(d, sig), datatype: 'Boolean', payload: !!val }));\n};\nconst wReceta = (r) => C.modo === 'rapid'\n    ? [1, 2].map(d => ({ topic: C.ns + C.alias[d] + C.rutaRapid + 'nNR_Receta', datatype: C.tipoNum, payload: r }))\n    : [...w('di_RecetaBit0', r & 1), ...w('di_RecetaBit1', (r >> 1) & 1)];\nconst pub = (suf, obj, qos, retain) => ({ topic: C.prefijo + suf, payload: Object.assign({ ts: Date.now() }, obj), qos: qos, retain: retain });\nconst vencido = (ts) => C.maxEdadMs > 0 && typeof ts === 'number' && Math.abs(now - ts) > C.maxEdadMs;\nconst pulso = (sig, retardo) => {\n    setTimeout(() => node.send([w(sig, true), null]), retardo);\n    setTimeout(() => node.send([w(sig, false), null]), retardo + C.pulsoMs);\n};\nconst writes = [];\nconst pubs = [];\nconst t = String(msg.topic || '');\n\n// ---------- Pedido de P1 ----------\nif (t.endsWith('plc/robot')) {\n    const p = msg.payload || {};\n    if (vencido(p.ts)) { node.status({fill:'red', shape:'ring', text:'pedido vencido: reloj desfasado ' + Math.round((now - p.ts)/1000) + ' s'}); return null; }\n    st.ultP1 = now;\n    const marcha = !!p.marcha && (st.habilitado || !C.requiereStart);\n    const receta = Number(p.receta) || 0;\n    // Diagnóstico visible en el nodo: por qué no se atiende el pedido\n    if (!st.activo) {\n        if (p.marcha && !marcha) node.status({fill:'yellow', shape:'ring', text:'P1 en marcha · falta START (P3 o botón local)'});\n        else if (!p.marcha) node.status({fill:'grey', shape:'ring', text:'P1 conectado · RB_Marcha = false'});\n        else if (receta < 1 || receta > 3) node.status({fill:'yellow', shape:'ring', text:'P1 sin receta (RB_Receta = ' + p.receta + ')'});\n        else if (!p.sol_pick) node.status({fill:'green', shape:'ring', text:'listo · esperando RB_SolPick · receta ' + receta});\n    }\n    if (st.marchaEscrita !== marcha) { writes.push(...w('di_Marcha', marcha)); st.marchaEscrita = marcha; }\n    if (st.recetaEscrita !== receta) {\n        writes.push(...wReceta(receta));\n        st.recetaEscrita = receta;\n    }\n    const key = String(p.epoch) + '#' + String(p.pick_id);\n    if (p.sol_pick && marcha && receta >= 1 && receta <= 3) {\n        if (!st.activo) {\n            // Pedido nuevo: primero receta y marcha, después el pedido\n            st.activo = { key: key, epoch: p.epoch, pick_id: p.pick_id, receta: receta, solEscrita: false };\n            setTimeout(() => {\n                const s2 = flow.get('st');\n                if (s2 && s2.activo && s2.activo.key === key) {\n                    s2.activo.solEscrita = true; flow.set('st', s2);\n                    node.send([w('di_SolPick', true), null]);\n                }\n            }, C.retardoSolMs);\n            node.status({fill:'blue', shape:'dot', text:'pedido ' + p.pick_id + ' · receta ' + receta});\n        } else if (st.activo.key === key) {\n            // Refresco del mismo pedido: no genera otro pick; si ya hay confirmación, se reenvía\n            if (st.pickOkComb) {\n                pubs.push(pub('robot/hs', { epoch: st.activo.epoch, pick_id: st.activo.pick_id, pick_ok: true,\n                    caja_llena: !!(st.d[1].do_CajaLlena || st.d[2].do_CajaLlena) }, 1, false));\n            }\n        } else {\n            node.warn('Pedido ' + key + ' ignorado: sigue activo ' + st.activo.key);\n        }\n    } else if (!p.sol_pick && st.activo && st.activo.solEscrita) {\n        // P1 bajó el pedido: se baja di_SolPick (se repite si llega otra vez) y se espera la liberación\n        writes.push(...w('di_SolPick', false));\n        if (!st.activo.solBajada) { st.activo.solBajada = true; st.activo.tBajada = now; }\n    } else if (!p.sol_pick && st.activo && !st.activo.solEscrita) {\n        st.activo = null;   // el pedido cayó antes de escribirse\n    }\n}\n\n// ---------- Orden de P3 ----------\nelse if (t.endsWith('robot/cmd')) {\n    const c = msg.payload || {};\n    if (vencido(c.ts) || (c.id && st.idsCmd.includes(c.id))) return null;\n    if (c.id) { st.idsCmd.push(c.id); st.idsCmd = st.idsCmd.slice(-50); }\n    const cmd = String(c.cmd || '').toUpperCase();\n    if (cmd === 'START') {\n        st.habilitado = true;\n        pulso('di_SysMotorOn', 0);\n        pulso('di_SysStart', 2 * C.pulsoMs + 200);\n        st.ultCmd = { id: c.id || null, cmd: 'START', aceptado: true, ts: now };\n    } else if (cmd === 'STOP') {\n        st.habilitado = false;\n        writes.push(...w('di_Marcha', false)); st.marchaEscrita = false;\n        pulso('di_SysStop', 0);\n        st.ultCmd = { id: c.id || null, cmd: 'STOP', aceptado: true, ts: now };\n    } else {\n        st.ultCmd = { id: c.id || null, cmd: cmd, aceptado: false, motivo: 'orden desconocida', ts: now };\n    }\n}\n\n// ---------- Estado de P1: receta activa (para tenerla aplicada antes del primer pedido) ----------\nelse if (t.endsWith('plc/estado')) {\n    const e = msg.payload || {};\n    const r = Number(e.receta);\n    if (!st.activo && Number.isInteger(r) && r >= 1 && r <= 3 && r !== st.recetaEscrita) {\n        writes.push(...wReceta(r));\n        st.recetaEscrita = r;\n    }\n}\n\n// ---------- Simulación de puerta y cortina ----------\nelse if (t.endsWith('robot/seg')) {\n    const s = msg.payload || {};\n    if (!C.usarSeg || vencido(s.ts)) return null;\n    if (typeof s.puerta === 'boolean') { writes.push(...w('di_PuertaCerrada', s.puerta)); st.seg.puerta = s.puerta; }\n    if (typeof s.cortina === 'boolean') { writes.push(...w('di_CortinaOK', s.cortina)); st.seg.cortina = s.cortina; }\n}\n\n// ---------- Estado de los nodos OPC UA ----------\nelse if (t === 'opc-status') {\n    const f = msg.status && msg.status.fill;\n    if (f === 'green') st.opcOk = true;\n    if (f === 'red') st.opcOk = false;\n}\n\n// ---------- Cambio de una salida del ABB ----------\nelse if (t.startsWith('ns=')) {\n    st.opcOk = true;\n    for (const d of [1, 2]) {\n        if (t === C.ns + C.alias[d] + C.rutaRapid + 'nPicks') {\n            const v = (msg.payload && typeof msg.payload === 'object' && 'value' in msg.payload) ? msg.payload.value : msg.payload;\n            st.conteo[d] = Number(v);\n        }\n    }\n    for (const d of [1, 2]) {\n        for (const sig of ['do_PickOk', 'do_CajaLlena', 'do_EnCiclo', 'do_Falla']) {\n            if (t === nid(d, sig)) {\n                const v = (msg.payload && typeof msg.payload === 'object' && 'value' in msg.payload) ? msg.payload.value : msg.payload;\n                st.d[d][sig] = !!v;\n            }\n        }\n    }\n    const pickOk = !!(st.d[1].do_PickOk || st.d[2].do_PickOk);\n    const enCiclo = !!(st.d[1].do_EnCiclo || st.d[2].do_EnCiclo);\n    if (st.activo && enCiclo) st.activo.vioCiclo = true;\n    if (pickOk && !st.pickOkComb) {\n        // Flanco de PickOk: se espera un instante y se toma el par coherente PickOk + CajaLlena\n        st.pickOkComb = true;\n        setTimeout(() => {\n            const s = flow.get('st');\n            const a = s.activo || {};\n            const cj = !!(s.d[1].do_CajaLlena || s.d[2].do_CajaLlena);\n            node.send([null, pub('robot/hs', { epoch: a.epoch ?? null, pick_id: a.pick_id ?? null, pick_ok: true, caja_llena: cj }, 1, false)]);\n            node.status({fill:'green', shape:'dot', text:'pick ' + (a.pick_id ?? '?') + (cj ? ' · caja llena' : '')});\n        }, C.snapshotMs);\n    } else if (!pickOk && st.pickOkComb) {\n        // El ABB liberó sus salidas: se publica el par en cero y se cierra el pedido\n        st.pickOkComb = false;\n        const a = st.activo || {};\n        pubs.push(pub('robot/hs', { epoch: a.epoch ?? null, pick_id: a.pick_id ?? null, pick_ok: false, caja_llena: false }, 1, false));\n        st.activo = null;\n    } else if (!pickOk && !enCiclo && st.activo && st.activo.solBajada && st.activo.vioCiclo) {\n        // El pedido bajó antes de la confirmación y el robot ya terminó: se cierra sin esperar más\n        // (el pulso corto de PickOk pudo no alcanzar a notificarse)\n        pubs.push(pub('robot/hs', { epoch: st.activo.epoch, pick_id: st.activo.pick_id, pick_ok: false, caja_llena: false }, 1, false));\n        st.activo = null;\n    }\n}\n\n// ---------- Telemetría para P3 ----------\nelse if (t === 'tick') {\n    // Vigilancia: pedido bajado, robot quieto y sin confirmación por más de 3 s -> se libera\n    if (st.activo && st.activo.solBajada && !st.pickOkComb\n        && !(st.d[1].do_EnCiclo || st.d[2].do_EnCiclo) && (now - st.activo.tBajada) > 3000) {\n        node.warn('Pedido ' + st.activo.key + ' liberado: bajó sin confirmación');\n        pubs.push(pub('robot/hs', { epoch: st.activo.epoch, pick_id: st.activo.pick_id, pick_ok: false, caja_llena: false }, 1, false));\n        st.activo = null;\n    }\n    const r = st.recetaEscrita || 0;\n    pubs.push(pub('robot/estado', {\n        disponible: st.opcOk,\n        p1_al_dia: (now - st.ultP1) < 2000,\n        receta: r,\n        delta_activo: r === 3 ? 2 : (r >= 1 ? 1 : null),\n        habilitado: st.habilitado && st.opcOk,\n        modo: st.opcOk ? (C.modo === 'rapid' ? 'RAPID' : 'IO') : null,\n        conteo: (st.conteo[1] ?? 0) + (st.conteo[2] ?? 0),\n        marcha: st.marchaEscrita,\n        en_ciclo: !!(st.d[1].do_EnCiclo || st.d[2].do_EnCiclo),\n        falla: !!(st.d[1].do_Falla || st.d[2].do_Falla),\n        pick_ok: st.pickOkComb,\n        caja_llena: !!(st.d[1].do_CajaLlena || st.d[2].do_CajaLlena),\n        puerta: st.seg.puerta,\n        cortina: st.seg.cortina,\n        pedido: st.activo ? { epoch: st.activo.epoch, pick_id: st.activo.pick_id } : null,\n        ultimo_cmd: st.ultCmd\n    }, 0, false));\n}\n\nflow.set('st', st);\nreturn [writes.length ? writes : null, pubs.length ? pubs : null];\n",
+        "outputs": 2,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 640,
+        "y": 300,
+        "wires": [
+            [
+                "c4450d8855903cf5"
+            ],
+            [
+                "4edc800b392eda6b",
+                "a6df9fbe3fe5c95a"
+            ]
+        ],
+        "outputLabels": [
+            "escrituras OPC UA",
+            "publicaciones MQTT"
+        ]
+    },
+    {
+        "id": "c4450d8855903cf5",
+        "type": "OpcUa-Client",
+        "z": "a7cd4d9db26d21a2",
+        "endpoint": "opcep",
+        "action": "write",
+        "deadbandtype": "a",
+        "deadbandvalue": 1,
+        "time": 10,
+        "timeUnit": "s",
+        "certificate": "n",
+        "localfile": "",
+        "localkeyfile": "",
+        "useTransport": false,
+        "maxChunkCount": "",
+        "maxMessageSize": "",
+        "receiveBufferSize": "",
+        "sendBufferSize": "",
+        "setstatusandtime": false,
+        "keepsessionalive": false,
+        "name": "Escritura entradas ABB",
+        "applicationName": "",
+        "applicationUri": "",
+        "x": 900,
+        "y": 260,
+        "wires": [
+            [],
+            [],
+            []
+        ]
+    },
+    {
+        "id": "4edc800b392eda6b",
+        "type": "mqtt out",
+        "z": "a7cd4d9db26d21a2",
+        "name": "Publicar (topic, qos y retain del mensaje)",
+        "topic": "",
+        "qos": "",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "d6661ea99806e0f2",
+        "x": 950,
+        "y": 320,
+        "wires": []
+    },
+    {
+        "id": "a6df9fbe3fe5c95a",
+        "type": "debug",
+        "z": "a7cd4d9db26d21a2",
+        "name": "Publicaciones",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 900,
+        "y": 380,
+        "wires": []
+    },
+    {
+        "id": "b4e9e954088330ee",
+        "type": "comment",
+        "z": "a7cd4d9db26d21a2",
+        "name": "Prueba local sin P1 (se puede desactivar)",
+        "info": "",
+        "x": 200,
+        "y": 500,
+        "wires": []
+    },
+    {
+        "id": "5a27d169b93129f5",
+        "type": "inject",
+        "z": "a7cd4d9db26d21a2",
+        "name": "Pedido Y1",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": "0.1",
+        "topic": "",
+        "payload": "1",
+        "payloadType": "num",
+        "x": 130,
+        "y": 540,
+        "wires": [
+            [
+                "419b057efb389ef6"
+            ]
+        ]
+    },
+    {
+        "id": "2bb364e16b99e9b5",
+        "type": "inject",
+        "z": "a7cd4d9db26d21a2",
+        "name": "Pedido Y2",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": "0.1",
+        "topic": "",
+        "payload": "2",
+        "payloadType": "num",
+        "x": 130,
+        "y": 580,
+        "wires": [
+            [
+                "419b057efb389ef6"
+            ]
+        ]
+    },
+    {
+        "id": "c29766ee6e2c8683",
+        "type": "inject",
+        "z": "a7cd4d9db26d21a2",
+        "name": "Pedido Y3",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": "0.1",
+        "topic": "",
+        "payload": "3",
+        "payloadType": "num",
+        "x": 130,
+        "y": 620,
+        "wires": [
+            [
+                "419b057efb389ef6"
+            ]
+        ]
+    },
+    {
+        "id": "419b057efb389ef6",
+        "type": "function",
+        "z": "a7cd4d9db26d21a2",
+        "name": "Simular pedido P1",
+        "func": "\n// Simula un pedido de P1 (sin P1 conectado). msg.payload trae la receta (1, 2 o 3)\nconst n = (flow.get('prueba_id') || 0) + 1;\nflow.set('prueba_id', n);\nflow.set('prueba_receta', msg.payload);\nreturn { topic: 'kuajo/l1/v3/plc/robot', payload: { ts: Date.now(), epoch: 'prueba-local', pick_id: n, marcha: true, receta: msg.payload, sol_pick: true } };\n",
+        "outputs": 1,
+        "x": 340,
+        "y": 580,
+        "wires": [
+            [
+                "3036fc4afdb000ea"
+            ]
+        ]
+    },
+    {
+        "id": "986716bfc550079b",
+        "type": "inject",
+        "z": "a7cd4d9db26d21a2",
+        "name": "Start ABB (local)",
+        "props": [
+            {
+                "p": "topic",
+                "vt": "str"
+            },
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": "0.1",
+        "topic": "kuajo/l1/v3/robot/cmd",
+        "payload": "{\"id\":\"local\",\"cmd\":\"START\"}",
+        "payloadType": "json",
+        "x": 140,
+        "y": 720,
+        "wires": [
+            [
+                "3036fc4afdb000ea"
+            ]
+        ]
+    },
+    {
+        "id": "238cf67cb43821ec",
+        "type": "inject",
+        "z": "a7cd4d9db26d21a2",
+        "name": "Bajar pedido",
+        "props": [],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": "0.1",
+        "topic": "",
+        "x": 130,
+        "y": 670,
+        "wires": [
+            [
+                "6f2768569daa4c74"
+            ]
+        ]
+    },
+    {
+        "id": "6f2768569daa4c74",
+        "type": "function",
+        "z": "a7cd4d9db26d21a2",
+        "name": "Simular bajada P1",
+        "func": "\n// Simula que P1 baja el pedido activo. Igual que P1, solo baja después de ver pick_ok\nconst st = flow.get('st');\nif (st && st.activo && !st.pickOkComb && !msg.forzar) {\n    node.warn('Espera la confirmación del robot (pick_ok) antes de bajar el pedido');\n    node.status({fill:'yellow', shape:'ring', text:'esperando pick_ok'});\n    return null;\n}\nnode.status({});\nreturn { topic: 'kuajo/l1/v3/plc/robot', payload: { ts: Date.now(), epoch: 'prueba-local', pick_id: flow.get('prueba_id') || 0,\n    marcha: true, receta: flow.get('prueba_receta') || 1, sol_pick: false } };\n",
+        "outputs": 1,
+        "x": 340,
+        "y": 670,
+        "wires": [
+            [
+                "3036fc4afdb000ea"
+            ]
+        ]
+    },
+    {
+        "id": "0fa63061b5f579ae",
+        "type": "debug",
+        "z": "a7cd4d9db26d21a2",
+        "name": "plc/robot",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 640,
+        "y": 380,
+        "wires": []
+    },
+    {
+        "id": "e3c90b65d967b64d",
+        "type": "debug",
+        "z": "a7cd4d9db26d21a2",
+        "name": "robot/cmd",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 640,
+        "y": 420,
+        "wires": []
+    },
+    {
+        "id": "a654f5d7be8191f6",
+        "type": "debug",
+        "z": "a7cd4d9db26d21a2",
+        "name": "robot/seg",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 640,
+        "y": 460,
+        "wires": []
+    },
+    {
+        "id": "6e96d88f7e81fef0",
+        "type": "debug",
+        "z": "a7cd4d9db26d21a2",
+        "name": "plc/estado",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 650,
+        "y": 500,
+        "wires": []
+    },
+    {
+        "id": "opcep",
+        "type": "OpcUa-Endpoint",
+        "name": "",
+        "endpoint": "opc.tcp://PC-DAVID:61510/ABB.IoTGateway",
+        "secpol": "Basic256Sha256",
+        "secmode": "SignAndEncrypt",
+        "none": false,
+        "login": true,
+        "usercert": false,
+        "usercertificate": "",
+        "userprivatekey": ""
+    },
+    {
+        "id": "d6661ea99806e0f2",
+        "type": "mqtt-broker",
+        "name": "APM Server",
+        "broker": "127.0.0.1",
+        "port": "1885",
+        "clientid": "KuajoE2P2V3",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "kuajo/l1/v3/p2/online",
+        "birthQos": "1",
+        "birthRetain": "true",
+        "birthPayload": "true",
+        "birthMsg": {},
+        "closeTopic": "kuajo/l1/v3/p2/online",
+        "closeQos": "1",
+        "closeRetain": "true",
+        "closePayload": "false",
+        "closeMsg": {},
+        "willTopic": "kuajo/l1/v3/p2/online",
+        "willQos": "1",
+        "willRetain": "true",
+        "willPayload": "false",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "c65aae7aea308af5",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-contrib-opcua": "0.2.355"
+        }
+    }
+]
